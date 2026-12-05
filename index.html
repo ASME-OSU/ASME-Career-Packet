@@ -666,7 +666,7 @@
       #print-stories p{font-size:12px;line-height:1.5}
     }
   </style>
-  <link rel="stylesheet" href="assets/field-guide.css?v=34">
+  <link rel="stylesheet" href="assets/field-guide.css?v=35">
   <link rel="stylesheet" href="assets/gearly/career-gearly.css?v=8">
   <script src="assets/gearly/career-engine.js?v=6" defer></script>
   <script src="assets/gearly/career-gearly.js?v=8" defer></script>
@@ -711,6 +711,7 @@
         <a href="#interviews">Interviews</a>
         <a href="#ai-interviewer">AI Interview Practice</a>
         <a href="#technical">Technical Prep</a>
+        <a href="#interview-problems">Practice Problems</a>
       </div>
     </details>
     <details class="nav-group">
@@ -1703,6 +1704,270 @@
 <li><strong>Check the answer.</strong> Stress has units of N/m² and deflection has units of meters. Doubling the load should double both results. Doubling the beam depth makes I eight times larger, reducing deflection to one-eighth and bending stress to one-quarter.</li>
 <li><strong>Explain what is still unknown.</strong> You cannot declare the part safe from E alone. Ask for material strength, allowable deflection, load uncertainty, and required safety factor. A real design may also need checks for contact, local stresses, fatigue, and actual support conditions.</li></ol>
 <p><strong>Say this out loud:</strong> “I’d use this hand calculation as a baseline, then check whether the real geometry and constraints justify a more detailed model.” This is an illustrative interview exercise, not a verified part design.</p></div></div>
+
+<div class="tq-block" id="interview-problems">
+  <div class="tq-intro">
+    <span class="visual-kicker">FROM RECENT ENGINEERING INTERVIEWS</span>
+    <h3>Practice problems: logic questions and technical exams</h3>
+    <p>Technical rounds are not only beam bending. Recent ME interviews have also included quick logic questions, production-line (process control) questions, manufacturing judgment calls, and cost tradeoffs. Try each one before opening the hint. Open the answer only after you have said your own answer out loud.</p>
+    <ul class="tq-expect">
+      <li><strong>Logic questions</strong> test whether you stay calm, ask about the rules, and reason step by step.</li>
+      <li><strong>Process questions</strong> test whether you can find the slowest step and improve it.</li>
+      <li><strong>Manufacturing questions</strong> test whether you understand what each operation does to the material.</li>
+      <li><strong>Cost questions</strong> test whether you can set up a comparison, find the break-even point, and state your assumptions.</li>
+    </ul>
+  </div>
+
+  <div class="tq-download" id="technical-field-guide">
+    <svg class="tq-download-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z" fill="var(--bg2)" stroke="currentColor" stroke-width="2"/><path d="M29 5v9h9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 24h14M18 30h14M18 36h9" stroke="var(--scarlet)" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div>
+      <span class="visual-kicker">DOWNLOADABLE CHEAT SHEET</span>
+      <h4>Mechanical Engineering Technical Interview Field Guide</h4>
+      <p>Matches a symptom to the physics, the equation, and a clear one-sentence explanation. Covers stiffness, yield, buckling, vibration, fatigue, stress concentration, bolted joints, thermal expansion, heat transfer, fluids, and pressure vessels, each with diagrams, common mistakes, and a "say it" line. Part 2 adds statics, free-body diagrams, and ten practice answers.</p>
+      <div class="tq-download-links">
+        <a href="assets/guides/ME_Technical_Interview_Field_Guide.pdf" target="_blank" rel="noopener" download>Field Guide (PDF, 8 pages)</a>
+        <a href="assets/guides/ME_Technical_Interview_Field_Guide_Part2.pdf" target="_blank" rel="noopener" download>Part 2: Foundations &amp; Practice (PDF, 2 pages)</a>
+      </div>
+    </div>
+  </div>
+
+  <h4 class="tq-group" id="logic-puzzles"><span>Part A</span> Logic questions</h4>
+
+  <!-- Logic 1: pancakes -->
+  <article class="tq-card" id="puzzle-pancakes">
+    <header><span class="tq-num">Logic 01</span><h5>Three pancakes, two skillets, 90 seconds</h5></header>
+    <p class="tq-prompt">You have <strong>two skillets</strong> and need to cook <strong>three pancakes</strong> in <strong>1 minute 30 seconds</strong>. Each side of a pancake needs 30 seconds, so each pancake needs 1 minute in total. Each skillet holds one pancake at a time. How do you do it?</p>
+    <figure class="tq-figure">
+      <svg viewBox="0 0 520 150" role="img" aria-labelledby="pc-setup-t"><title id="pc-setup-t">Two empty skillets, three uncooked pancakes labeled A, B and C, and a 90 second timer.</title>
+        <g fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="70" cy="72" r="46"/><path d="M116 72h46"/><circle cx="230" cy="72" r="46"/><path d="M276 72h46"/></g>
+        <g font-family="sans-serif" font-size="13" fill="currentColor" text-anchor="middle"><text x="70" y="140">Skillet 1</text><text x="230" y="140">Skillet 2</text></g>
+        <g stroke="currentColor" stroke-width="2"><ellipse cx="380" cy="50" rx="22" ry="12" fill="var(--scarlet-dim)"/><ellipse cx="425" cy="50" rx="22" ry="12" fill="var(--scarlet-dim)"/><ellipse cx="470" cy="50" rx="22" ry="12" fill="var(--scarlet-dim)"/></g>
+        <g font-family="sans-serif" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle"><text x="380" y="55">A</text><text x="425" y="55">B</text><text x="470" y="55">C</text></g>
+        <g font-family="sans-serif" fill="var(--scarlet)" text-anchor="middle"><text x="425" y="105" font-size="24" font-weight="700">90 s</text><text x="425" y="125" font-size="12" fill="currentColor">2 sides × 30 s each</text></g>
+      </svg>
+    </figure>
+    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Count the work first: 3 pancakes × 2 sides = 6 sides, and each side takes 30 seconds. Two skillets can cook 2 sides at once, so 3 rounds of 30 seconds is just enough, <em>but only if no skillet is ever empty.</em> Who says you have to finish one pancake before starting the next?</p></div></details>
+    <details class="tq-reveal tq-answer"><summary>Show the answer</summary><div class="tq-reveal-body">
+      <figure class="tq-figure">
+        <svg viewBox="0 0 520 170" role="img" aria-labelledby="pc-ans-t"><title id="pc-ans-t">Schedule. 0 to 30 seconds: skillet 1 cooks A side 1, skillet 2 cooks B side 1. 30 to 60 seconds: A side 2 and C side 1; B waits. 60 to 90 seconds: B side 2 and C side 2.</title>
+          <g font-family="sans-serif" font-size="12" fill="currentColor"><text x="0" y="62">Skillet 1</text><text x="0" y="122">Skillet 2</text><text x="96" y="20">0–30 s</text><text x="236" y="20">30–60 s</text><text x="376" y="20">60–90 s</text></g>
+          <g stroke="currentColor" stroke-width="1.5">
+            <rect x="80" y="34" width="132" height="46" rx="6" fill="var(--scarlet-dim)"/><rect x="220" y="34" width="132" height="46" rx="6" fill="var(--scarlet-dim)"/><rect x="360" y="34" width="132" height="46" rx="6" fill="var(--bg2)"/>
+            <rect x="80" y="94" width="132" height="46" rx="6" fill="var(--bg2)"/><rect x="220" y="94" width="132" height="46" rx="6" fill="var(--card,#fff)"/><rect x="360" y="94" width="132" height="46" rx="6" fill="var(--card,#fff)"/>
+          </g>
+          <g font-family="sans-serif" font-size="14" font-weight="700" fill="currentColor" text-anchor="middle"><text x="146" y="62">A · side 1</text><text x="286" y="62">A · side 2 ✓</text><text x="426" y="62">B · side 2 ✓</text><text x="146" y="122">B · side 1</text><text x="286" y="122">C · side 1</text><text x="426" y="122">C · side 2 ✓</text></g>
+          <text x="286" y="162" font-family="sans-serif" font-size="12" fill="var(--scarlet)" text-anchor="middle">B rests on the plate half-cooked during 30–60 s</text>
+        </svg>
+      </figure>
+      <ol>
+        <li><strong>0–30 s:</strong> Cook side 1 of A and side 1 of B.</li>
+        <li><strong>30–60 s:</strong> Flip A to side 2. Take B off (half-cooked) and put C on for its side 1. A is done.</li>
+        <li><strong>60–90 s:</strong> Put B back for its side 2 and flip C to side 2. Both are done at 90 s.</li>
+      </ol>
+      <p><strong>Why it works:</strong> 6 sides × 30 s ÷ 2 skillets = 90 s is the fastest possible time, and this schedule never leaves a skillet empty. The obvious plan (finish A and B, then C) takes 2 minutes because one skillet sits empty for the last minute.</p>
+    </div></details>
+    <p class="tq-testing"><strong>What they are testing:</strong> scheduling and keeping both resources busy. This is the same idea as the production-line problem below.</p>
+  </article>
+
+  <!-- Logic 2: light bulbs -->
+  <article class="tq-card" id="puzzle-bulbs">
+    <header><span class="tq-num">Logic 02</span><h5>Five bulbs, one switch, no windows</h5></header>
+    <p class="tq-prompt">A closed room has <strong>five light bulbs</strong>, and <strong>one is burnt out</strong>. The lights are controlled by a <strong>pressure plate outside the room</strong>, and they stay on only while someone stands on it. The only door is on the <strong>opposite side</strong> of the room, and there are no windows, so you can't see the bulbs while you are on the plate. You have no tools, only your body. How do you find the burnt-out bulb?</p>
+    <figure class="tq-figure">
+      <svg viewBox="0 0 520 190" role="img" aria-labelledby="bulb-setup-t"><title id="bulb-setup-t">Floor plan: a pressure plate outside the left wall, a closed room with five bulbs and no windows, and the only door on the far right wall.</title>
+        <g fill="none" stroke="currentColor" stroke-width="3"><path d="M130 30h300v52M430 122v38H130V30"/><path d="M130 30v130"/></g>
+        <path d="M430 82l30 -24" stroke="currentColor" stroke-width="2.5" fill="none"/>
+        <rect x="40" y="78" width="60" height="34" rx="4" fill="var(--scarlet-dim)" stroke="var(--scarlet)" stroke-width="2"/>
+        <g font-family="sans-serif" font-size="12" fill="currentColor" text-anchor="middle"><text x="70" y="132">Pressure plate</text><text x="70" y="148">(outside)</text><text x="476" y="108">Door</text><text x="280" y="182">No windows</text></g>
+        <g stroke="currentColor" stroke-width="2" fill="var(--bg2)"><circle cx="180" cy="95" r="14"/><circle cx="230" cy="95" r="14"/><circle cx="280" cy="95" r="14"/><circle cx="330" cy="95" r="14"/><circle cx="380" cy="95" r="14"/></g>
+        <g font-family="sans-serif" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle"><text x="180" y="99">1</text><text x="230" y="99">2</text><text x="280" y="99">3</text><text x="330" y="99">4</text><text x="380" y="99">5</text></g>
+        <path d="M104 95h20" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>
+      </svg>
+    </figure>
+    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>You can't <em>see</em> the bulbs while they are on, but a light bulb gives off more than light. What else can your senses detect after the lights go off?</p></div></details>
+    <details class="tq-reveal tq-answer"><summary>Show the answer</summary><div class="tq-reveal-body">
+      <figure class="tq-figure">
+        <svg viewBox="0 0 520 150" role="img" aria-labelledby="bulb-ans-t"><title id="bulb-ans-t">After holding the plate for several minutes, bulbs 1, 2, 4 and 5 are hot and bulb 3 is cool, so bulb 3 is the burnt-out bulb.</title>
+          <g stroke="var(--scarlet)" stroke-width="2" fill="none"><path d="M60 40c-6-8 6-14 0-22M110 40c-6-8 6-14 0-22M310 40c-6-8 6-14 0-22M360 40c-6-8 6-14 0-22"/></g>
+          <g stroke="currentColor" stroke-width="2"><circle cx="60" cy="70" r="22" fill="var(--scarlet)"/><circle cx="110" cy="70" r="22" fill="var(--scarlet)"/><circle cx="210" cy="70" r="22" fill="var(--bg2)"/><circle cx="310" cy="70" r="22" fill="var(--scarlet)"/><circle cx="360" cy="70" r="22" fill="var(--scarlet)"/></g>
+          <g font-family="sans-serif" font-size="13" font-weight="700" text-anchor="middle"><text x="60" y="75" fill="#fff">1</text><text x="110" y="75" fill="#fff">2</text><text x="210" y="75" fill="currentColor">3</text><text x="310" y="75" fill="#fff">4</text><text x="360" y="75" fill="#fff">5</text></g>
+          <g font-family="sans-serif" font-size="12" fill="currentColor" text-anchor="middle"><text x="85" y="115">warm</text><text x="210" y="115" font-weight="700" fill="var(--scarlet)">cool = burnt out</text><text x="335" y="115">warm</text></g>
+          <g font-family="sans-serif" font-size="12" fill="currentColor"><text x="420" y="58">1 Hold plate</text><text x="420" y="76">2 Step off</text><text x="420" y="94">3 Walk to door</text><text x="420" y="112">4 Feel each bulb</text></g>
+        </svg>
+      </figure>
+      <ol>
+        <li>Stand on the pressure plate for several minutes so the working bulbs heat up.</li>
+        <li>Step off, walk around to the door, and go in.</li>
+        <li>Carefully feel each bulb (hold your hand near it, or tap it quickly). Four will be warm. <strong>The cool one is the burnt-out bulb.</strong></li>
+      </ol>
+      <p><strong>Say the assumptions:</strong> this works best with incandescent or halogen bulbs, which turn most of their power into heat. LEDs barely warm up, so the difference may be small. Mentioning that limitation, and that hot bulbs can burn you, makes the answer stronger.</p>
+    </div></details>
+    <p class="tq-testing"><strong>What they are testing:</strong> using what you know about physics (bulbs turn electrical energy into heat as well as light) when the obvious method is not allowed.</p>
+  </article>
+
+  <!-- Logic 3: pipe -->
+  <article class="tq-card" id="puzzle-pipe">
+    <header><span class="tq-num">Logic 03</span><h5>Find the leak in the wall for the least money</h5></header>
+    <p class="tq-prompt">A pipe runs through a wall and leaks somewhere along its length. Split the pipe into <strong>five equal sections</strong>. Each hole you drill in the wall costs <strong>$500</strong>. A hole drilled where two sections meet lets you see which way the water is running, so it tells you whether the leak is to the <strong>left or right</strong> of that point. What is the fewest holes that will <em>always</em> find the leaking section, and how much will it cost?</p>
+    <figure class="tq-figure">
+      <svg viewBox="0 0 520 130" role="img" aria-labelledby="pipe-setup-t"><title id="pipe-setup-t">A pipe inside a wall divided into five numbered sections. The leak location is unknown. Each hole costs 500 dollars.</title>
+        <rect x="20" y="30" width="480" height="60" fill="var(--bg2)" stroke="currentColor" stroke-width="1.5"/>
+        <rect x="40" y="52" width="440" height="16" rx="8" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/>
+        <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"><path d="M128 40v40M216 40v40M304 40v40M392 40v40"/></g>
+        <g font-family="sans-serif" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle"><text x="84" y="110">1</text><text x="172" y="110">2</text><text x="260" y="110">3</text><text x="348" y="110">4</text><text x="436" y="110">5</text></g>
+        <text x="260" y="22" font-family="sans-serif" font-size="13" fill="var(--scarlet)" text-anchor="middle" font-weight="700">Leak: somewhere? · $500 per hole</text>
+      </svg>
+    </figure>
+    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Checking one joint after another from the left could take 4 holes ($2,000). Each hole gives you a left/right answer, so where should you drill so that each answer rules out as much of the pipe as possible?</p></div></details>
+    <details class="tq-reveal tq-answer"><summary>Show the answer</summary><div class="tq-reveal-body">
+      <figure class="tq-figure">
+        <svg viewBox="0 0 520 220" role="img" aria-labelledby="pipe-ans-t"><title id="pipe-ans-t">Decision tree. Hole 1 near the middle, between sections 2 and 3. If the leak is left, hole 2 between sections 1 and 2 finds it. If right, hole 2 between sections 3 and 4; if still right, hole 3 between sections 4 and 5. At most three holes.</title>
+          <g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M260 44 150 92M260 44 370 92M150 116 95 164M150 116 205 164M370 116 315 164M370 116 425 164M425 188 390 202M425 188 460 202"/></g>
+          <g stroke="var(--scarlet)" stroke-width="2" fill="var(--scarlet-dim)"><rect x="190" y="14" width="140" height="30" rx="15"/><rect x="85" y="92" width="130" height="26" rx="13"/><rect x="305" y="92" width="130" height="26" rx="13"/><rect x="372" y="164" width="106" height="24" rx="12"/></g>
+          <g font-family="sans-serif" font-size="12" fill="currentColor" text-anchor="middle">
+            <text x="260" y="34" font-weight="700">Hole 1: joint 2|3</text>
+            <text x="150" y="109" font-weight="700">Hole 2: joint 1|2</text><text x="370" y="109" font-weight="700">Hole 2: joint 3|4</text>
+            <text x="186" y="66">left</text><text x="334" y="66">right</text>
+            <text x="95" y="180">Section 1</text><text x="205" y="180">Section 2</text><text x="315" y="180">Section 3</text>
+            <text x="425" y="180" font-weight="700">Hole 3: 4|5</text>
+            <text x="385" y="215">Sec. 4</text><text x="465" y="215">Sec. 5</text>
+          </g>
+        </svg>
+      </figure>
+      <p><strong>Answer: 3 holes in the worst case, so $1,500</strong> (sometimes only 2 holes, $1,000).</p>
+      <ol>
+        <li>Drill near the middle first, between sections 2 and 3. That splits the pipe into a group of 2 sections and a group of 3.</li>
+        <li>If the water comes from the left, one more hole between sections 1 and 2 finds it (2 holes total).</li>
+        <li>If it comes from the right, drill between 3 and 4, and if needed between 4 and 5 (3 holes total).</li>
+      </ol>
+      <p><strong>The general rule:</strong> each hole cuts the possibilities in half, so you need log₂(sections) holes, rounded up. Five sections need 3 holes. So do eight. Sixteen sections need only 4. This is called a binary search, and engineers use the same idea to find a bad connector in a long wiring harness or a bad step in a long process.</p>
+    </div></details>
+    <p class="tq-testing"><strong>What they are testing:</strong> whether you choose tests that tell you the most, instead of checking one spot at a time.</p>
+  </article>
+
+  <h4 class="tq-group" id="exam-practice"><span>Part B</span> Technical exam practice</h4>
+  <p class="tq-group-note">Beam bending shows up often; use the <a href="#worked-interview">worked beam example above</a> for that. These three cover the other kinds of questions that came up: process control, manufacturing, and cost.</p>
+
+  <!-- Exam 1: bottleneck -->
+  <article class="tq-card" id="exam-bottleneck">
+    <header><span class="tq-num">Exam 01 · Process control</span><h5>Find the bottleneck in a steel-cabinet line</h5></header>
+    <p class="tq-prompt">A plant makes steel tool cabinets. Every cabinet goes through each step below in order. At the end, each cabinet goes to <strong>one</strong> of three test stations, whichever one is free. Each station handles one cabinet at a time.</p>
+    <figure class="tq-figure tq-scroll">
+      <svg viewBox="0 0 640 210" role="img" aria-labelledby="line-t"><title id="line-t">Process flow: stamping 1.5 minutes, welding 4.0 minutes, painting 3.5 minutes, assembly 2.5 minutes, then three parallel test stations taking 6, 9 and 18 minutes.</title>
+        <g stroke="currentColor" stroke-width="2" fill="var(--bg2)"><rect x="5" y="80" width="92" height="50" rx="6"/><rect x="117" y="80" width="92" height="50" rx="6"/><rect x="229" y="80" width="92" height="50" rx="6"/><rect x="341" y="80" width="92" height="50" rx="6"/></g>
+        <g stroke="currentColor" stroke-width="2" fill="var(--card,#fff)"><rect x="490" y="15" width="110" height="44" rx="6"/><rect x="490" y="83" width="110" height="44" rx="6"/><rect x="490" y="151" width="110" height="44" rx="6"/></g>
+        <g stroke="currentColor" stroke-width="2" fill="none"><path d="M97 105h20M209 105h20M321 105h20M433 105h20M453 105V37h37M453 105h37M453 105v68h37"/><path d="M110 100l7 5-7 5M222 100l7 5-7 5M334 100l7 5-7 5M483 32l7 5-7 5M483 100l7 5-7 5M483 168l7 5-7 5"/></g>
+        <g font-family="sans-serif" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle"><text x="51" y="102">Stamping</text><text x="163" y="102">Welding</text><text x="275" y="102">Painting</text><text x="387" y="102">Assembly</text><text x="545" y="34">Test A</text><text x="545" y="102">Test B</text><text x="545" y="170">Test C</text></g>
+        <g font-family="sans-serif" font-size="12" fill="var(--scarlet)" text-anchor="middle"><text x="51" y="120">1.5 min</text><text x="163" y="120">4.0 min</text><text x="275" y="120">3.5 min</text><text x="387" y="120">2.5 min</text><text x="545" y="51">6 min</text><text x="545" y="119">9 min</text><text x="545" y="187">18 min</text></g>
+      </svg>
+    </figure>
+    <ol class="tq-questions"><li>How many cabinets per hour can the line make, and which step limits it?</li><li>How would you speed up that step, and what limits the line after that?</li><li>What changes if every cabinet must pass <em>all three</em> tests?</li></ol>
+    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Turn every step into a <strong>rate</strong> (cabinets per minute), not a time. The three parallel testers <em>add</em> their rates. Test C's 18 minutes looks scary, but it is not working alone. The line can never run faster than its slowest step.</p></div></details>
+    <details class="tq-reveal tq-answer"><summary>Show the answer</summary><div class="tq-reveal-body">
+      <p><strong>1. Testing combined:</strong> 1/6 + 1/9 + 1/18 = 3/18 + 2/18 + 1/18 = 6/18 = 1/3 cabinet per minute, so testing finishes one cabinet every <strong>3.0 min</strong> on average.</p>
+      <figure class="tq-figure">
+        <svg viewBox="0 0 520 200" role="img" aria-labelledby="bars-t"><title id="bars-t">Minutes per cabinet: stamping 1.5, welding 4.0 (the bottleneck), painting 3.5, assembly 2.5, testing combined 3.0. With two welders, welding drops to 2.0 and painting at 3.5 becomes the new bottleneck.</title>
+          <g font-family="sans-serif" font-size="12" fill="currentColor"><text x="0" y="30">Stamping</text><text x="0" y="62">Welding</text><text x="0" y="94">Painting</text><text x="0" y="126">Assembly</text><text x="0" y="158">Testing (A+B+C)</text></g>
+          <g fill="var(--bg2)" stroke="currentColor" stroke-width="1"><rect x="120" y="18" width="75" height="18"/><rect x="120" y="82" width="175" height="18"/><rect x="120" y="114" width="125" height="18"/><rect x="120" y="146" width="150" height="18"/></g>
+          <rect x="120" y="50" width="200" height="18" fill="var(--scarlet)"/>
+                    <g font-family="sans-serif" font-size="12" fill="currentColor"><text x="201" y="31">1.5</text><text x="326" y="63" font-weight="700" fill="var(--scarlet)">4.0 ← bottleneck: 15 cabinets/hr</text><text x="301" y="95">3.5 ← next bottleneck</text><text x="251" y="127">2.5</text><text x="276" y="159">3.0</text></g>
+          <path d="M120 176h250" stroke="currentColor"/><g font-family="sans-serif" font-size="11" fill="currentColor"><text x="116" y="192">0</text><text x="216" y="192">2</text><text x="316" y="192">4 min per cabinet</text></g>
+        </svg>
+      </figure>
+      <p><strong>Bottleneck:</strong> welding, at 4.0 min per cabinet. Throughput is 60 ÷ 4 = <strong>15 cabinets per hour</strong>. Every other step is faster, so they wait on welding.</p>
+      <p><strong>2. Speeding up welding:</strong> add a second welding station or a robot welder, so welding drops to an average of 2.0 min. You can also cut its cycle time with better fixtures, move prep work (tacking, cleaning, deburring) to stamping, or keep a small buffer of parts in front of welding so it never sits idle. Check quality <em>before</em> welding so the slowest step never works on a bad part. After the fix, <strong>painting (3.5 min) becomes the bottleneck</strong>, and the line makes 60 ÷ 3.5 ≈ <strong>17 cabinets per hour</strong>, not 30. Doubling the slowest step does not double the output.</p>
+      <p><strong>3. If every cabinet needs all three tests:</strong> Test C now sees every cabinet at 18 min each, so it becomes the bottleneck at about 3.3 cabinets per hour. You would need about 6 Test C stations (18 ÷ 3) to keep up with the 3-minute pace. The same numbers give a completely different answer, so ask whether the stations are alternatives or required steps before you calculate.</p>
+    </div></details>
+    <p class="tq-testing"><strong>Say it out loud:</strong> "The line runs at the speed of its slowest step. I'd improve that step, then check which step becomes the new limit."</p>
+  </article>
+
+  <!-- Exam 2: strain ranking -->
+  <article class="tq-card" id="exam-strain">
+    <header><span class="tq-num">Exam 02 · Manufacturing</span><h5>Rank the operations by strain: a stamped shelf bracket</h5></header>
+    <p class="tq-prompt">A shelf bracket is made from <strong>3 mm low-carbon steel sheet</strong>. It goes through five operations. <strong>Rank them from highest to lowest local strain</strong> in the material, and explain why.</p>
+    <figure class="tq-figure">
+      <svg viewBox="0 0 600 220" role="img" aria-labelledby="bracket-t"><title id="bracket-t">L-shaped shelf bracket with five numbered callouts: 1 sheared outline, 2 coined bevel on the front edge, 3 punched mounting holes, 4 a 90 degree bend, 5 an embossed stiffening rib across the corner.</title>
+        <path d="M60 30h40v130h150v40H60z" fill="var(--bg2)" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M100 160 75 185" stroke="var(--scarlet)" stroke-width="5" stroke-linecap="round"/>
+        <path d="M250 160v40" stroke="var(--scarlet)" stroke-width="5" opacity=".5"/>
+        <g fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"><circle cx="80" cy="60" r="7"/><circle cx="80" cy="110" r="7"/><circle cx="160" cy="180" r="7"/><circle cx="215" cy="180" r="7"/></g>
+        <path d="M60 200 60 30" stroke="currentColor" stroke-width="2"/>
+        <g font-family="sans-serif" font-size="12" fill="currentColor">
+          <g fill="var(--scarlet)" font-weight="700"><circle cx="300" cy="40" r="10"/><circle cx="300" cy="75" r="10"/><circle cx="300" cy="110" r="10"/><circle cx="300" cy="145" r="10"/><circle cx="300" cy="180" r="10"/></g>
+          <g fill="#fff" font-weight="700" text-anchor="middle"><text x="300" y="44">1</text><text x="300" y="79">2</text><text x="300" y="114">3</text><text x="300" y="149">4</text><text x="300" y="184">5</text></g>
+          <text x="318" y="44">Shear the outline from a sheet</text>
+          <text x="318" y="79">Coin a bevel on the front edge (3 → 1.5 mm)</text>
+          <text x="318" y="114">Punch four 6 mm mounting holes</text>
+          <text x="318" y="149">Bend 90° (inside radius 4.5 mm)</text>
+          <text x="318" y="184">Emboss a stiffening rib across the corner</text>
+        </g>
+        <g fill="var(--scarlet)"><circle cx="116" cy="34" r="8"/><circle cx="266" cy="180" r="8"/><circle cx="116" cy="86" r="8"/><circle cx="44" cy="206" r="8"/><circle cx="118" cy="142" r="8"/></g>
+        <g font-family="sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle"><text x="116" y="38">1</text><text x="266" y="184">2</text><text x="116" y="90">3</text><text x="44" y="210">4</text><text x="118" y="146">5</text></g>
+      </svg>
+    </figure>
+    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Ask what each operation physically does to the metal. Some only stretch or bend it, some squeeze it permanently thinner, and some strain it until it <em>breaks</em>. For the bend, the outer surface strain is about ε ≈ t / (2R + t). For the coined edge, use the thickness change: ε = ln(t₀ / t).</p></div></details>
+    <details class="tq-reveal tq-answer"><summary>Show the answer</summary><div class="tq-reveal-body">
+      <figure class="tq-figure">
+        <svg viewBox="0 0 520 180" role="img" aria-labelledby="strain-t"><title id="strain-t">Ranking by local strain: punching and shearing highest, at fracture; coined bevel about 69 percent; 90 degree bend about 25 percent at the outer surface; embossed rib about 5 to 15 percent; flat areas near zero.</title>
+          <g font-family="sans-serif" font-size="12" fill="currentColor"><text x="0" y="28">1st Punch / shear edge</text><text x="0" y="60">2nd Coined bevel</text><text x="0" y="92">3rd 90° bend (outer)</text><text x="0" y="124">4th Embossed rib</text><text x="0" y="156">5th Flat web</text></g>
+          <rect x="160" y="16" width="300" height="18" fill="var(--scarlet)"/><rect x="160" y="48" width="207" height="18" fill="var(--scarlet)" opacity=".8"/><rect x="160" y="80" width="75" height="18" fill="var(--scarlet)" opacity=".6"/><rect x="160" y="112" width="30" height="18" fill="var(--scarlet)" opacity=".45"/><rect x="160" y="144" width="3" height="18" fill="var(--scarlet)" opacity=".4"/>
+          <g font-family="sans-serif" font-size="12" font-weight="700" fill="currentColor"><text x="466" y="29">fracture</text><text x="373" y="61">≈ 69%</text><text x="241" y="93">≈ 25%</text><text x="196" y="125">≈ 5–15%</text><text x="169" y="157">≈ 0</text></g>
+        </svg>
+      </figure>
+      <ol>
+        <li><strong>Punching and shearing: highest.</strong> In the narrow zone at the cut edge, the metal is strained until it fractures; that is how it separates. That edge is also work-hardened and rough, which is why holes punched close to a bend tend to crack and why burrs matter for fatigue.</li>
+        <li><strong>Coining the bevel.</strong> Squeezing the edge from 3 mm to 1.5 mm gives a true strain of ln(3/1.5) ≈ 0.69, or 69%. That is very large plastic flow, but the metal is squeezed rather than pulled apart, so it does not crack.</li>
+        <li><strong>The 90° bend.</strong> Outer surface strain ≈ t / (2R + t) = 3 / (9 + 3) = 25%. The outside stretches, the inside compresses, and the middle of the thickness barely changes. A tighter radius raises this strain and can crack the outside of the bend.</li>
+        <li><strong>The embossed rib.</strong> Shallow stretching, typically 5–15% depending on depth. It adds stiffness without adding much strain.</li>
+        <li><strong>Flat areas:</strong> almost no strain.</li>
+      </ol>
+      <p><strong>How you would check it:</strong> print a grid of circles on the blank and measure how they stretch (circle grid analysis), map hardness across the part, or run a forming simulation. These percentages are rough teaching estimates; real values depend on tooling clearance, die radius, and the material.</p>
+    </div></details>
+    <p class="tq-testing"><strong>Watch out:</strong> many students say "the bend" because it is the biggest visible shape change. A large visible change does not mean the largest strain. Strain is about how much the metal deforms in one small region.</p>
+  </article>
+
+  <!-- Exam 3: rent vs buy -->
+  <article class="tq-card" id="exam-rent-buy">
+    <header><span class="tq-num">Exam 03 · Engineering economics</span><h5>Rent or buy a laser cutter?</h5></header>
+    <p class="tq-prompt">A new product needs a fiber laser cutter for <strong>6 months</strong>, running <strong>160 hours per month</strong>. You have two options:</p>
+    <div class="tq-table-wrap"><table class="tq-table">
+      <thead><tr><th scope="col"></th><th scope="col">Option A · Rent (full service)</th><th scope="col">Option B · Buy</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Up-front cost</th><td>$0</td><td>$110,000 machine</td></tr>
+        <tr><th scope="row">Monthly fee</th><td>$9,000 (includes the vendor's operator and maintenance)</td><td>$400 maintenance</td></tr>
+        <tr><th scope="row">Labor</th><td>Included</td><td>New operator at $28/hr, plus 35% for benefits, payroll taxes and overhead</td></tr>
+        <tr><th scope="row">One-time hiring</th><td>None</td><td>$6,000 recruiting and training</td></tr>
+      </tbody>
+    </table></div>
+    <ol class="tq-questions"><li>Which option is cheaper for the 6-month run?</li><li>If the product keeps running, how many months until buying pays for itself?</li><li>How does that change if you could sell the machine for $40,000 at the end?</li></ol>
+    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Split each option into a <strong>fixed cost</strong> (paid once) and a <strong>monthly cost</strong>. The fully loaded labor rate is $28 × 1.35. Buying pays for itself when the money it saves each month adds up to its extra up-front cost.</p></div></details>
+    <details class="tq-reveal tq-answer"><summary>Show the answer</summary><div class="tq-reveal-body">
+      <p><strong>Set it up.</strong> Loaded labor = $28 × 1.35 = $37.80/hr, so labor is $37.80 × 160 = $6,048 per month.</p>
+      <ul>
+        <li><strong>Rent:</strong> $0 fixed + $9,000/month.</li>
+        <li><strong>Buy:</strong> $116,000 fixed ($110,000 + $6,000) + $6,448/month ($6,048 labor + $400 maintenance).</li>
+      </ul>
+      <p><strong>1. Six months:</strong> Rent = 6 × $9,000 = <strong>$54,000</strong>. Buy = $116,000 + 6 × $6,448 = <strong>$154,688</strong>. <strong>Renting is about $100,700 cheaper</strong> for the short run.</p>
+      <p><strong>2. Break-even:</strong> buying saves $9,000 − $6,448 = $2,552 per month. $116,000 ÷ $2,552 ≈ <strong>45.5 months, so buying pays off after about 46 months (almost 4 years)</strong>.</p>
+      <figure class="tq-figure">
+        <svg viewBox="0 0 520 240" role="img" aria-labelledby="be-t"><title id="be-t">Total cost over time. Renting starts at zero and rises 9,000 dollars per month. Buying starts at 116,000 dollars and rises 6,448 dollars per month. The lines cross at about 45.5 months.</title>
+          <g stroke="currentColor" stroke-width="1" fill="none"><path d="M60 20v180h440"/></g>
+          <g stroke="var(--line)" stroke-width="1"><path d="M60 140h440M60 80h440M60 20h440"/></g>
+          <g font-family="sans-serif" font-size="11" fill="currentColor" text-anchor="end"><text x="54" y="204">$0</text><text x="54" y="144">$200k</text><text x="54" y="84">$400k</text><text x="54" y="24">$600k</text></g>
+          <g font-family="sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><text x="60" y="216">0</text><text x="207" y="216">20</text><text x="353" y="216">40</text><text x="500" y="216">60</text><text x="280" y="234">Months of production</text></g>
+          <path d="M60 200 500 38" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <path d="M60 165.2 500 49.1" stroke="var(--scarlet)" stroke-width="3"/>
+          <circle cx="393.7" cy="77.2" r="6" fill="var(--scarlet)"/>
+          <path d="M393.7 77.2V200" stroke="var(--scarlet)" stroke-dasharray="3 3"/>
+          <g font-family="sans-serif" font-size="12" font-weight="700" fill="currentColor"><text x="382" y="66" text-anchor="end" fill="var(--scarlet)">Break-even ≈ 45.5 months</text><text x="470" y="72" fill="var(--scarlet)">Buy</text><text x="462" y="30">Rent</text></g>
+        </svg>
+      </figure>
+      <p><strong>3. With $40,000 resale:</strong> the real up-front cost drops to $76,000, so break-even is $76,000 ÷ $2,552 ≈ <strong>30 months</strong>. Over the 6-month run, buying still costs about $60,700 more after resale.</p>
+      <p><strong>What to mention:</strong> this ignores the time value of money, taxes and depreciation, downtime risk, whether the machine could be used for other products, and whether you can hire a good operator quickly. Say which of these could change the decision. Interviewers want to hear your judgment as well as the arithmetic.</p>
+    </div></details>
+    <p class="tq-testing"><strong>Say it out loud:</strong> "Renting wins for a short, uncertain run. Buying only makes sense if we're confident the work will last past the break-even point, about four years here."</p>
+  </article>
+</div>
 </section>
 
 <!-- ── 13 CAREER FAIR ── -->

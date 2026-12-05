@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v37-gearly-2';
+const CACHE_NAME = 'asme-career-packet-v38-technical';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,12 +10,14 @@ const APP_SHELL = [
   './assets/gearly/sprites/gearly-centered-wave.webp',
   './assets/gearly/sprites/gearly-neutral-head.webp',
   './assets/gearly/sprites/gearly-thinking-chin.webp',
-  './assets/field-guide.css?v=34',
+  './assets/field-guide.css?v=35',
   './manifest.webmanifest',
   './assets/asme-career-logo.png',
   './assets/templates/ASME_Resume_Template.docx',
   './assets/templates/ASME_Project_Portfolio_Template.docx',
-  './assets/templates/ASME_Application_Tracker.xlsx'
+  './assets/templates/ASME_Application_Tracker.xlsx',
+  './assets/guides/ME_Technical_Interview_Field_Guide.pdf',
+  './assets/guides/ME_Technical_Interview_Field_Guide_Part2.pdf'
 ];
 
 self.addEventListener('install', event => {
