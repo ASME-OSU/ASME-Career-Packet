@@ -1931,41 +1931,42 @@
     <header><span class="tq-num">Exam 03 · Engineering economics</span><h5>Rent or buy a laser cutter?</h5></header>
     <p class="tq-prompt">A new product needs a fiber laser cutter for <strong>6 months</strong>, running <strong>160 hours per month</strong>. You have two options:</p>
     <div class="tq-table-wrap"><table class="tq-table">
-      <thead><tr><th scope="col"></th><th scope="col">Option A · Rent (full service)</th><th scope="col">Option B · Buy</th></tr></thead>
+      <thead><tr><th scope="col"></th><th scope="col">Option A · Rent</th><th scope="col">Option B · Buy</th></tr></thead>
       <tbody>
         <tr><th scope="row">Up-front cost</th><td>$0</td><td>$110,000 machine</td></tr>
-        <tr><th scope="row">Monthly fee</th><td>$9,000 (includes the vendor's operator and maintenance)</td><td>$400 maintenance</td></tr>
-        <tr><th scope="row">Labor</th><td>Included</td><td>New operator at $28/hr, plus 35% for benefits, payroll taxes and overhead</td></tr>
-        <tr><th scope="row">One-time hiring</th><td>None</td><td>$6,000 recruiting and training</td></tr>
+        <tr><th scope="row">Monthly fee</th><td>$3,500 rental (includes maintenance)</td><td>$400 maintenance</td></tr>
+        <tr><th scope="row">Labor</th><td>Hire a new operator at $28/hr, plus 35% for benefits, payroll taxes and overhead</td><td>Your existing operator runs it, so no added labor</td></tr>
+        <tr><th scope="row">One-time hiring</th><td>$6,000 recruiting and training</td><td>None</td></tr>
       </tbody>
     </table></div>
     <ol class="tq-questions"><li>Which option is cheaper for the 6-month run?</li><li>If the product keeps running, how many months until buying pays for itself?</li><li>How does that change if you could sell the machine for $40,000 at the end?</li></ol>
-    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Split each option into a <strong>fixed cost</strong> (paid once) and a <strong>monthly cost</strong>. The fully loaded labor rate is $28 × 1.35. Buying pays for itself when the money it saves each month adds up to its extra up-front cost.</p></div></details>
+    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Split each option into a <strong>fixed cost</strong> (paid once) and a <strong>monthly cost</strong>. Don't forget that renting also brings a new employee: the fully loaded labor rate is $28 × 1.35. Buying pays for itself when the money it saves each month adds up to its extra up-front cost.</p></div></details>
     <details class="tq-reveal tq-answer"><summary>Show the answer</summary><div class="tq-reveal-body">
-      <p><strong>Set it up.</strong> Loaded labor = $28 × 1.35 = $37.80/hr, so labor is $37.80 × 160 = $6,048 per month.</p>
+      <p><strong>Set it up.</strong> Loaded labor = $28 × 1.35 = $37.80/hr, so the new operator costs $37.80 × 160 = $6,048 per month.</p>
       <ul>
-        <li><strong>Rent:</strong> $0 fixed + $9,000/month.</li>
-        <li><strong>Buy:</strong> $116,000 fixed ($110,000 + $6,000) + $6,448/month ($6,048 labor + $400 maintenance).</li>
+        <li><strong>Rent:</strong> $6,000 fixed (hiring and training) + $9,548/month ($3,500 rental + $6,048 operator).</li>
+        <li><strong>Buy:</strong> $110,000 fixed + $400/month maintenance. The existing operator adds no new cost.</li>
       </ul>
-      <p><strong>1. Six months:</strong> Rent = 6 × $9,000 = <strong>$54,000</strong>. Buy = $116,000 + 6 × $6,448 = <strong>$154,688</strong>. <strong>Renting is about $100,700 cheaper</strong> for the short run.</p>
-      <p><strong>2. Break-even:</strong> buying saves $9,000 − $6,448 = $2,552 per month. $116,000 ÷ $2,552 ≈ <strong>45.5 months, so buying pays off after about 46 months (almost 4 years)</strong>.</p>
+      <p><strong>1. Six months:</strong> Rent = $6,000 + 6 × $9,548 = <strong>$63,288</strong>. Buy = $110,000 + 6 × $400 = <strong>$112,400</strong>. <strong>Renting is about $49,100 cheaper</strong> for the short run, even with the new hire.</p>
+      <p><strong>2. Break-even:</strong> buying saves $9,548 − $400 = $9,148 per month and costs $110,000 − $6,000 = $104,000 more up front. $104,000 ÷ $9,148 ≈ <strong>11.4 months, so buying is cheaper from month 12 on</strong>.</p>
       <figure class="tq-figure">
-        <svg viewBox="0 0 520 240" role="img" aria-labelledby="be-t"><title id="be-t">Total cost over time. Renting starts at zero and rises 9,000 dollars per month. Buying starts at 116,000 dollars and rises 6,448 dollars per month. The lines cross at about 45.5 months.</title>
+        <svg viewBox="0 0 520 240" role="img" aria-labelledby="be-t"><title id="be-t">Total cost over time. Renting starts at 6,000 dollars and rises 9,548 dollars per month. Buying starts at 110,000 dollars and rises 400 dollars per month. At the 6-month mark renting is cheaper. The lines cross at about 11.4 months.</title>
           <g stroke="currentColor" stroke-width="1" fill="none"><path d="M60 20v180h440"/></g>
-          <g stroke="var(--line)" stroke-width="1"><path d="M60 140h440M60 80h440M60 20h440"/></g>
-          <g font-family="sans-serif" font-size="11" fill="currentColor" text-anchor="end"><text x="54" y="204">$0</text><text x="54" y="144">$200k</text><text x="54" y="84">$400k</text><text x="54" y="24">$600k</text></g>
-          <g font-family="sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><text x="60" y="216">0</text><text x="207" y="216">20</text><text x="353" y="216">40</text><text x="500" y="216">60</text><text x="280" y="234">Months of production</text></g>
-          <path d="M60 200 500 38" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 5"/>
-          <path d="M60 165.2 500 49.1" stroke="var(--scarlet)" stroke-width="3"/>
-          <circle cx="393.7" cy="77.2" r="6" fill="var(--scarlet)"/>
-          <path d="M393.7 77.2V200" stroke="var(--scarlet)" stroke-dasharray="3 3"/>
-          <g font-family="sans-serif" font-size="12" font-weight="700" fill="currentColor"><text x="382" y="66" text-anchor="end" fill="var(--scarlet)">Break-even ≈ 45.5 months</text><text x="470" y="72" fill="var(--scarlet)">Buy</text><text x="462" y="30">Rent</text></g>
+          <g stroke="var(--line)" stroke-width="1"><path d="M60 128h440M60 56h440"/></g>
+          <g font-family="sans-serif" font-size="11" fill="currentColor" text-anchor="end"><text x="54" y="204">$0</text><text x="54" y="132">$100k</text><text x="54" y="60">$200k</text></g>
+          <g font-family="sans-serif" font-size="11" fill="currentColor" text-anchor="middle"><text x="60" y="216">0</text><text x="170" y="216">6</text><text x="280" y="216">12</text><text x="390" y="216">18</text><text x="500" y="216">24</text><text x="280" y="234">Months of production</text></g>
+          <path d="M170 24V200" stroke="currentColor" stroke-width="1" stroke-dasharray="2 4" opacity=".6"/>
+          <path d="M60 195.7 500 30.7" stroke="currentColor" stroke-width="2.5" stroke-dasharray="7 5"/>
+          <path d="M60 120.8 500 113.9" stroke="var(--scarlet)" stroke-width="3"/>
+          <circle cx="268.4" cy="117.5" r="6" fill="var(--scarlet)"/>
+          <path d="M268.4 117.5V200" stroke="var(--scarlet)" stroke-dasharray="3 3"/>
+          <g font-family="sans-serif" font-size="12" font-weight="700" fill="currentColor"><text x="280" y="145" fill="var(--scarlet)">Break-even ≈ 11.4 months</text><text x="470" y="106" fill="var(--scarlet)">Buy</text><text x="392" y="40">Rent</text><text x="176" y="34" font-size="11" font-weight="400">6-month run</text></g>
         </svg>
       </figure>
-      <p><strong>3. With $40,000 resale:</strong> the real up-front cost drops to $76,000, so break-even is $76,000 ÷ $2,552 ≈ <strong>30 months</strong>. Over the 6-month run, buying still costs about $60,700 more after resale.</p>
-      <p><strong>What to mention:</strong> this ignores the time value of money, taxes and depreciation, downtime risk, whether the machine could be used for other products, and whether you can hire a good operator quickly. Say which of these could change the decision. Interviewers want to hear your judgment as well as the arithmetic.</p>
+      <p><strong>3. With $40,000 resale:</strong> buying's extra up-front cost drops to $64,000, so break-even is $64,000 ÷ $9,148 ≈ <strong>7 months</strong>. Even then, over the 6-month run renting is still about $9,100 cheaper ($63,288 vs. $72,400 after resale).</p>
+      <p><strong>What to mention:</strong> the big assumption is that your existing operator really has spare time; if not, buying needs a new hire too and the answer changes. Also note that this ignores the time value of money, taxes and depreciation, downtime risk, and whether the machine could be used for other products. Say which of these could change the decision. Interviewers want to hear your judgment as well as the arithmetic.</p>
     </div></details>
-    <p class="tq-testing"><strong>Say it out loud:</strong> "Renting wins for a short, uncertain run. Buying only makes sense if we're confident the work will last past the break-even point, about four years here."</p>
+    <p class="tq-testing"><strong>Say it out loud:</strong> "For a 6-month run, renting is cheaper even with a new hire. If the product will run longer than about a year, buying wins because we avoid adding a person."</p>
   </article>
 </div>
 </section>
