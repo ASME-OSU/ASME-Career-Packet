@@ -737,3 +737,46 @@ html[data-theme="dark"] .tq-figure,html[data-theme="dark"] .tq-reveal,html[data-
 }
 @media screen and (min-width:1600px){main{zoom:1.1}}
 @media screen and (min-width:1850px){main{zoom:1.15}}
+
+/* Visual polish: problem headers, answer highlights, hint/answer styles, chapter bands, diagram type, motion. */
+.tq-card>header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:start}
+.tq-icon{width:40px;height:40px;padding:6px;border-radius:10px;background:var(--scarlet-dim);color:var(--scarlet);flex:none}
+.tq-head .tq-num{margin-bottom:4px}
+.tq-level{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:5px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;margin-top:2px}
+.tq-level-1{color:#2e7d4f}.tq-level-2{color:#a8650b}.tq-level-3{color:var(--scarlet)}
+html[data-theme="dark"] .tq-level-1{color:#7fd3a0}html[data-theme="dark"] .tq-level-2{color:#f0b55c}
+@media(max-width:600px){.tq-card>header{grid-template-columns:auto minmax(0,1fr);gap:10px}.tq-level{grid-column:2;justify-self:start;margin-top:0}.tq-icon{width:34px;height:34px;padding:5px}}
+
+.tq-result{display:grid;gap:2px;margin:-2px 0 16px;padding:14px 18px;border-left:4px solid var(--scarlet);background:var(--scarlet-dim);border-radius:0 6px 6px 0}
+.tq-result>span{font:600 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--scarlet)}
+.tq-result>strong{font:600 clamp(24px,2.4vw,32px)/1.15 var(--sans);letter-spacing:-.02em;color:var(--scarlet)!important}
+.tq-card .tq-result>p{margin:4px 0 0;font-size:14px;color:var(--ink)}
+
+.tq-reveal>summary::before{content:"";flex:none;width:26px;height:26px;border-radius:50%;margin-right:-2px;background:center/16px 16px no-repeat}
+.tq-reveal>summary{justify-content:flex-start}
+.tq-reveal>summary::after{margin-left:auto}
+.tq-hint{background:var(--bg2)}
+.tq-hint>summary{color:var(--body)}
+.tq-hint>summary::before{background-color:var(--card,#fff);border:1px solid var(--line);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a8650b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 18h6M10 21h4M8.5 14.5A6 6 0 1 1 15.5 14.5c-.8.7-1.5 1.6-1.5 2.5h-4c0-.9-.7-1.8-1.5-2.5z'/%3E%3C/svg%3E")}
+.tq-answer{border-left:4px solid var(--scarlet)}
+.tq-answer>summary{font-weight:600}
+.tq-answer>summary::before{background-color:var(--scarlet);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
+
+.sh[data-num]{position:relative;isolation:isolate}
+.sh[data-num]::before{content:attr(data-num);position:absolute;z-index:-1;left:-8px;top:-46px;font:400 clamp(96px,9vw,150px)/1 var(--display);letter-spacing:-.04em;color:var(--scarlet);opacity:.08;pointer-events:none}
+@media screen{
+  main{--band:color-mix(in srgb,var(--bg) 93%,var(--ink))}
+  main>section[id]:nth-of-type(even){background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(-40px -100vmax);padding-bottom:8px}
+}
+html[data-theme="dark"] main{--band:color-mix(in srgb,var(--bg) 92%,#fff)}
+
+.tq-figure svg text,.tq-figure svg [font-family]{font-family:var(--sans)}
+.tq-figure{box-shadow:0 1px 0 var(--line)}
+
+@media(prefers-reduced-motion:no-preference){
+  .tq-card,.tq-reveal{transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+  @media(hover:hover){.tq-card:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(0,0,0,.25)}.tq-reveal>summary:hover{color:var(--scarlet)}}
+  main details[open]>:not(summary){animation:tq-open .28s ease both}
+  @keyframes tq-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+}
+@media print{.tq-icon,.sh[data-num]::before{display:none}.tq-result{background:none}main>section[id]{background:none!important;box-shadow:none!important;clip-path:none!important}}
