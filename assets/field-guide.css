@@ -782,3 +782,12 @@ html[data-theme="dark"] main{--band:color-mix(in srgb,var(--bg) 92%,#fff)}
   @keyframes tq-open{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 }
 @media print{.tq-icon,.sh[data-num]::before{display:none}.tq-result{background:none}main>section[id]{background:none!important;box-shadow:none!important;clip-path:none!important}}
+.tq-figure.tq-wide svg{max-width:780px}
+.tq-table caption{caption-side:top;text-align:left;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--scarlet);padding:0 0 8px}
+.tq-table.tq-report{min-width:0}
+.tq-swipe{display:none}
+@media(max-width:600px){
+  .tq-figure.tq-wide{overflow-x:auto}
+  .tq-figure.tq-wide svg{min-width:560px}
+  .tq-swipe{display:block;font-size:11px;color:var(--muted);text-align:center;padding-top:6px;position:sticky;left:0}
+}
