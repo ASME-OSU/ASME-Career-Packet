@@ -884,3 +884,20 @@ html[data-theme="dark"] main{--band:color-mix(in srgb,var(--bg) 92%,#fff)}
   .story-form>div:has(#s-sit) textarea,.story-form>div:has(#s-act) textarea,.story-form>div:has(#s-res) textarea{flex:1;min-height:120px}
   .story-form>div:has(#s-also){grid-column:1/-1}
 }
+/* LinkedIn chapter: one gap size between every block. */
+#linkedin-url{margin-bottom:24px}
+#linkedin>.g2{gap:24px}
+.li-side{display:flex;flex-direction:column;gap:24px}
+.li-side>.card{flex:1}
+/* Interview story card: grow the blocks to match the example beside it instead of leaving gaps. */
+.star-visual{display:flex;flex-direction:column;gap:14px}
+.star-visual .star-track{margin-top:0;flex:2 1 auto}
+@media(min-width:801px){
+  .star-visual .star-track{grid-template-rows:1fr auto auto;row-gap:0}
+  .star-track>div{display:grid;grid-row:span 3;grid-template-rows:subgrid}
+  .star-track>div b{margin-bottom:0}
+  .star-track>div strong{align-self:end;padding-top:18px}
+}
+.star-visual .star-stories{flex:1 1 auto;display:flex;flex-direction:column}
+.star-stories-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:12px;color:var(--body);flex:1;align-content:space-evenly}
+.star-stories-list>div:last-child{grid-column:1/-1}
