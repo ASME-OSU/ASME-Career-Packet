@@ -719,3 +719,7 @@ html[data-theme="dark"] .tq-figure,html[data-theme="dark"] .tq-reveal,html[data-
   .tq-scroll svg{min-width:0}
   .tq-reveal-body{padding:12px 10px 16px}
 }
+.tq-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:center}
+.tq-split svg{max-width:none}
+@media(max-width:760px){.tq-split{grid-template-columns:1fr;gap:12px}.tq-split .tq-split-detail{max-width:420px;margin:0 auto}}
+.tq-figure svg.tq-compact{max-width:360px}
