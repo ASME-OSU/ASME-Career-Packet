@@ -31,7 +31,7 @@ An interactive professional-development guide for Ohio State engineering student
 
 Application strategy, student support and scam awareness, a worked beam interview example, responsible AI practice, portfolio permissions, full-time offer questions, and negotiation/acceptance/decline templates complement the original 21 chapters.
 
-The Technical Prep chapter also includes practice problems drawn from recent engineering interviews: four logic questions (pancake scheduling, burnt-out bulb, pipe leak search, nut-and-bolt price) and three technical-exam problems (production-line bottleneck, forming-strain ranking, rent-vs-buy break-even), each with a hint, a revealable answer, and diagrams. The downloadable Mechanical Engineering Technical Interview Field Guide and Fundamentals Workbook (`assets/guides/`) accompany them.
+The Technical Prep chapter also includes practice problems drawn from recent engineering interviews: five logic questions (pancake scheduling, burnt-out bulb, pipe leak search, nut-and-bolt price, nine dots) and three technical-exam problems (production-line bottleneck, forming-strain ranking, rent-vs-buy break-even), each with a hint, a revealable answer, and diagrams. The downloadable Mechanical Engineering Technical Interview Field Guide and Fundamentals Workbook (`assets/guides/`) accompany them.
 
 ## Privacy
 

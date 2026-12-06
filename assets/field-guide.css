@@ -713,3 +713,9 @@ html[data-theme="dark"] .tq-figure,html[data-theme="dark"] .tq-reveal,html[data-
 .tq-flow{animation:tq-flow 1.2s linear infinite}
 @keyframes tq-flow{to{stroke-dashoffset:-18}}
 @media(prefers-reduced-motion:reduce){.tq-flow{animation:none}}
+@media(max-width:600px){
+  .tq-figure{width:calc(100vw - 16px);margin-left:calc(50% - 50vw + 8px);margin-right:0;padding:8px 4px;border-radius:4px}
+  .tq-reveal{overflow:visible}
+  .tq-scroll svg{min-width:0}
+  .tq-reveal-body{padding:12px 10px 16px}
+}
