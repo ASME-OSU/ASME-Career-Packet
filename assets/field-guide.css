@@ -765,7 +765,7 @@ html[data-theme="dark"] .tq-level-1{color:#7fd3a0}html[data-theme="dark"] .tq-le
 .tq-answer>summary::before{background-color:var(--scarlet);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 
 .sh[data-num]{position:relative;isolation:isolate}
-.sh[data-num]::before{content:attr(data-num);position:absolute;z-index:-1;left:-8px;top:-46px;font:400 clamp(96px,9vw,150px)/1 var(--display);letter-spacing:-.04em;color:var(--scarlet);opacity:.08;pointer-events:none}
+.sh[data-num] .sh-left{position:relative;padding-left:clamp(62px,6vw,84px)}.sh[data-num]::before{content:attr(data-num);position:absolute;left:0;top:-2px;font:400 clamp(52px,5vw,70px)/.9 var(--display);letter-spacing:-.05em;color:var(--scarlet);pointer-events:none}@media(max-width:700px){.sh[data-num] .sh-left{padding-left:56px}.sh[data-num]::before{font-size:46px;top:0}}
 @media screen{
   main{--band:color-mix(in srgb,var(--bg) 93%,var(--ink))}
   main>section[id]:nth-of-type(even){background:var(--band);box-shadow:0 0 0 100vmax var(--band);clip-path:inset(-40px -100vmax);padding-bottom:8px}
