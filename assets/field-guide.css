@@ -726,3 +726,14 @@ html[data-theme="dark"] .tq-figure,html[data-theme="dark"] .tq-reveal,html[data-
 .tq-split svg{max-width:none}
 @media(max-width:760px){.tq-split{grid-template-columns:1fr;gap:12px}.tq-split .tq-split-detail{max-width:340px;margin:0 auto}}
 .tq-figure svg.tq-compact{max-width:360px}
+
+/* Wide screens: keep reading lines short, size page-like and drawn figures to scale, and enlarge text. */
+@media screen and (min-width:1400px){
+  main p,main li,main dd{max-width:84ch}
+  .sample-layout{grid-template-columns:minmax(230px,420px) minmax(0,860px);justify-content:center}
+  .beam-views{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .fixture-figure svg{max-width:620px;margin:0 auto}
+  main .callout,.tq-testing{width:fit-content;max-width:100%}
+}
+@media screen and (min-width:1600px){main{zoom:1.1}}
+@media screen and (min-width:1850px){main{zoom:1.15}}
