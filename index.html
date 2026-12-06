@@ -1721,12 +1721,12 @@
   <div class="tq-download" id="technical-field-guide">
     <svg class="tq-download-icon" viewBox="0 0 48 48" aria-hidden="true"><path d="M12 5h17l9 9v29H12z" fill="var(--bg2)" stroke="currentColor" stroke-width="2"/><path d="M29 5v9h9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M18 24h14M18 30h14M18 36h9" stroke="var(--scarlet)" stroke-width="2.5" stroke-linecap="round"/></svg>
     <div>
-      <span class="visual-kicker">DOWNLOADABLE CHEAT SHEET</span>
-      <h4>Mechanical Engineering Technical Interview Field Guide</h4>
-      <p>Matches a symptom to the physics, the equation, and a clear one-sentence explanation. Covers stiffness, yield, buckling, vibration, fatigue, stress concentration, bolted joints, thermal expansion, heat transfer, fluids, and pressure vessels, each with diagrams, common mistakes, and a "say it" line. Part 2 adds statics, free-body diagrams, and ten practice answers.</p>
+      <span class="visual-kicker">DOWNLOADABLE CHEAT SHEET AND WORKBOOK</span>
+      <h4>Mechanical Engineering Technical Interview Field Guide &amp; Workbook</h4>
+      <p>The <strong>Field Guide</strong> matches a symptom to the physics, the equation, and a clear one-sentence explanation. It covers stiffness, yield, buckling, vibration, fatigue, stress concentration, bolted joints, thermal expansion, heat transfer, fluids, and pressure vessels, with diagrams, common mistakes, a "say it" line, and a plain-English decoder for every symbol. The <strong>Fundamentals Workbook</strong> is its companion: a short learning brief and 17 practice problems with room to work, hints, an answer key, and full worked solutions.</p>
       <div class="tq-download-links">
-        <a href="assets/guides/ME_Technical_Interview_Field_Guide.pdf" target="_blank" rel="noopener" download>Field Guide (PDF, 8 pages)</a>
-        <a href="assets/guides/ME_Technical_Interview_Field_Guide_Part2.pdf" target="_blank" rel="noopener" download>Part 2: Foundations &amp; Practice (PDF, 2 pages)</a>
+        <a href="assets/guides/ME_Technical_Interview_Field_Guide.pdf" target="_blank" rel="noopener" download>Field Guide (PDF, 10 pages)</a>
+        <a href="assets/guides/ME_Fundamentals_Workbook.pdf" target="_blank" rel="noopener" download>Fundamentals Workbook (PDF, 27 pages)</a>
       </div>
     </div>
   </div>
@@ -1869,6 +1869,43 @@
       <p><strong>The general rule:</strong> start in the middle so each hole splits what is left as evenly as possible. This is a binary search, and engineers use the same idea to find a bad connector in a long wiring harness or a bad step in a long process.</p>
     </div></details>
     <p class="tq-testing"><strong>What they are testing:</strong> whether you choose tests that tell you the most, instead of checking one spot at a time.</p>
+  </article>
+  <!-- Logic 4: nut and bolt -->
+  <article class="tq-card" id="puzzle-nut-bolt">
+    <header><span class="tq-num">Logic 04</span><h5>A nut and a bolt cost $1.10</h5></header>
+    <p class="tq-prompt">A <strong>nut and a bolt</strong> cost <strong>$1.10</strong> together. The bolt costs <strong>$1.00 more</strong> than the nut. How much does the nut cost?</p>
+    <figure class="tq-figure">
+      <svg viewBox="0 0 520 150" role="img" aria-labelledby="nb-setup-t"><title id="nb-setup-t">A bolt and a hex nut with a combined price tag of 1 dollar 10 cents. The bolt costs 1 dollar more than the nut.</title>
+        <g stroke="currentColor" stroke-width="2.5" fill="var(--bg2)">
+          <path d="M60 50h36v52H60z"/><path d="M96 64h150v24H96z"/>
+          <path d="M330 52l22-13h26l22 13v26l-22 13h-26l-22-13z"/>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M112 64l-6 24M130 64l-6 24M148 64l-6 24M166 64l-6 24M184 64l-6 24M202 64l-6 24M220 64l-6 24M238 64l-6 24"/><circle cx="365" cy="65" r="11" fill="var(--card,#fff)"/></g>
+        <g font-family="sans-serif" font-size="13" fill="currentColor" text-anchor="middle"><text x="153" y="122">Bolt = nut + $1.00</text><text x="365" y="122">Nut = ?</text></g>
+        <g><rect x="410" y="20" width="92" height="34" rx="6" fill="var(--scarlet)"/><text x="456" y="43" font-family="sans-serif" font-size="17" font-weight="700" fill="#fff" text-anchor="middle">$1.10</text><text x="456" y="72" font-family="sans-serif" font-size="11" fill="currentColor" text-anchor="middle">together</text></g>
+      </svg>
+    </figure>
+    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Most people say 10 cents right away. Check it: if the nut is $0.10, the bolt is $1.10 and the total is $1.20, not $1.10. Instead of guessing, write two equations, one for the total and one for the difference, and substitute.</p></div></details>
+    <details class="tq-reveal tq-answer"><summary>Show the answer</summary><div class="tq-reveal-body">
+      <figure class="tq-figure">
+        <svg viewBox="0 0 520 150" role="img" aria-labelledby="nb-ans-t"><title id="nb-ans-t">Bar model. The nut is one block n. The bolt is a block n plus a 1 dollar block. Together they make 1 dollar 10 cents, so two n blocks equal 10 cents and n is 5 cents.</title>
+          <g font-family="sans-serif" font-size="13" fill="currentColor"><text x="0" y="42">Nut</text><text x="0" y="92">Bolt</text></g>
+          <g stroke="currentColor" stroke-width="1.5"><rect x="60" y="24" width="40" height="28" fill="var(--scarlet-dim)"/><rect x="60" y="74" width="40" height="28" fill="var(--scarlet-dim)"/><rect x="100" y="74" width="330" height="28" fill="var(--bg2)"/></g>
+          <g font-family="sans-serif" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle"><text x="80" y="43">n</text><text x="80" y="93">n</text><text x="265" y="93">$1.00</text></g>
+          <path d="M440 24v78" stroke="var(--scarlet)" stroke-width="2"/>
+          <g font-family="sans-serif" font-size="13" fill="currentColor"><text x="450" y="58">total</text><text x="450" y="76" font-weight="700" fill="var(--scarlet)">$1.10</text></g>
+          <text x="60" y="134" font-family="sans-serif" font-size="13" fill="currentColor">2n + $1.00 = $1.10  →  2n = $0.10  →  <tspan font-weight="700" fill="var(--scarlet)">n = $0.05</tspan></text>
+        </svg>
+      </figure>
+      <ol>
+        <li><strong>Write the two equations.</strong> Let <em>b</em> be the bolt and <em>n</em> the nut, in dollars: <em>b</em> + <em>n</em> = 1.10 and <em>b</em> = <em>n</em> + 1.00.</li>
+        <li><strong>Substitute.</strong> (<em>n</em> + 1.00) + <em>n</em> = 1.10, so 2<em>n</em> = 0.10.</li>
+        <li><strong>Solve.</strong> <em>n</em> = <strong>$0.05</strong>. The nut costs 5 cents and the bolt costs $1.05.</li>
+        <li><strong>Check.</strong> $1.05 + $0.05 = $1.10, and $1.05 − $0.05 = $1.00. Both conditions hold.</li>
+      </ol>
+      <p><strong>Why people miss it:</strong> "$1.10 minus $1.00" jumps out, so 10 cents feels right. Engineers get caught the same way when they trust a quick estimate without checking it against every requirement.</p>
+    </div></details>
+    <p class="tq-testing"><strong>What they are testing:</strong> whether you slow down, set up the equations, and check your answer instead of blurting out the first number.</p>
   </article>
 
   <h4 class="tq-group" id="exam-practice"><span>Part B</span> Technical exam practice</h4>
