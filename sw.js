@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v51-wide-screen-fill';
+const CACHE_NAME = 'asme-career-packet-v52-even-gaps';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,7 +10,7 @@ const APP_SHELL = [
   './assets/gearly/sprites/gearly-centered-wave.webp',
   './assets/gearly/sprites/gearly-neutral-head.webp',
   './assets/gearly/sprites/gearly-thinking-chin.webp',
-  './assets/field-guide.css?v=49',
+  './assets/field-guide.css?v=50',
   './manifest.webmanifest',
   './assets/asme-career-logo.png',
   './assets/templates/ASME_Resume_Template.docx',
