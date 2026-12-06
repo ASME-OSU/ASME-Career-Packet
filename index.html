@@ -666,7 +666,7 @@
       #print-stories p{font-size:12px;line-height:1.5}
     }
   </style>
-  <link rel="stylesheet" href="assets/field-guide.css?v=35">
+  <link rel="stylesheet" href="assets/field-guide.css?v=36">
   <link rel="stylesheet" href="assets/gearly/career-gearly.css?v=8">
   <script src="assets/gearly/career-engine.js?v=6" defer></script>
   <script src="assets/gearly/career-gearly.js?v=8" defer></script>
@@ -1808,39 +1808,65 @@
   <!-- Logic 3: pipe -->
   <article class="tq-card" id="puzzle-pipe">
     <header><span class="tq-num">Logic 03</span><h5>Find the leak in the wall for the least money</h5></header>
-    <p class="tq-prompt">A pipe runs through a wall and leaks somewhere along its length. Split the pipe into <strong>five equal sections</strong>. Each hole you drill in the wall costs <strong>$500</strong>. A hole drilled where two sections meet lets you see which way the water is running, so it tells you whether the leak is to the <strong>left or right</strong> of that point. What is the fewest holes that will <em>always</em> find the leaking section, and how much will it cost?</p>
+    <p class="tq-prompt">Water runs through a pipe inside a wall, and the pipe leaks somewhere. The wall is split into <strong>five equal sections</strong>. Each hole you drill costs <strong>$500</strong>. When you drill into a section, you can look inside: either you <strong>see the leak</strong>, or you see water running along the pipe and can tell <strong>which side it is coming from</strong>. Where do you drill, and what is the most you will spend to find the leak?</p>
     <figure class="tq-figure">
-      <svg viewBox="0 0 520 130" role="img" aria-labelledby="pipe-setup-t"><title id="pipe-setup-t">A pipe inside a wall divided into five numbered sections. The leak location is unknown. Each hole costs 500 dollars.</title>
-        <rect x="20" y="30" width="480" height="60" fill="var(--bg2)" stroke="currentColor" stroke-width="1.5"/>
-        <rect x="40" y="52" width="440" height="16" rx="8" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/>
-        <g stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"><path d="M128 40v40M216 40v40M304 40v40M392 40v40"/></g>
-        <g font-family="sans-serif" font-size="13" font-weight="700" fill="currentColor" text-anchor="middle"><text x="84" y="110">1</text><text x="172" y="110">2</text><text x="260" y="110">3</text><text x="348" y="110">4</text><text x="436" y="110">5</text></g>
-        <text x="260" y="22" font-family="sans-serif" font-size="13" fill="var(--scarlet)" text-anchor="middle" font-weight="700">Leak: somewhere? · $500 per hole</text>
-      </svg>
+      <svg viewBox="0 0 560 150" role="img" aria-labelledby="pipe-setup-t"><title id="pipe-setup-t">Water flows through a pipe that passes through a wall. The wall is divided into five numbered sections, and the leak is in one of them. Each hole costs 500 dollars.</title>
+<text x="280" y="20" font-family="sans-serif" font-size="13" font-weight="700" fill="var(--scarlet)" text-anchor="middle">The leak is in one of these 5 sections · $500 per hole</text>
+<g font-family="sans-serif" font-size="11" fill="#2f7fc1" font-weight="700"><text x="6" y="44">Water flow →</text></g>
+<rect x="20" y="52" width="520" height="50" fill="var(--bg2)" stroke="currentColor" stroke-width="1.5"/>
+<rect x="6" y="68" width="548" height="18" rx="4" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/>
+<rect x="8" y="72" width="544" height="10" fill="#2f7fc1" opacity=".25"/>
+<path class="tq-flow" d="M10 77H550" stroke="#2f7fc1" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+<g stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"><path d="M124 54v46"/><path d="M228 54v46"/><path d="M332 54v46"/><path d="M436 54v46"/></g>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle"><text x="72" y="118">Section 1</text><text x="176" y="118">Section 2</text><text x="280" y="118">Section 3</text><text x="384" y="118">Section 4</text><text x="488" y="118">Section 5</text></g>
+<g font-family="sans-serif" font-size="16" font-weight="700" fill="var(--scarlet)" text-anchor="middle" opacity=".7"><text x="72" y="66">?</text><text x="176" y="66">?</text><text x="280" y="66">?</text><text x="384" y="66">?</text><text x="488" y="66">?</text></g>
+</svg>
     </figure>
-    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Checking one joint after another from the left could take 4 holes ($2,000). Each hole gives you a left/right answer, so where should you drill so that each answer rules out as much of the pipe as possible?</p></div></details>
+    <details class="tq-reveal tq-hint"><summary>Show a hint</summary><div class="tq-reveal-body"><p>Drilling one section at a time from one end could take 4 holes ($2,000). Each hole has three possible answers: <em>here</em>, <em>left</em> or <em>right</em>. Which section should you drill first so that every answer rules out as much of the wall as possible?</p></div></details>
     <details class="tq-reveal tq-answer"><summary>Show the answer</summary><div class="tq-reveal-body">
       <figure class="tq-figure">
-        <svg viewBox="0 0 520 220" role="img" aria-labelledby="pipe-ans-t"><title id="pipe-ans-t">Decision tree. Hole 1 near the middle, between sections 2 and 3. If the leak is left, hole 2 between sections 1 and 2 finds it. If right, hole 2 between sections 3 and 4; if still right, hole 3 between sections 4 and 5. At most three holes.</title>
-          <g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M260 44 150 92M260 44 370 92M150 116 95 164M150 116 205 164M370 116 315 164M370 116 425 164M425 188 390 202M425 188 460 202"/></g>
-          <g stroke="var(--scarlet)" stroke-width="2" fill="var(--scarlet-dim)"><rect x="190" y="14" width="140" height="30" rx="15"/><rect x="85" y="92" width="130" height="26" rx="13"/><rect x="305" y="92" width="130" height="26" rx="13"/><rect x="372" y="164" width="106" height="24" rx="12"/></g>
-          <g font-family="sans-serif" font-size="12" fill="currentColor" text-anchor="middle">
-            <text x="260" y="34" font-weight="700">Hole 1: joint 2|3</text>
-            <text x="150" y="109" font-weight="700">Hole 2: joint 1|2</text><text x="370" y="109" font-weight="700">Hole 2: joint 3|4</text>
-            <text x="186" y="66">left</text><text x="334" y="66">right</text>
-            <text x="95" y="180">Section 1</text><text x="205" y="180">Section 2</text><text x="315" y="180">Section 3</text>
-            <text x="425" y="180" font-weight="700">Hole 3: 4|5</text>
-            <text x="385" y="215">Sec. 4</text><text x="465" y="215">Sec. 5</text>
-          </g>
-        </svg>
+        <svg viewBox="0 0 560 330" role="img" aria-labelledby="pipe-ans-t"><title id="pipe-ans-t">Worst-case example. Hole 1 in section 3 shows no leak there and water coming from the right, which rules out sections 1 to 3. Hole 2 in section 4 shows no leak there and water still coming from the right, so the leak must be in section 5. Two holes find it.</title>
+<text x="20" y="20" font-family="sans-serif" font-size="13" font-weight="700" fill="currentColor">① Hole in section 3: no leak here, water comes from the right</text>
+<rect x="20" y="30" width="520" height="50" fill="var(--bg2)" stroke="currentColor" stroke-width="1.5"/>
+<rect x="6" y="46" width="548" height="18" rx="4" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/>
+<rect x="8" y="50" width="544" height="10" fill="#2f7fc1" opacity=".25"/>
+<path class="tq-flow" d="M10 55H550" stroke="#2f7fc1" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+<g stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"><path d="M124 32v46"/><path d="M228 32v46"/><path d="M332 32v46"/><path d="M436 32v46"/></g>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle"><text x="72" y="96">Section 1</text><text x="176" y="96">Section 2</text><text x="280" y="96">Section 3</text><text x="384" y="96">Section 4</text><text x="488" y="96">Section 5</text></g>
+<path d="M280 28v18" stroke="var(--scarlet)" stroke-width="4"/><circle cx="280" cy="32" r="7" fill="var(--scarlet)"/>
+<path d="M350 55H294m8-6-8 6 8 6" stroke="var(--scarlet)" stroke-width="3" fill="none"/>
+<text x="20" y="130" font-family="sans-serif" font-size="13" font-weight="700" fill="currentColor">② Hole in section 4: no leak here, still from the right</text>
+<rect x="20" y="140" width="520" height="50" fill="var(--bg2)" stroke="currentColor" stroke-width="1.5"/>
+<rect x="6" y="156" width="548" height="18" rx="4" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/>
+<rect x="8" y="160" width="544" height="10" fill="#2f7fc1" opacity=".25"/>
+<path class="tq-flow" d="M10 165H550" stroke="#2f7fc1" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+<g stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"><path d="M124 142v46"/><path d="M228 142v46"/><path d="M332 142v46"/><path d="M436 142v46"/></g>
+<rect x="20" y="139" width="104" height="52" fill="var(--bg)" opacity=".72"/>
+<rect x="124" y="139" width="104" height="52" fill="var(--bg)" opacity=".72"/>
+<rect x="228" y="139" width="104" height="52" fill="var(--bg)" opacity=".72"/>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle"><text x="72" y="206" opacity=".4">Section 1</text><text x="176" y="206" opacity=".4">Section 2</text><text x="280" y="206" opacity=".4">Section 3</text><text x="384" y="206">Section 4</text><text x="488" y="206">Section 5</text></g>
+<path d="M384 138v18" stroke="var(--scarlet)" stroke-width="4"/><circle cx="384" cy="142" r="7" fill="var(--scarlet)"/>
+<path d="M454 165H398m8-6-8 6 8 6" stroke="var(--scarlet)" stroke-width="3" fill="none"/>
+<text x="20" y="240" font-family="sans-serif" font-size="13" font-weight="700" fill="currentColor">③ Only section 5 is left: that is the leak (2 holes, $1,000)</text>
+<rect x="20" y="250" width="520" height="50" fill="var(--bg2)" stroke="currentColor" stroke-width="1.5"/>
+<rect x="6" y="266" width="548" height="18" rx="4" fill="var(--card,#fff)" stroke="currentColor" stroke-width="2"/>
+<rect x="8" y="270" width="544" height="10" fill="#2f7fc1" opacity=".25"/>
+<path class="tq-flow" d="M10 275H550" stroke="#2f7fc1" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+<g stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 4"><path d="M124 252v46"/><path d="M228 252v46"/><path d="M332 252v46"/><path d="M436 252v46"/></g>
+<rect x="20" y="249" width="104" height="52" fill="var(--bg)" opacity=".72"/>
+<rect x="124" y="249" width="104" height="52" fill="var(--bg)" opacity=".72"/>
+<rect x="228" y="249" width="104" height="52" fill="var(--bg)" opacity=".72"/>
+<rect x="332" y="249" width="104" height="52" fill="var(--bg)" opacity=".72"/>
+<g font-family="sans-serif" font-size="12" font-weight="700" fill="currentColor" text-anchor="middle"><text x="72" y="316" opacity=".4">Section 1</text><text x="176" y="316" opacity=".4">Section 2</text><text x="280" y="316" opacity=".4">Section 3</text><text x="384" y="316" opacity=".4">Section 4</text><text x="488" y="316">Section 5</text></g>
+<path d="M488 286c5 6 5 10 0 11c-5-1-5-5 0-11z" fill="#2f7fc1"/><g stroke="var(--scarlet)" stroke-width="2.5" stroke-linecap="round"><path d="M472 262l-6-6M504 262l6-6M488 260v-7"/></g>
+</svg>
       </figure>
-      <p><strong>Answer: 3 holes in the worst case, so $1,500</strong> (sometimes only 2 holes, $1,000).</p>
       <ol>
-        <li>Drill near the middle first, between sections 2 and 3. That splits the pipe into a group of 2 sections and a group of 3.</li>
-        <li>If the water comes from the left, one more hole between sections 1 and 2 finds it (2 holes total).</li>
-        <li>If it comes from the right, drill between 3 and 4, and if needed between 4 and 5 (3 holes total).</li>
+        <li><strong>Drill the middle section, section 3.</strong> If the leak is there, you are done with 1 hole. If not, the water tells you whether the leak is to the left (sections 1–2) or to the right (sections 4–5). Either way you have ruled out three sections.</li>
+        <li><strong>Drill the next section toward the leak: section 2 or section 4.</strong> If the leak is there, you are done. If not, the water is still coming from farther out, so the leak must be in the end section (1 or 5).</li>
       </ol>
-      <p><strong>The general rule:</strong> each hole cuts the possibilities in half, so you need log₂(sections) holes, rounded up. Five sections need 3 holes. So do eight. Sixteen sections need only 4. This is called a binary search, and engineers use the same idea to find a bad connector in a long wiring harness or a bad step in a long process.</p>
+      <p><strong>Answer: at most 2 holes, or $1,000, to know exactly where the leak is.</strong> If the interviewer wants you to actually see the leak before cutting into the wall, add a third hole in that end section, for a worst case of <strong>3 holes, $1,500</strong>. Ask which one they mean; clarifying the rules is part of a good answer. Starting at one end could take 4 holes ($2,000).</p>
+      <p><strong>The general rule:</strong> start in the middle so each hole splits what is left as evenly as possible. This is a binary search, and engineers use the same idea to find a bad connector in a long wiring harness or a bad step in a long process.</p>
     </div></details>
     <p class="tq-testing"><strong>What they are testing:</strong> whether you choose tests that tell you the most, instead of checking one spot at a time.</p>
   </article>
