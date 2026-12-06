@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v39-pipe';
+const CACHE_NAME = 'asme-career-packet-v40-guides';
 const APP_SHELL = [
   './',
   './index.html',
@@ -17,7 +17,7 @@ const APP_SHELL = [
   './assets/templates/ASME_Project_Portfolio_Template.docx',
   './assets/templates/ASME_Application_Tracker.xlsx',
   './assets/guides/ME_Technical_Interview_Field_Guide.pdf',
-  './assets/guides/ME_Technical_Interview_Field_Guide_Part2.pdf'
+  './assets/guides/ME_Fundamentals_Workbook.pdf'
 ];
 
 self.addEventListener('install', event => {
