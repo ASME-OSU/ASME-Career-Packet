@@ -901,3 +901,23 @@ html[data-theme="dark"] main{--band:color-mix(in srgb,var(--bg) 92%,#fff)}
 .star-visual .star-stories{flex:1 1 auto;display:flex;flex-direction:column}
 .star-stories-list{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;font-size:12px;color:var(--body);flex:1;align-content:space-evenly}
 .star-stories-list>div:last-child{grid-column:1/-1}
+/* Full-width fill: boxes and text use the whole width of their container on screen. */
+@media screen{
+  main p,main li,main dd{max-width:none}
+  main .callout,.tq-testing{width:auto}
+  .teaching-example>figcaption,.url-lead,.examples-heading p,.tq-prompt,.tq-intro>p,.tq-download p,#ai-interviewer>p,.ai-company-field input{max-width:none}
+  .tq-table-wrap:has(.tq-report){max-width:none}
+  .sl-layout{margin:20px 22px 24px}
+  .sl-layout .sample-letter-paper{margin:0;max-width:none}
+  .sl-notes{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--scarlet);padding:20px 22px;margin-top:16px}
+  .sl-notes h4{font-size:15px;color:var(--ink);margin-bottom:10px}
+  .sl-notes ol{margin:0;padding-left:0;list-style:none;display:grid;gap:12px}
+  .sl-notes li{font-size:13.5px;line-height:1.6;color:var(--body)}
+  .sl-notes li strong{display:block;color:var(--ink)}
+}
+@media screen and (min-width:1000px){
+  .sl-layout{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,2fr);gap:24px;align-items:start}
+  .sl-notes{margin-top:0;position:sticky;top:90px}
+}
+@media print{.sl-notes{display:none}}
+@media screen{.visual-guide figcaption>p{max-width:none}}
