@@ -39,6 +39,13 @@ const anchors = [...html.matchAll(/href="\#([A-Za-z][\w:-]*)"/g)].map(match => m
 const missingTargets = [...new Set(anchors.filter(anchor => !ids.includes(anchor)))];
 if (missingTargets.length) fail(`Internal links without targets: ${missingTargets.join(', ')}`);
 
+// A stray closing </div> inside a chapter can end <main> early once the page is wrapped in a layout box.
+for (const match of html.matchAll(/<section id="([^"]+)"[\s\S]*?<\/section>/g)) {
+  const opened = (match[0].match(/<div\b/g) || []).length;
+  const closed = (match[0].match(/<\/div>/g) || []).length;
+  if (opened !== closed) fail(`Chapter #${match[1]} has ${opened} <div> tags but ${closed} </div> tags.`);
+}
+
 const openingSections = (html.match(/<section\b/gi) || []).length;
 const closingSections = (html.match(/<\/section>/gi) || []).length;
 if (openingSections !== closingSections) fail(`Section tags are unbalanced: ${openingSections} opening, ${closingSections} closing.`);

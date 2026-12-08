@@ -9,6 +9,9 @@ An interactive professional-development guide for Ohio State engineering student
 ## Features
 
 - Grouped, searchable navigation across 21 career-preparation sections
+- Side chapter list on screens 1400px and wider: highlights the current chapter, lists its sub-sections, and can be hidden to a slim bar
+- Reading progress: chapters are checked off after about 15 seconds in a chapter once its end is on screen, or with **Mark as read** in each chapter footer; shown in the side list and the chapter menus
+- **Choose your situation** (Student Paths chapter): pick a year and a goal to get an ordered list of chapters to read first, marked in every menu
 - Keyboard-friendly search with highlighted results and recent searches
 - Personalized, date-based preparation plans for fairs, interviews, searches, and offer decisions
 - Elevator-pitch builder with local persistence
@@ -35,7 +38,7 @@ The Technical Prep chapter also includes practice problems drawn from recent eng
 
 ## Privacy
 
-The site has no backend and does not upload form entries. Prep plans, pitch-builder entries, STAR stories, checklists, offer comparisons, and recent searches are stored in the current browser using `localStorage`. Resume summaries and job descriptions entered into the prompt generator remain on the page until the user copies the generated prompt into another service.
+The site has no backend and does not upload form entries. Prep plans, pitch-builder entries, STAR stories, checklists, offer comparisons, recent searches, reading progress, and the chosen situation are stored in the current browser using `localStorage`. Resume summaries and job descriptions entered into the prompt generator remain on the page until the user copies the generated prompt into another service.
 
 Gearly searches only the packet’s static teaching content. It does not read saved stories, offers, pitches, or form entries, and does not send questions to a remote AI service. Its last 24 messages and bounded topic context are kept in this tab’s `sessionStorage`; Reset clears them. Browser session restoration may retain session storage. Existing site analytics are separate from the assistant.
 
@@ -90,6 +93,7 @@ GitHub Pages publishes the repository root from the `main` branch. Changes merge
 ## Project structure
 
 - `index.html` — page content, styling, and browser-side interactions
+- `assets/guide-nav.js` — side chapter list, reading progress, and Choose your situation. To list a block under its chapter in the side list, give it an `id` and a short `data-toc="Label"`. Edit `GOALS` and `YEARS` at the top to change the suggested reading order.
 - `config.js` — annual edition, compensation references, prep plans, and offer-fit weights
 - `manifest.webmanifest` and `sw.js` — installation and offline app shell
 - `assets/` — local brand and app assets

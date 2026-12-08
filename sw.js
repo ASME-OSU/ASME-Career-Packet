@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v55-ultrawide';
+const CACHE_NAME = 'asme-career-packet-v56-guide-nav';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,7 +10,8 @@ const APP_SHELL = [
   './assets/gearly/sprites/gearly-centered-wave.webp',
   './assets/gearly/sprites/gearly-neutral-head.webp',
   './assets/gearly/sprites/gearly-thinking-chin.webp',
-  './assets/field-guide.css?v=53',
+  './assets/field-guide.css?v=54',
+  './assets/guide-nav.js?v=1',
   './manifest.webmanifest',
   './assets/asme-career-logo.png',
   './assets/templates/ASME_Resume_Template.docx',
