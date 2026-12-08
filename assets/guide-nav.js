@@ -189,14 +189,23 @@
     const top = el('div', 'rail-top');
     top.append(el('span', 'rail-kicker', 'Chapters'), toggle);
     const meter = el('div', 'rail-meter');
+    const meterRow = el('div', 'rail-meter-row');
     const meterText = el('p', 'rail-meter-text');
     meterText.innerHTML = `<strong>${readCount}</strong> of ${chapters.length} chapters read`;
+    meterRow.append(meterText);
+    if (readCount) {
+      const reset = el('button', 'rail-reset', 'Reset');
+      reset.type = 'button';
+      reset.setAttribute('aria-label', 'Reset chapters read');
+      reset.addEventListener('click', resetProgress);
+      meterRow.append(reset);
+    }
     const bar = el('div', 'rail-bar');
     bar.setAttribute('aria-hidden', 'true');
     const fill = el('i');
     fill.style.width = `${Math.round(readCount / chapters.length * 100)}%`;
     bar.append(fill);
-    meter.append(meterText, bar);
+    meter.append(meterRow, bar);
     head.append(top, meter);
 
     const you = el('div', 'rail-you');
@@ -270,22 +279,29 @@
       });
       list.append(ol);
     });
-    const reset = el('button', 'rail-reset', 'Reset reading progress');
-    reset.type = 'button';
-    reset.addEventListener('click', () => {
-      if (!confirm('Clear which chapters are marked as read? Your checklists and other saved tools stay.')) return;
-      progress = { read: {}, time: {} };
-      saveProgress();
-      render();
-    });
+    const foot = el('div', 'rail-foot');
+    const installButton = document.getElementById('install-app');
+    if (installButton && installButton.style.display !== 'none') {
+      const install = el('button', 'rail-install', 'Install app');
+      install.type = 'button';
+      install.addEventListener('click', () => installButton.click());
+      foot.append(install);
+    }
     const scrollTop = rail.scrollTop;
-    rail.replaceChildren(head, list, reset);
+    rail.replaceChildren(head, list, foot);
     rail.scrollTop = scrollTop;
     const currentItem = rail.querySelector('.rail-item.is-current');
     if (currentItem) {
       const box = currentItem.getBoundingClientRect(), bounds = rail.getBoundingClientRect();
       if (box.top < bounds.top + 140 || box.bottom > bounds.bottom - 20) rail.scrollTop += box.top - bounds.top - 160;
     }
+  }
+
+  function resetProgress() {
+    if (!confirm('Reset which chapters are marked as read? Your checklists, stories and other saved tools stay.')) return;
+    progress = { read: {}, time: {} };
+    saveProgress();
+    render();
   }
 
   // Top menu and phone menu: mark chapters that are read or on the student's path.
@@ -300,8 +316,20 @@
       const notes = [isRead(id) ? 'read' : '', pathIds.includes(id) ? 'on your path' : ''].filter(Boolean);
       if (notes.length) link.append(el('span', 'menu-state sr-only', ` (${notes.join(', ')})`));
     });
+    const readCount = chapters.filter(chapter => isRead(chapter.id)).length;
     const heading = document.querySelector('.mobile-menu-heading span');
-    if (heading) heading.textContent = `${chapters.filter(chapter => isRead(chapter.id)).length} of ${chapters.length} read`;
+    if (heading) heading.textContent = `${readCount} of ${chapters.length} read`;
+    // Phone menu: a way to reset chapters read, shown once something is read.
+    const settings = document.querySelector('.mobile-menu-settings');
+    let reset = document.getElementById('menu-reset-progress');
+    if (settings && !reset) {
+      reset = el('button', 'menu-reset', 'Reset chapters read');
+      reset.type = 'button';
+      reset.id = 'menu-reset-progress';
+      reset.addEventListener('click', resetProgress);
+      settings.append(reset);
+    }
+    if (reset) reset.hidden = !readCount;
   }
 
   // Chapter footers: a button to mark the chapter read or not read.
@@ -401,6 +429,7 @@
     if (event.key === STORAGE_KEYS.progress || event.key === STORAGE_KEYS.situation) render();
   });
 
+  document.addEventListener('install-availability', () => renderRail());
   window.refreshGuideNav = reload => { if (reload) progress = loadProgress(); render(); };
   render();
 })();

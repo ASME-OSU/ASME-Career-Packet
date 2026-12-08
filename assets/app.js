@@ -1245,14 +1245,19 @@ Start now with a brief introduction and only your first setup or interview quest
       event.preventDefault();
       installPrompt = event;
       installButton.style.display = '';
+      document.dispatchEvent(new Event('install-availability'));
     });
     installButton?.addEventListener('click', async () => {
       if (!installPrompt) return;
       await installPrompt.prompt();
       installPrompt = null;
       installButton.style.display = 'none';
+      document.dispatchEvent(new Event('install-availability'));
     });
-    window.addEventListener('appinstalled', () => { installButton.style.display = 'none'; });
+    window.addEventListener('appinstalled', () => {
+      installButton.style.display = 'none';
+      document.dispatchEvent(new Event('install-availability'));
+    });
     if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
       navigator.serviceWorker.register('./sw.js').catch(error => console.warn('Offline setup failed.', error));
     }

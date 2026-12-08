@@ -139,6 +139,8 @@ test('long replies start where the reader can see them',async({page})=>{
   await page.getByRole('button',{name:launcher}).click();
   await page.getByRole('textbox',{name:'Ask Gearly about the career packet'}).fill('Show me a STAR example.');
   await page.getByRole('button',{name:'Send question',exact:true}).click();
+  // Wait for the reply itself: the welcome message also mentions the packet.
+  await expect(page.locator('.cg-bot')).toHaveCount(2);
   await expect(page.locator('.cg-bot').last()).toContainText('packet');
   const position=await page.locator('.cg-bot').last().evaluate(node=>{
     const feed=node.parentElement,reply=node.getBoundingClientRect(),box=feed.getBoundingClientRect();

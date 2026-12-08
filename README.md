@@ -10,7 +10,7 @@ An interactive professional-development guide for Ohio State engineering student
 
 - Grouped, searchable navigation across 21 career-preparation sections
 - Side chapter list on screens 1400px and wider: highlights the current chapter, lists its sub-sections, and can be hidden to a slim bar
-- Reading progress: chapters are checked off after about 15 seconds in a chapter once its end is on screen, or with **Mark as read** in each chapter footer; shown in the side list and the chapter menus
+- Reading progress: chapters are checked off after about 15 seconds in a chapter once its end is on screen, or with **Mark as read** in each chapter footer; shown in the side list and the chapter menus; **Reset** next to the count (or **Reset chapters read** in the phone menu) clears it
 - **Choose your situation** (Student Paths chapter): pick a year and a goal to get an ordered list of chapters to read first, marked in every menu
 - Keyboard-friendly search with highlighted results and recent searches
 - Personalized, date-based preparation plans for fairs, interviews, searches, and offer decisions
