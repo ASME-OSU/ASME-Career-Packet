@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<!-- Built from src/ by scripts/build.mjs. Edit the files in src/ (one per chapter), then run: npm run build -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ASME at Ohio State's interactive guide to resumes, interviews, career fairs, internships, networking, and evaluating engineering offers.">
+  <meta name="theme-color" content="#0c1f3a">
+  <title>ASME at Ohio State — Professional Development Guide</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/asme-career-logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/asme-career-logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap" rel="stylesheet">
+  <script src="config.js"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-869CC4RE83"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-869CC4RE83');
+  </script>
+
+  <script>
+    const deviceTheme = matchMedia('(prefers-color-scheme: dark)');
+    let savedTheme;
+    try {
+      savedTheme = localStorage.getItem('asme-career-theme');
+    } catch (_) {}
+    document.documentElement.dataset.theme = savedTheme === 'dark' || savedTheme === 'light'
+      ? savedTheme : (deviceTheme.matches ? 'dark' : 'light');
+    try {
+      if (matchMedia('(max-width: 700px)').matches && localStorage.getItem('asme-career-mobile-view') !== 'all') {
+        document.documentElement.classList.add('mobile-chapter-mode');
+      }
+    } catch (_) {
+      if (matchMedia('(max-width: 700px)').matches) document.documentElement.classList.add('mobile-chapter-mode');
+    }
+  </script>
+  <link rel="stylesheet" href="assets/base.css?v=1">
+  <link rel="stylesheet" href="assets/field-guide.css?v=54">
+  <link rel="stylesheet" href="assets/gearly/career-gearly.css?v=8">
+  <script src="assets/gearly/career-engine.js?v=6" defer></script>
+  <script src="assets/gearly/career-gearly.js?v=8" defer></script>
+</head>
+<body id="top">
+<!-- @include partials/icons.html -->
+<a class="skip-link" href="#main-content">Skip to career guide</a>
+<div id="prog" aria-hidden="true"></div>
+<div class="offline-banner" role="status">Offline mode — saved tools remain available.</div>
+
+<!-- @include partials/nav.html -->
+<!-- @include partials/hero.html -->
+<div class="guide-layout">
+<aside class="chapter-rail" id="chapter-rail" aria-label="Chapter list" hidden></aside>
+<main id="main-content" tabindex="-1">
+
+<!-- @include chapters/01-start.html -->
+<!-- @include chapters/02-paths.html -->
+<!-- @include chapters/03-opps.html -->
+<!-- @include chapters/04-brand.html -->
+<!-- @include chapters/05-resume.html -->
+<!-- @include chapters/06-linkedin.html -->
+<!-- @include chapters/07-elevator.html -->
+<!-- @include chapters/08-coverletter.html -->
+<!-- @include chapters/09-portfolio.html -->
+<!-- @include chapters/10-dress.html -->
+<!-- @include chapters/11-interviews.html -->
+<!-- @include chapters/12-technical.html -->
+<!-- @include chapters/13-careerfair.html -->
+<!-- @include chapters/14-infosessions.html -->
+<!-- @include chapters/15-networking.html -->
+<!-- @include chapters/16-internship.html -->
+<!-- @include chapters/17-offer.html -->
+<!-- @include chapters/18-nointernship.html -->
+<!-- @include chapters/19-gradschool.html -->
+<!-- @include chapters/20-templates.html -->
+<!-- @include chapters/21-checklist.html -->
+</main>
+</div>
+
+<!-- @include partials/dialogs.html -->
+
+<footer>
+  <p><strong>ASME at The Ohio State University</strong> · Professional Development Career Guide · <span data-config="edition">2026–27</span> · Built for resume reviews, employer nights, career fair prep, and interview coaching.</p>
+</footer>
+
+<a id="btt" href="#top" aria-label="Back to top">↑</a>
+
+<script src="assets/app.js?v=1"></script>
+<script src="assets/guide-nav.js?v=1"></script>
+</body>
+</html>

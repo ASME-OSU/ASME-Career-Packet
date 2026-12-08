@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { build } from './build.mjs';
 
 const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const config = fs.readFileSync(new URL('../config.js', import.meta.url), 'utf8');
@@ -19,6 +20,20 @@ for (const [index, match] of scriptMatches.entries()) {
 for (const [name, source] of [['config.js', config], ['sw.js', serviceWorker]]) {
   try { new Function(source); }
   catch (error) { fail(`${name} has invalid JavaScript: ${error.message}`); }
+}
+
+for (const file of ['assets/app.js', 'assets/guide-nav.js']) {
+  try { new Function(fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')); }
+  catch (error) { fail(`${file} is missing or has invalid JavaScript: ${error.message}`); }
+}
+
+// index.html is built from src/; the two must match.
+try { if (build() !== html) fail('index.html is out of date with src/. Run: npm run build'); }
+catch (error) { fail(error.message); }
+
+// Every local stylesheet and script the page loads must be cached for offline use.
+for (const match of html.matchAll(/<(?:link rel="stylesheet" href|script src)="((?:assets\/)[^"]+)"/g)) {
+  if (!serviceWorker.includes(`'./${match[1]}'`)) fail(`sw.js does not cache ${match[1]} for offline use.`);
 }
 
 // Gearly remains a local, offline-capable addition to the packet.

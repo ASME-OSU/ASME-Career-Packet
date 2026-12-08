@@ -1,0 +1,38 @@
+<section id="print-stories" class="print-only" aria-label="Printable STAR stories">
+  <h2>STAR Story Bank</h2>
+  <div id="print-story-list"></div>
+</section>
+
+<dialog id="print-dialog" aria-labelledby="print-dialog-title">
+  <div class="dialog-hd">
+    <div><h2 id="print-dialog-title">Print or Save as PDF</h2><p>Choose only what you need for the next conversation or event.</p></div>
+    <button type="button" class="dialog-close" aria-label="Close print options" onclick="closeDialog('print-dialog')">×</button>
+  </div>
+  <div class="dialog-body">
+    <div class="dialog-actions">
+      <button type="button" class="dialog-action" onclick="printPacket('full')"><strong>Full guide</strong><span>All 21 sections</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('current')"><strong>Current section</strong><span id="print-current-label">The section currently in view</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('checklists')"><strong>Checklists only</strong><span>Resume, career fair, and interview prep</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('templates')"><strong>Templates only</strong><span>Outreach and follow-up messages</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('stories')"><strong>STAR stories only</strong><span>Your locally saved story bank</span></button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="data-dialog" aria-labelledby="data-dialog-title">
+  <div class="dialog-hd">
+    <div><h2 id="data-dialog-title">Saved Data &amp; Backup</h2><p>Everything remains in this browser unless you export it.</p></div>
+    <button type="button" class="dialog-close" aria-label="Close saved data options" onclick="closeDialog('data-dialog')">×</button>
+  </div>
+  <div class="dialog-body">
+    <p class="tip"><strong>One backup includes:</strong> your prep plan, STAR stories, pitch-builder entries, checklists, offer comparisons, recent searches, reading progress, and your chosen situation.</p>
+    <div class="data-actions">
+      <button type="button" class="btn-primary" onclick="exportAllData()">Export All Data</button>
+      <button type="button" class="btn-secondary" onclick="document.getElementById('all-data-import').click()">Import Backup</button>
+      <button type="button" class="btn-secondary" onclick="clearAllSavedData()">Clear Saved Data</button>
+      <label class="sr-only" for="all-data-import">Choose a Career Packet backup file</label>
+      <input class="sr-only" type="file" id="all-data-import" tabindex="-1" accept="application/json,.json" onchange="importAllData(this.files[0]);this.value=''">
+    </div>
+    <p class="data-status" id="data-status" role="status" aria-live="polite"></p>
+  </div>
+</dialog>

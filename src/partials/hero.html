@@ -1,0 +1,64 @@
+
+<header class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-grid" aria-hidden="true"></div>
+  <div class="hero-inner">
+
+    <div class="topbar">
+      <div class="brand-lockup">
+        <div class="topbar-meta">
+          <div class="label">ASME · The Ohio State University</div>
+          <div class="title">Career Guide · <span data-config="edition">2026–27</span></div>
+        </div>
+      </div>
+      <div class="logo-wrap">
+        <img src="assets/asme-career-logo.png" alt="ASME career briefcase and globe logo" width="1254" height="1254">
+      </div>
+    </div>
+
+    <div class="hero-body">
+      <div class="hero-copy">
+        <div class="eyebrow">The engineering career field guide</div>
+        <h1>Build your proof.<br><em>Make your next move.</em></h1>
+        <p class="hero-desc">Turn what you’ve built, tested, and learned into your next opportunity. Practical guidance and working tools for every step from first resume to first offer.</p>
+        <div class="hero-links">
+          <a class="btn-s hero-primary" href="#prep-planner">Build my prep plan <span aria-hidden="true">↗</span></a>
+        </div>
+        <p class="hero-note">For Buckeye engineers. At every starting point.</p>
+      </div>
+      <aside class="route-card" aria-labelledby="route-card-title">
+        <span class="route-kicker">JUMP TO WHAT YOU NEED</span>
+        <h2 id="route-card-title">What brings you here?</h2>
+        <div class="route-links">
+          <a href="#resume"><span><strong>Build my resume</strong><small>Examples for every year &amp; an editable template</small></span><span aria-hidden="true">↗</span></a>
+          <a href="#ai-interviewer"><span><strong>Practice an interview</strong><small>Build a practice session for your role</small></span><span aria-hidden="true">↗</span></a>
+          <a href="#careerfair"><span><strong>Prepare for a career fair</strong><small>Plan your approach and follow-up</small></span><span aria-hidden="true">↗</span></a>
+          <a href="#offer"><span><strong>Compare my offers</strong><small>Weigh the pay, experience, and fit</small></span><span aria-hidden="true">↗</span></a>
+        </div>
+        <a class="route-footer" href="#paths">Help me choose a starting point →</a>
+      </aside>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hs"><strong data-stat="sections">21</strong><span>Sections</span></div>
+      <div class="hs"><strong data-stat="templates">10</strong><span>Email Templates</span></div>
+      <div class="hs"><strong data-stat="tools">6</strong><span>Interactive Tools</span></div>
+      <div class="hs"><strong data-stat="checklists">3</strong><span>Checklists</span></div>
+      <div class="hs"><strong>PDF</strong><span>Take it with you</span></div>
+    </div>
+  </div>
+</header>
+
+<!-- GLOBAL SEARCH -->
+<div id="search-bar" role="region" aria-label="Search the guide" style="background:var(--bg);border-bottom:1px solid var(--line);padding:10px 32px;display:none">
+  <div style="max-width:1200px;margin:0 auto">
+    <div class="search-panel-heading"><strong>Search the guide</strong><button type="button" onclick="closeSearch(true)" aria-label="Close search">×</button></div>
+    <div class="search-wrap">
+      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <label class="sr-only" for="search-input">Search the career guide</label>
+      <input type="search" id="search-input" aria-controls="search-results" aria-autocomplete="list" placeholder="Search sections, topics, templates…" oninput="doSearch(this.value)" onkeydown="handleSearchKeys(event)">
+      <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" onclick="clearSearch()">×</button>
+    </div>
+    <div id="search-results" role="region" aria-label="Search results" aria-live="polite" style="display:none;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-md);max-height:320px;overflow-y:auto;margin-top:4px"></div>
+  </div>
+</div>

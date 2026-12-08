@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v56-guide-nav';
+const CACHE_NAME = 'asme-career-packet-v57-split-source';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,7 +10,9 @@ const APP_SHELL = [
   './assets/gearly/sprites/gearly-centered-wave.webp',
   './assets/gearly/sprites/gearly-neutral-head.webp',
   './assets/gearly/sprites/gearly-thinking-chin.webp',
+  './assets/base.css?v=1',
   './assets/field-guide.css?v=54',
+  './assets/app.js?v=1',
   './assets/guide-nav.js?v=1',
   './manifest.webmanifest',
   './assets/asme-career-logo.png',
