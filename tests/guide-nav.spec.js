@@ -1,0 +1,70 @@
+const { test, expect } = require('@playwright/test');
+
+test.beforeEach(async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('asme-career-mobile-view', 'all');
+  });
+  await page.reload();
+});
+
+test('choosing a situation builds an ordered path and saves it', async ({ page }) => {
+  const picker = page.locator('#your-path');
+  await picker.getByText('Junior', { exact: true }).click();
+  await picker.getByText('Full-time job', { exact: true }).click();
+  const items = picker.locator('.sit-list li');
+  await expect(items.first()).toContainText('Resume');
+  await expect(items).toHaveCount(8);
+  await expect(picker.locator('.sit-list a').first()).toHaveAttribute('href', '#resume-junior');
+  await expect(picker.locator('.sit-tip')).toContainText('Junior example');
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('asme-career-packet-situation-v1')));
+  expect(saved).toEqual({ year: 'junior', goal: 'fulltime' });
+  await picker.locator('.sit-list a').first().click();
+  await expect(page.locator('#resume-junior')).toHaveJSProperty('open', true);
+});
+
+test('marking a chapter read updates the footer, menu and saved progress', async ({ page }) => {
+  const button = page.locator('#brand .mark-read');
+  await button.scrollIntoViewIfNeeded();
+  await expect(button).toHaveText('Mark as read');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.nav-menu a[href="#brand"]')).toHaveClass(/is-read/);
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('asme-career-packet-progress-v1')));
+  expect(Object.keys(saved.read)).toContain('brand');
+  await button.click();
+  await expect(button).toHaveAttribute('aria-pressed', 'false');
+});
+
+test('backup export includes reading progress and situation', async ({ page }) => {
+  await page.evaluate(() => {
+    localStorage.setItem('asme-career-packet-progress-v1', JSON.stringify({ read: { resume: '2026-12-07' }, time: {} }));
+    localStorage.setItem('asme-career-packet-situation-v1', JSON.stringify({ year: 'senior', goal: 'offer' }));
+  });
+  const data = await page.evaluate(() => collectAllData());
+  expect(data.progress.read.resume).toBe('2026-12-07');
+  expect(data.situation.goal).toBe('offer');
+});
+
+test('wide screens show the side chapter list with every chapter', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'The side list is for wide screens.');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/#linkedin');
+  const rail = page.locator('#chapter-rail');
+  await expect(rail).toBeVisible();
+  await expect(rail.locator('.rail-item')).toHaveCount(21);
+  await expect(rail.locator('.rail-item.is-current')).toContainText('LinkedIn');
+  await expect(rail.locator('.rail-item.is-current .rail-sub a')).toContainText(['Example profile', 'Custom URL']);
+  await rail.getByRole('button', { name: 'Hide the chapter list' }).click();
+  await expect(page.locator('html')).toHaveClass(/rail-collapsed/);
+  await rail.getByRole('button', { name: 'Show the chapter list' }).click();
+  await expect(rail.locator('.rail-item')).toHaveCount(21);
+});
+
+test('phones keep the chapter menu and hide the side list', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'Phone layout only.');
+  await expect(page.locator('#chapter-rail')).toBeHidden();
+  await page.locator('.mobile-menu-toggle').click();
+  await expect(page.locator('.mobile-menu-heading span')).toHaveText('0 of 21 read');
+});
