@@ -3,6 +3,8 @@
   "version": "2.0.0",
   "private": true,
   "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:check": "node scripts/build.mjs --check",
     "validate": "node scripts/validate.mjs",
     "test": "npm run validate && playwright test",
     "test:browser": "playwright test"
@@ -11,4 +13,3 @@
     "@playwright/test": "^1.55.0"
   }
 }
-

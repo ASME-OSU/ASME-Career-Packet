@@ -1,0 +1,76 @@
+<!-- ══ HERO ══ -->
+<!-- ══ NAV ══ -->
+<nav class="nav" aria-label="Career guide sections">
+  <div class="nav-inner">
+    <a class="nav-home" href="#top" aria-label="Back to guide introduction">FIELD GUIDE <span aria-hidden="true">/</span></a>
+    <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="nav-sections" onclick="toggleMobileMenu()"><span class="menu-glyph" aria-hidden="true">☰</span><span class="mobile-menu-label">Chapters</span></button>
+    <div class="nav-sections" id="nav-sections">
+    <div class="mobile-menu-heading">Choose a chapter <span>21 chapters</span></div>
+    <details class="nav-group">
+      <summary>Start Here</summary>
+      <div class="nav-menu">
+        <a href="#start">Quick Start</a>
+        <a href="#paths">Student Paths</a>
+        <a href="#opps">Intern vs Co-op</a>
+      </div>
+    </details>
+    <details class="nav-group">
+      <summary>Materials</summary>
+      <div class="nav-menu">
+        <a href="#brand">Your Brand</a>
+        <a href="#resume">Resume</a>
+        <a href="#linkedin">LinkedIn</a>
+        <a href="#elevator">Elevator Pitch</a>
+        <a href="#coverletter">Cover Letter</a>
+        <a href="#portfolio">Portfolio</a>
+      </div>
+    </details>
+    <details class="nav-group">
+      <summary>Interviews</summary>
+      <div class="nav-menu">
+        <a href="#dress">Dress Code</a>
+        <a href="#interviews">Interviews</a>
+        <a href="#ai-interviewer">AI Interview Practice</a>
+        <a href="#technical">Technical Prep</a>
+        <a href="#interview-problems">Practice Problems</a>
+      </div>
+    </details>
+    <details class="nav-group">
+      <summary>Events &amp; Networking</summary>
+      <div class="nav-menu">
+        <a href="#careerfair">Career Fair</a>
+        <a href="#infosessions">Info Sessions</a>
+        <a href="#networking">Networking</a>
+      </div>
+    </details>
+    <details class="nav-group">
+      <summary>Next Steps</summary>
+      <div class="nav-menu">
+        <a href="#internship">Internship Success</a>
+        <a href="#offer">Evaluating Offers</a>
+        <a href="#nointernship">No Internship?</a>
+        <a href="#gradschool">Grad School</a>
+      </div>
+    </details>
+    <details class="nav-group">
+      <summary>Templates &amp; Tools</summary>
+      <div class="nav-menu">
+        <a href="#templates">Templates</a>
+        <a href="#checklist">Checklists</a>
+      </div>
+    </details>
+    <div class="mobile-menu-settings">
+      <p>Reading view</p>
+      <div class="mobile-reading-switch" aria-label="Mobile reading view">
+        <button type="button" data-reading-mode="chapters" aria-pressed="true" onclick="setMobileReadingMode('chapters')">One chapter</button>
+        <button type="button" data-reading-mode="all" aria-pressed="false" onclick="setMobileReadingMode('all')">Full guide</button>
+      </div>
+      <button type="button" id="install-app" style="display:none">Install app</button>
+    </div>
+    </div>
+    <button class="nav-search" id="search-toggle" type="button" onclick="toggleSearch()" aria-label="Search the guide" aria-expanded="false" aria-controls="search-bar">Search <span aria-hidden="true">/</span></button>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" onclick="toggleTheme()"><span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Dark mode</span></button>
+    <button class="toolbar-action" type="button" onclick="closeMobileMenu();openDataDialog()" aria-label="Data &amp; Backup">Backup</button>
+    <button class="toolbar-action" type="button" onclick="closeMobileMenu();openPrintDialog()" aria-label="Print / PDF"><span class="print-label">Print / </span>PDF</button>
+  </div>
+</nav>

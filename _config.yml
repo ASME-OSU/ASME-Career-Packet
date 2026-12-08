@@ -1,0 +1,6 @@
+# GitHub Pages: publish only the built site. Page source in src/ is built into index.html.
+exclude:
+  - src
+  - scripts
+  - tests
+  - node_modules

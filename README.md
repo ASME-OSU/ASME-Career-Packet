@@ -46,6 +46,34 @@ Gearly uses local passage retrieval, not a generative model: it quotes matching 
 
 Clearing browser storage removes saved tool data. Use **Data & Backup → Export All Data** to move or preserve everything in one JSON file. The separate STAR-story text and JSON exports remain available for interview preparation.
 
+## Editing the guide
+
+Don't edit `index.html` directly. It is built from the files in `src/`:
+
+| To change | Edit |
+| --- | --- |
+| A chapter's content | `src/chapters/NN-name.html`, for example `src/chapters/05-resume.html` |
+| The top bar and chapter menu | `src/partials/nav.html` |
+| The introduction at the top of the page | `src/partials/hero.html` |
+| The print and backup dialogs | `src/partials/dialogs.html` |
+| Shared drawing icons | `src/partials/icons.html` |
+| The page frame, `<head>` and chapter order | `src/index.html` |
+| Base styles | `assets/base.css` (then `assets/field-guide.css`, which loads after it) |
+| Page behavior | `assets/app.js`; side chapter list, progress and situations in `assets/guide-nav.js` |
+
+After editing anything in `src/`, rebuild and check:
+
+```sh
+npm run build
+npm run validate
+```
+
+Commit `index.html` together with your `src/` changes; GitHub Pages serves the built file. The validator, and the GitHub check on every pull request, fail if `index.html` doesn't match `src/`.
+
+When you change a CSS or JavaScript file, raise its `?v=` number in `src/index.html` and in `sw.js`, and change `CACHE_NAME` in `sw.js`, so returning visitors get the new version.
+
+To add a chapter, create a file in `src/chapters/`, add an `<!-- @include chapters/your-file.html -->` line where it belongs in `src/index.html`, and add a link to it in `src/partials/nav.html`. The side chapter list builds itself from the page.
+
 ## Run locally
 
 The packet is a static site. From the repository directory, start any local HTTP server, for example:
@@ -63,7 +91,7 @@ Opening `index.html` directly also works, although clipboard, installation, and 
 Run the dependency-free repository checks before committing:
 
 ```sh
-node scripts/validate.mjs
+npm run validate
 ```
 
 For the complete browser test suite:
@@ -74,7 +102,7 @@ npx playwright install chromium
 npm test
 ```
 
-The validator checks JavaScript syntax, duplicate IDs, section balance, internal navigation targets, label associations, current edition wording, external-link safety, the annual configuration, and offline assets. Playwright tests the key workflows in desktop and mobile Chromium. GitHub Actions runs both on pull requests and pushes to `main`.
+The validator checks that `index.html` matches `src/`, JavaScript syntax, that each chapter's `<div>` tags balance, duplicate IDs, section balance, internal navigation targets, label associations, current edition wording, external-link safety, the annual configuration, and offline assets. Playwright tests the key workflows in desktop and mobile Chromium. GitHub Actions runs both on pull requests and pushes to `main`.
 
 ## Updating the annual edition
 
@@ -83,7 +111,7 @@ Before each academic year:
 1. Update `edition` in `config.js`.
 2. Review the `compensation` object in `config.js` and replace the source, values, and reference year together.
 3. Review the prep-plan tasks and offer-fit weights in `config.js`.
-4. Recheck career-resource recommendations and template language in `index.html`.
+4. Recheck career-resource recommendations and template language in `src/chapters/`, then run `npm run build`.
 5. Run `npm test` and manually review print/PDF output.
 
 ## Deployment
@@ -92,7 +120,11 @@ GitHub Pages publishes the repository root from the `main` branch. Changes merge
 
 ## Project structure
 
-- `index.html` — page content, styling, and browser-side interactions
+- `index.html` — the built page that GitHub Pages serves (do not edit by hand)
+- `src/` — page source: `index.html` frame, one file per chapter in `src/chapters/`, shared pieces in `src/partials/`
+- `scripts/build.mjs` — builds `index.html` from `src/`; `--check` confirms they match
+- `assets/base.css`, `assets/field-guide.css` — styles
+- `assets/app.js` — page behavior: menus, search, saved tools, printing, offline
 - `assets/guide-nav.js` — side chapter list, reading progress, and Choose your situation. To list a block under its chapter in the side list, give it an `id` and a short `data-toc="Label"`. Edit `GOALS` and `YEARS` at the top to change the suggested reading order.
 - `config.js` — annual edition, compensation references, prep plans, and offer-fit weights
 - `manifest.webmanifest` and `sw.js` — installation and offline app shell

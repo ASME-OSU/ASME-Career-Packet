@@ -1,0 +1,66 @@
+<!-- ── 17 EVALUATING OFFERS ── -->
+<section id="offer">
+  <div class="sh rv" data-num="17">
+    <div class="sh-left"><span class="sh-tag">Evaluating Offers</span><h2>Getting &amp; Evaluating Offers</h2></div>
+    <p class="sh-desc">Receiving an offer is exciting. Take a breath, evaluate carefully, and respond professionally — whether you're accepting, negotiating, or declining.</p>
+  </div>
+  <div class="g2 rv">
+    <div class="card c-red">
+      <p class="ct">What to evaluate</p>
+      <div class="cb"><ul>
+        <li><strong>Compensation:</strong> Hourly rate, overtime policy, sign-on bonuses.</li>
+        <li><strong>Housing / relocation stipend:</strong> Is it included? Is it enough for the city's cost of living?</li>
+        <li><strong>Location:</strong> Commute, cost of living, quality of life, whether you want to live there for the summer.</li>
+        <li><strong>Work type:</strong> Will you be doing real engineering work or support tasks? Ask about past intern projects.</li>
+        <li><strong>Mentorship &amp; structure:</strong> Will you have a dedicated mentor and a defined project?</li>
+        <li><strong>Return offer potential:</strong> Does this company typically convert interns? What's the conversion rate?</li>
+        <li><strong>Brand and optionality:</strong> Does this company name open doors for future roles?</li>
+        <li><strong>Your gut:</strong> Did the people you met seem like people you'd actually learn from?</li>
+      </ul></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <div class="card rv">
+        <p class="ct">Responding to an offer</p>
+        <div class="cb"><ul>
+          <li><strong>Ask for time —</strong> confirm the written decision deadline. If you need more time, ask for a specific date and explain briefly; extensions depend on the employer.</li>
+          <li><strong>Negotiating —</strong> for internships, base pay is often fixed, but housing stipends, start dates, and location are sometimes flexible. Always be polite and professional — never aggressive.</li>
+          <li><strong>Accepting —</strong> review the complete written terms before committing, then follow the employer’s acceptance process. Treat acceptance as a commitment. If circumstances change afterward, speak with ECS and the employer promptly; withdrawing can affect professional relationships.</li>
+          <li><strong>Declining —</strong> do it graciously and quickly. Thank them sincerely, keep the door open, and be honest about your reasons if they ask. The engineering world is small.</li>
+        </ul></div>
+      </div>
+      <div class="tip rv"><strong>Waiting on another offer?</strong> Never accept with the intent to renege. If you're waiting on a higher-priority company, be honest about your timeline and ask for a reasonable extension. The employer may agree or decline. Confirm any extension in writing and keep track of the revised deadline.</div>
+    </div>
+  </div>
+
+  <!-- OFFER COMPARISON CALCULATOR -->
+  <div style="margin-top:28px" class="rv" id="offer-compare" data-toc="Pay data and comparison">
+    <p style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--scarlet);margin-bottom:6px">U.S. Internship &amp; Co-op Benchmarks <span style="font-size:10px;color:var(--muted);text-transform:none;letter-spacing:0;font-weight:400">(<span data-config="compensation.reportLabel">2026 NACE report; summer 2025 wages</span>)</span></p>
+    <div class="bench-band rv">
+      <div class="bench-item"><div class="bench-val" data-config="compensation.internHourly">$23.35</div><div class="bench-lbl">/hr · Bachelor's interns</div></div>
+      <div class="bench-item"><div class="bench-val" data-config="compensation.coOpHourly">$24.46</div><div class="bench-lbl">/hr · Bachelor's co-ops</div></div>
+      <div class="bench-item"><div class="bench-val" data-config="compensation.organizations">280+</div><div class="bench-lbl">U.S. organizations</div></div>
+      <div class="bench-item"><div class="bench-val" data-config="compensation.referenceYear">2025</div><div class="bench-lbl">Wage reference year</div></div>
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin:6px 0 18px">These are national averages across bachelor's-level roles, not mechanical-engineering guarantees. Compare region, industry, housing, and work quality. Source: <a data-config-href="compensation.sourceUrl" data-config="compensation.sourceLabel" href="https://www.naceweb.org/talent-acquisition/internships/hourly-wage-for-interns-climbs-but-is-down-over-last-10-years-in-real-terms" target="_blank" rel="noopener noreferrer">NACE 2026 Internship &amp; Co-op research</a>.</p>
+    <p style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--scarlet);margin-bottom:14px">Compare Offers Side by Side</p>
+    <div class="offer-calc">
+      <div class="offer-calc-hd"><h3>Compare Up to Four Offers</h3><p>See estimated pre-tax compensation after rent alongside a weighted fit score. Taxes, travel, meals, and other expenses are not included.</p></div>
+      <div class="offer-toolbar">
+        <p>Fit score weights: engineering work 30%, mentorship 20%, return-offer potential 20%, location 15%, industry interest 15%.</p>
+        <button type="button" class="btn-primary" id="add-offer" onclick="addOffer()">+ Add Offer</button>
+      </div>
+      <div class="offer-list" id="offer-list"></div>
+      <div class="offer-ranking" id="offer-ranking" aria-live="polite"></div>
+    </div>
+  </div>
+<figure class="offer-scorecard" id="offer-scorecard" data-toc="Offer scorecard"><figcaption><span class="visual-kicker">COMPARE THE WHOLE OPPORTUNITY</span><h3>Four questions for every offer.</h3><p>Use written details and conversations with the team. Mark unknowns as questions to ask, rather than guessing a score.</p></figcaption><div class="offer-criteria"><div><svg class="guide-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-coins"/></svg><span class="visual-kicker">Compensation</span><h4>What is actually included?</h4><p>Compare pay, benefits, and relocation. Separate guaranteed pay from one-time or conditional amounts.</p></div><div><svg class="guide-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-wrench"/></svg><span class="visual-kicker">Learning</span><h4>What will I get to do?</h4><p>Ask about real projects, ownership, mentorship, feedback, and opportunities to grow.</p></div><div><svg class="guide-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-home"/></svg><span class="visual-kicker">Location</span><h4>Does the day-to-day work for me?</h4><p>Consider housing, commute, schedule, travel, and proximity to your support network.</p></div><div><svg class="guide-icon" viewBox="0 0 64 64" aria-hidden="true"><use href="#icon-people"/></svg><span class="visual-kicker">Team fit</span><h4>Who will help me succeed?</h4><p>Ask your future manager how the team collaborates, sets expectations, and supports new engineers.</p></div></div><p class="scorecard-note"><strong>Decision check:</strong> For each offer, identify a strength, a tradeoff, and an unanswered question. Decide which factors matter most to you.</p></figure>
+<div class="card content-addition" id="full-time-offers" data-toc="Full-time offers"><h3 class="ct">For a full-time offer, compare the whole package</h3><div class="cb"><ul>
+<li><strong>Separate recurring and one-time pay.</strong> Record base salary, guaranteed payments, discretionary bonuses, and equity separately. Ask what bonus targets depend on; a target is not guaranteed cash.</li>
+<li><strong>Ask for benefit details.</strong> Compare your health-plan premium, deductible, out-of-pocket maximum, network, and coverage start date. Note paid time off, holidays, sick leave, and any waiting periods.</li>
+<li><strong>Understand retirement contributions.</strong> Ask about employer matching, the contribution needed to receive it, eligibility, and vesting—the point at which employer contributions become yours to keep. <a href="https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/resource-center/publications/what-you-should-know-about-your-retirement-plan" target="_blank" rel="noopener noreferrer">Department of Labor retirement-plan guide ↗</a></li>
+<li><strong>Read relocation and sign-on terms.</strong> Ask when payment arrives, what expenses qualify, and whether leaving early triggers repayment. Request clarification of unclear terms before signing.</li>
+<li><strong>Confirm the actual job.</strong> Location, schedule, travel, expected hours, manager, start date, and the work you will own all affect the decision. Ask which offer conditions remain outstanding.</li></ul>
+<p><strong>Use the calculator for its stated scope:</strong> It compares hourly internship/co-op pay after rent. It does not value a full-time benefits package or estimate take-home pay. Compare annual salary and benefits separately, using the written offer and benefits documents.</p>
+<p><strong>Negotiate a specific request.</strong> Explain the role-relevant experience or market evidence behind your request, ask whether there is flexibility, and prioritize what matters most. Do not invent another offer. Confirm any agreed changes in writing before accepting. <a href="#offer-negotiation">Use the offer email templates below →</a></p></div></div>
+</section>
+
