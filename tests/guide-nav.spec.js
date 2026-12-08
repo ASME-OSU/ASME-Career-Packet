@@ -68,3 +68,23 @@ test('phones keep the chapter menu and hide the side list', async ({ page, isMob
   await page.locator('.mobile-menu-toggle').click();
   await expect(page.locator('.mobile-menu-heading span')).toHaveText('0 of 21 read');
 });
+
+test('chapters read can be reset from the side list or the phone menu', async ({ page, isMobile }) => {
+  await page.evaluate(() => localStorage.setItem('asme-career-packet-progress-v1', JSON.stringify({ read: { start: '2026-12-07', brand: '2026-12-07' }, time: {} })));
+  await page.reload();
+  page.on('dialog', dialog => dialog.accept());
+  if (isMobile) {
+    await page.locator('.mobile-menu-toggle').click();
+    await expect(page.locator('.mobile-menu-heading span')).toHaveText('2 of 21 read');
+    await page.locator('#menu-reset-progress').click();
+    await expect(page.locator('.mobile-menu-heading span')).toHaveText('0 of 21 read');
+    await expect(page.locator('#menu-reset-progress')).toBeHidden();
+  } else {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await expect(page.locator('.rail-meter-text')).toContainText('2 of 21');
+    await page.getByRole('button', { name: 'Reset chapters read' }).click();
+    await expect(page.locator('.rail-meter-text')).toContainText('0 of 21');
+  }
+  const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('asme-career-packet-progress-v1')));
+  expect(saved.read).toEqual({});
+});
