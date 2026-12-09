@@ -22,30 +22,35 @@
         <h1>Build your proof.<br><em>Make your next move.</em></h1>
         <p class="hero-desc">Turn what you’ve built, tested, and learned into your next opportunity. Practical guidance and working tools for every step from first resume to first offer.</p>
         <div class="hero-links">
-          <a class="btn-s hero-primary" href="#prep-planner">Build my prep plan <span aria-hidden="true">↗</span></a>
+          <a class="btn-o hero-secondary-action" href="#prep-planner">Event coming up? Build a prep plan <span aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-note">For Buckeye engineers. At every starting point.</p>
       </div>
-      <aside class="route-card" aria-labelledby="route-card-title">
-        <span class="route-kicker">JUMP TO WHAT YOU NEED</span>
+      <aside class="route-card sit-picker" id="your-path" aria-labelledby="route-card-title">
+        <span class="route-kicker">START HERE</span>
         <h2 id="route-card-title">What brings you here?</h2>
-        <div class="route-links">
-          <a href="#resume"><span><strong>Build my resume</strong><small>Examples for every year &amp; an editable template</small></span><span aria-hidden="true">↗</span></a>
-          <a href="#ai-interviewer"><span><strong>Practice an interview</strong><small>Build a practice session for your role</small></span><span aria-hidden="true">↗</span></a>
-          <a href="#careerfair"><span><strong>Prepare for a career fair</strong><small>Plan your approach and follow-up</small></span><span aria-hidden="true">↗</span></a>
-          <a href="#offer"><span><strong>Compare my offers</strong><small>Weigh the pay, experience, and fit</small></span><span aria-hidden="true">↗</span></a>
+        <p class="route-lead">Pick your year and goal to get the chapters to read, in order. The guide keeps your place. Saved only in this browser.</p>
+        <div class="sit-controls">
+          <fieldset class="sit-set"><legend>Your year</legend><div class="sit-options" data-sit="year">
+            <label><input type="radio" name="sit-year" value="freshman"><span>Freshman</span></label>
+            <label><input type="radio" name="sit-year" value="sophomore"><span>Sophomore</span></label>
+            <label><input type="radio" name="sit-year" value="junior"><span>Junior</span></label>
+            <label><input type="radio" name="sit-year" value="senior"><span>Senior</span></label>
+            <label><input type="radio" name="sit-year" value="grad"><span>Grad student</span></label>
+          </div></fieldset>
+          <fieldset class="sit-set"><legend>What you’re working toward</legend><div class="sit-options" data-sit="goal">
+            <label><input type="radio" name="sit-goal" value="internship"><span>First internship or co-op</span></label>
+            <label><input type="radio" name="sit-goal" value="fulltime"><span>Full-time job</span></label>
+            <label><input type="radio" name="sit-goal" value="research"><span>Research or grad school</span></label>
+            <label><input type="radio" name="sit-goal" value="fair"><span>Career fair coming up</span></label>
+            <label><input type="radio" name="sit-goal" value="interview"><span>Interview coming up</span></label>
+            <label><input type="radio" name="sit-goal" value="offer"><span>Deciding on an offer</span></label>
+            <label><input type="radio" name="sit-goal" value="explore"><span>Still exploring</span></label>
+          </div></fieldset>
         </div>
-        <a class="route-footer" href="#paths">Help me choose a starting point →</a>
+        <div class="sit-result" id="sit-result" aria-live="polite"></div>
       </aside>
     </div>
 
-    <div class="hero-stats">
-      <div class="hs"><strong data-stat="sections">21</strong><span>Sections</span></div>
-      <div class="hs"><strong data-stat="templates">10</strong><span>Email Templates</span></div>
-      <div class="hs"><strong data-stat="tools">6</strong><span>Interactive Tools</span></div>
-      <div class="hs"><strong data-stat="checklists">3</strong><span>Checklists</span></div>
-      <div class="hs"><strong>PDF</strong><span>Take it with you</span></div>
-    </div>
   </div>
 </header>
 

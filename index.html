@@ -41,7 +41,7 @@
     }
   </script>
   <link rel="stylesheet" href="assets/base.css?v=1">
-  <link rel="stylesheet" href="assets/field-guide.css?v=55">
+  <link rel="stylesheet" href="assets/field-guide.css?v=56">
   <link rel="stylesheet" href="assets/gearly/career-gearly.css?v=8">
   <script src="assets/gearly/career-engine.js?v=6" defer></script>
   <script src="assets/gearly/career-gearly.js?v=8" defer></script>
@@ -56,7 +56,7 @@
 <!-- ══ NAV ══ -->
 <nav class="nav" aria-label="Career guide sections">
   <div class="nav-inner">
-    <a class="nav-home" href="#top" aria-label="Back to guide introduction">FIELD GUIDE <span aria-hidden="true">/</span></a>
+    <a class="nav-home" href="#top" aria-label="ASME Career Guide: back to the top"><img src="assets/asme-career-logo.png" alt="" width="30" height="30"><span>ASME <strong>Career Guide</strong></span></a>
     <button class="mobile-menu-toggle" type="button" aria-expanded="false" aria-controls="nav-sections" onclick="toggleMobileMenu()"><span class="menu-glyph" aria-hidden="true">☰</span><span class="mobile-menu-label">Chapters</span></button>
     <div class="nav-sections" id="nav-sections">
     <div class="mobile-menu-heading">Choose a chapter <span>21 chapters</span></div>
@@ -152,30 +152,35 @@
         <h1>Build your proof.<br><em>Make your next move.</em></h1>
         <p class="hero-desc">Turn what you’ve built, tested, and learned into your next opportunity. Practical guidance and working tools for every step from first resume to first offer.</p>
         <div class="hero-links">
-          <a class="btn-s hero-primary" href="#prep-planner">Build my prep plan <span aria-hidden="true">↗</span></a>
+          <a class="btn-o hero-secondary-action" href="#prep-planner">Event coming up? Build a prep plan <span aria-hidden="true">→</span></a>
         </div>
-        <p class="hero-note">For Buckeye engineers. At every starting point.</p>
       </div>
-      <aside class="route-card" aria-labelledby="route-card-title">
-        <span class="route-kicker">JUMP TO WHAT YOU NEED</span>
+      <aside class="route-card sit-picker" id="your-path" aria-labelledby="route-card-title">
+        <span class="route-kicker">START HERE</span>
         <h2 id="route-card-title">What brings you here?</h2>
-        <div class="route-links">
-          <a href="#resume"><span><strong>Build my resume</strong><small>Examples for every year &amp; an editable template</small></span><span aria-hidden="true">↗</span></a>
-          <a href="#ai-interviewer"><span><strong>Practice an interview</strong><small>Build a practice session for your role</small></span><span aria-hidden="true">↗</span></a>
-          <a href="#careerfair"><span><strong>Prepare for a career fair</strong><small>Plan your approach and follow-up</small></span><span aria-hidden="true">↗</span></a>
-          <a href="#offer"><span><strong>Compare my offers</strong><small>Weigh the pay, experience, and fit</small></span><span aria-hidden="true">↗</span></a>
+        <p class="route-lead">Pick your year and goal to get the chapters to read, in order. The guide keeps your place. Saved only in this browser.</p>
+        <div class="sit-controls">
+          <fieldset class="sit-set"><legend>Your year</legend><div class="sit-options" data-sit="year">
+            <label><input type="radio" name="sit-year" value="freshman"><span>Freshman</span></label>
+            <label><input type="radio" name="sit-year" value="sophomore"><span>Sophomore</span></label>
+            <label><input type="radio" name="sit-year" value="junior"><span>Junior</span></label>
+            <label><input type="radio" name="sit-year" value="senior"><span>Senior</span></label>
+            <label><input type="radio" name="sit-year" value="grad"><span>Grad student</span></label>
+          </div></fieldset>
+          <fieldset class="sit-set"><legend>What you’re working toward</legend><div class="sit-options" data-sit="goal">
+            <label><input type="radio" name="sit-goal" value="internship"><span>First internship or co-op</span></label>
+            <label><input type="radio" name="sit-goal" value="fulltime"><span>Full-time job</span></label>
+            <label><input type="radio" name="sit-goal" value="research"><span>Research or grad school</span></label>
+            <label><input type="radio" name="sit-goal" value="fair"><span>Career fair coming up</span></label>
+            <label><input type="radio" name="sit-goal" value="interview"><span>Interview coming up</span></label>
+            <label><input type="radio" name="sit-goal" value="offer"><span>Deciding on an offer</span></label>
+            <label><input type="radio" name="sit-goal" value="explore"><span>Still exploring</span></label>
+          </div></fieldset>
         </div>
-        <a class="route-footer" href="#paths">Help me choose a starting point →</a>
+        <div class="sit-result" id="sit-result" aria-live="polite"></div>
       </aside>
     </div>
 
-    <div class="hero-stats">
-      <div class="hs"><strong data-stat="sections">21</strong><span>Sections</span></div>
-      <div class="hs"><strong data-stat="templates">10</strong><span>Email Templates</span></div>
-      <div class="hs"><strong data-stat="tools">6</strong><span>Interactive Tools</span></div>
-      <div class="hs"><strong data-stat="checklists">3</strong><span>Checklists</span></div>
-      <div class="hs"><strong>PDF</strong><span>Take it with you</span></div>
-    </div>
   </div>
 </header>
 
@@ -265,29 +270,6 @@
       <li>Schedule two alumni or upperclassmen coffee chats.</li><li>Build a tracking spreadsheet for applications and follow-ups.</li>
     </ol><div class="track-actions"><a href="#resume">Refresh resume</a><a href="#linkedin">Update LinkedIn</a><a href="#networking">Start networking</a></div></div>
   </div>
-<div class="card content-addition sit-picker rv" id="your-path" data-toc="Choose your situation">
-  <h3 class="ct">Choose your situation</h3>
-  <p class="url-lead">Pick your year and what you’re working toward. The guide marks the chapters to read first, in order, and checks them off as you finish. Your choice is saved only in this browser.</p>
-  <div class="sit-controls">
-    <fieldset class="sit-set"><legend>Your year</legend><div class="sit-options" data-sit="year">
-      <label><input type="radio" name="sit-year" value="freshman"><span>Freshman</span></label>
-      <label><input type="radio" name="sit-year" value="sophomore"><span>Sophomore</span></label>
-      <label><input type="radio" name="sit-year" value="junior"><span>Junior</span></label>
-      <label><input type="radio" name="sit-year" value="senior"><span>Senior</span></label>
-      <label><input type="radio" name="sit-year" value="grad"><span>Grad student</span></label>
-    </div></fieldset>
-    <fieldset class="sit-set"><legend>What you’re working toward</legend><div class="sit-options" data-sit="goal">
-      <label><input type="radio" name="sit-goal" value="internship"><span>First internship or co-op</span></label>
-      <label><input type="radio" name="sit-goal" value="fulltime"><span>Full-time job</span></label>
-      <label><input type="radio" name="sit-goal" value="research"><span>Research or grad school</span></label>
-      <label><input type="radio" name="sit-goal" value="fair"><span>Career fair coming up</span></label>
-      <label><input type="radio" name="sit-goal" value="interview"><span>Interview coming up</span></label>
-      <label><input type="radio" name="sit-goal" value="offer"><span>Deciding on an offer</span></label>
-      <label><input type="radio" name="sit-goal" value="explore"><span>Still exploring</span></label>
-    </div></fieldset>
-  </div>
-  <div class="sit-result" id="sit-result" aria-live="polite"></div>
-</div>
 <figure class="visual-guide search-map" id="search-loop" data-toc="The search loop"><figcaption><span class="visual-kicker">THE SEARCH LOOP</span><h3>Find the next useful move.</h3><p>Use the stage you’re in to decide what to improve.</p></figcaption><ol class="route-map"><li><svg class="guide-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icon-compass"/></svg><span class="route-step">01</span><strong>Target</strong><p>Choose roles that match your direction.</p><a href="#application-strategy">Build your list →</a></li><li><svg class="guide-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icon-document"/></svg><span class="route-step">02</span><strong>Apply</strong><p>Match each requirement to real evidence.</p><a href="#resume">Sharpen your resume →</a></li><li><svg class="guide-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icon-chat"/></svg><span class="route-step">03</span><strong>Interview</strong><p>Explain your decisions, not just your tasks.</p><a href="#ai-interviewer">Rehearse with AI →</a></li><li><svg class="guide-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icon-repeat"/></svg><span class="route-step">04</span><strong>Review &amp; repeat</strong><p>Use feedback to improve your next attempt.</p><a href="#offer">Evaluate the opportunity →</a></li></ol></figure>
 <div class="card content-addition" id="application-strategy" data-toc="Keep your search moving"><h3 class="ct">Build a search you can keep moving</h3><div class="search-diagnosis"><h3>Where is the search getting stuck?</h3><p>Choose the pattern you’re seeing, then make one targeted improvement.</p><div class="diagnosis-paths"><div><span class="example-kicker">Applications → no interviews</span><h4>Check fit and evidence.</h4><p>Compare a real posting with your resume. Are the required skills easy to find and supported by your experience?</p><a href="#resume">Review your resume →</a><a href="#application-strategy">Revisit your target roles →</a></div><div><span class="example-kicker">Interviews → no offers</span><h4>Review how you explain your work.</h4><p>Debrief the questions. Practice your decisions, tradeoffs, and results, then request feedback from a peer or ECS.</p><a href="#star-example">Practice a specific answer →</a><a href="#ai-interviewer">Build a practice session →</a></div></div><p class="example-muted">These are starting points, not diagnoses. Employer needs and timing also matter. Follow up after the recruiter’s stated timeline and keep other applications moving.</p></div></div>
 <div class="card content-addition" id="student-support" data-toc="Support for your situation"><h3 class="ct">Support for your situation</h3><div class="cb"><div class="g2">
@@ -2478,6 +2460,6 @@ Best,
 <a id="btt" href="#top" aria-label="Back to top">↑</a>
 
 <script src="assets/app.js?v=2"></script>
-<script src="assets/guide-nav.js?v=2"></script>
+<script src="assets/guide-nav.js?v=3"></script>
 </body>
 </html>
