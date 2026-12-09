@@ -16,6 +16,8 @@ test('choosing a situation builds an ordered path and saves it', async ({ page }
   const items = picker.locator('.sit-list li');
   await expect(items.first()).toContainText('Resume');
   await expect(items).toHaveCount(8);
+  await expect(picker.locator('.sit-controls')).toBeHidden();
+  await expect(picker.locator('.sit-next')).toContainText('Resume');
   await expect(picker.locator('.sit-list a').first()).toHaveAttribute('href', '#resume-junior');
   await expect(picker.locator('.sit-tip')).toContainText('Junior example');
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('asme-career-packet-situation-v1')));
@@ -87,4 +89,20 @@ test('chapters read can be reset from the side list or the phone menu', async ({
   }
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('asme-career-packet-progress-v1')));
   expect(saved.read).toEqual({});
+});
+
+test('the situation picker can be changed and cleared', async ({ page }) => {
+  const picker = page.locator('#your-path');
+  await picker.getByText('Senior', { exact: true }).click();
+  await picker.getByText('Deciding on an offer', { exact: true }).click();
+  await expect(picker.locator('.sit-title')).toContainText('Senior · Deciding on an offer');
+  await picker.getByRole('button', { name: 'Change' }).click();
+  await expect(picker.locator('.sit-controls')).toBeVisible();
+  await picker.getByText('Interview coming up', { exact: true }).click();
+  await picker.getByRole('button', { name: 'Show my path →' }).click();
+  await expect(picker.locator('.sit-title')).toContainText('Interview coming up');
+  await picker.getByRole('button', { name: 'Change' }).click();
+  await picker.getByRole('button', { name: 'Clear my choice' }).click();
+  expect(await page.evaluate(() => localStorage.getItem('asme-career-packet-situation-v1'))).toBeNull();
+  await expect(picker.locator('input:checked')).toHaveCount(0);
 });

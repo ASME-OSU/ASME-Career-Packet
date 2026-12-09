@@ -217,6 +217,7 @@
       row.append(el('span', '', `${done} of ${pathIds.length} done`));
       const change = el('a', '', 'Change');
       change.href = '#your-path';
+      change.addEventListener('click', () => { editing = true; renderPicker(); });
       row.append(change);
       you.append(row);
       const only = el('label', 'rail-only');
@@ -351,50 +352,92 @@
     });
   }
 
-  // ── Choose your situation ────────────────────────────────────────────────
+  // ── Choose your situation (the "What brings you here?" box at the top) ──
+  // Two states: choosing (year and goal buttons), then a short summary of the student's path
+  // with a "Next up" link. "Change" goes back to choosing.
   const picker = document.getElementById('your-path');
   const result = document.getElementById('sit-result');
+  const controls = picker?.querySelector('.sit-controls');
+  const lead = picker?.querySelector('.route-lead');
+  let editing = !readSituation()?.goal;
   function renderPicker() {
     if (!picker) return;
     const situation = readSituation();
     picker.querySelectorAll('input[name="sit-year"]').forEach(input => { input.checked = input.value === situation?.year; });
     picker.querySelectorAll('input[name="sit-goal"]').forEach(input => { input.checked = input.value === situation?.goal; });
     const path = pathFor(situation);
-    if (!path.length) {
-      result.replaceChildren(el('p', 'sit-empty', situation?.year ? 'Now choose what you’re working toward.' : 'Choose what you’re working toward to see your reading order. Your year is optional but sharpens it.'));
+    const showControls = editing || !path.length;
+    picker.classList.toggle('is-chosen', !showControls);
+    if (controls) controls.hidden = !showControls;
+    if (lead) lead.hidden = !showControls;
+    if (showControls) {
+      const nodes = [];
+      if (!situation?.goal) nodes.push(el('p', 'sit-empty', situation?.year ? 'Now choose what you’re working toward.' : 'Your year is optional, but it sharpens the list.'));
+      else {
+        const done = el('button', 'sit-done', 'Show my path →');
+        done.type = 'button';
+        done.addEventListener('click', () => { editing = false; renderPicker(); picker.querySelector('.sit-next, .sit-change')?.focus(); });
+        const clear = el('button', 'sit-clear', 'Clear my choice');
+        clear.type = 'button';
+        clear.addEventListener('click', () => { storageRemove(STORAGE_KEYS.situation); pathOnly = false; editing = true; render(); });
+        const row = el('div', 'sit-actions');
+        row.append(done, clear);
+        nodes.push(row);
+      }
+      result.replaceChildren(...nodes);
       return;
     }
+    const year = YEARS[situation.year];
     const done = path.filter(item => isRead(item.id)).length;
     const head = el('div', 'sit-head');
-    const title = el('p', 'sit-title');
-    title.innerHTML = `<strong>Your path</strong> · ${path.length} chapters · ${done} done`;
-    const clear = el('button', 'sit-clear', 'Clear');
-    clear.type = 'button';
-    clear.addEventListener('click', () => { storageRemove(STORAGE_KEYS.situation); pathOnly = false; render(); });
-    head.append(title, clear);
+    const who = el('p', 'sit-title');
+    who.append(el('strong', '', [year?.label, GOALS[situation.goal].label].filter(Boolean).join(' · ')));
+    who.append(el('span', '', ` · ${done} of ${path.length} read`));
+    const change = el('button', 'sit-change', 'Change');
+    change.type = 'button';
+    change.addEventListener('click', () => { editing = true; renderPicker(); picker.querySelector('input:checked, input')?.focus(); });
+    head.append(who, change);
+    const bar = el('div', 'rail-bar sit-bar');
+    bar.setAttribute('aria-hidden', 'true');
+    const fill = el('i');
+    fill.style.width = `${Math.round(done / path.length * 100)}%`;
+    bar.append(fill);
+    const nodes = [head, bar];
+    const next = path.find(item => !isRead(item.id));
+    if (next) {
+      const go = el('a', 'sit-next');
+      go.href = `#${next.href}`;
+      go.append(el('span', 'sit-next-kicker', done ? 'Continue' : 'Start with'), el('strong', '', `${number(next.id)} ${shortName(next.id)}`), el('span', 'sit-next-why', next.why));
+      nodes.push(go);
+    } else nodes.push(el('p', 'sit-finished', 'You’ve read every chapter on your path. Browse the rest from the chapter list.'));
     const ol = el('ol', 'sit-list');
     path.forEach(item => {
       const li = el('li', isRead(item.id) ? 'is-read' : '');
       const a = el('a');
       a.href = `#${item.href}`;
-      a.append(el('span', 'sit-num', number(item.id)), el('span', 'sit-name', shortName(item.id)), el('span', 'sit-why', item.why));
-      const state = el('span', 'sit-state', isRead(item.id) ? '✓ Read' : '');
-      a.append(state);
+      a.title = item.why;
+      a.append(el('span', 'sit-num', number(item.id)), el('span', 'sit-name', shortName(item.id)));
+      a.append(el('span', 'sit-state', isRead(item.id) ? '✓' : ''));
+      if (isRead(item.id)) a.append(el('span', 'sr-only', ' (read)'));
       li.append(a);
       ol.append(li);
     });
-    const nodes = [head, ol];
-    const year = YEARS[situation.year];
+    nodes.push(ol);
     if (year) nodes.push(el('p', 'sit-tip', year.tip));
     result.replaceChildren(...nodes);
   }
   picker?.addEventListener('change', event => {
     if (!event.target.matches('input[type="radio"]')) return;
+    const before = readSituation();
     const year = picker.querySelector('input[name="sit-year"]:checked')?.value || '';
     const goal = picker.querySelector('input[name="sit-goal"]:checked')?.value || '';
     storageSet(STORAGE_KEYS.situation, { year, goal });
+    // Show the path as soon as both are chosen for the first time; while changing, wait for "Show my path".
+    if (year && goal && !(before?.year && before?.goal)) editing = false;
     render();
   });
+  // The side list's "Change" and "Choose your situation" links open the choices.
+  addEventListener('hashchange', () => { if (location.hash === '#your-path') { editing = true; renderPicker(); } });
 
   // Open a closed resume example when a path link points at it.
   function openTarget() {

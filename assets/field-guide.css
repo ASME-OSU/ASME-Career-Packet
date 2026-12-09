@@ -1070,33 +1070,84 @@ html[data-theme="dark"] .rail-item.is-current .rail-num{color:#ff8a8a}
 .mark-read:hover{border-color:var(--scarlet);color:var(--scarlet)}
 .mark-read[aria-pressed="true"]{background:var(--scarlet-dim);border-color:transparent;color:var(--scarlet)}
 html[data-theme="dark"] .mark-read[aria-pressed="true"]{background:color-mix(in srgb,var(--scarlet) 22%,transparent);color:#ff8a8a}
-/* Choose your situation */
-.sit-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:22px;margin:4px 22px 0}
+/* "What brings you here?": the situation picker at the top of the page. */
+.route-lead{font-size:13px;line-height:1.55;color:var(--muted);margin:-6px 0 16px}
+.sit-controls{display:grid;gap:16px}
+.sit-controls[hidden],.route-lead[hidden]{display:none}
 .sit-set{border:0;min-width:0}
-.sit-set legend{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--scarlet);margin-bottom:8px}
-.sit-options{display:flex;flex-wrap:wrap;gap:8px}
+.sit-set legend{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.sit-options{display:flex;flex-wrap:wrap;gap:7px}
 .sit-options label{cursor:pointer}
 .sit-options input{position:absolute;opacity:0;pointer-events:none}
-.sit-options span{display:inline-block;padding:7px 13px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13px;font-weight:600;color:var(--body)}
+.sit-options span{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:12.5px;font-weight:600;color:var(--body)}
 .sit-options label:hover span{border-color:var(--scarlet);color:var(--scarlet)}
 .sit-options input:checked+span{background:var(--scarlet);border-color:var(--scarlet);color:#fff}
 .sit-options input:focus-visible+span{outline:3px solid rgba(187,0,0,.38);outline-offset:2px}
-.sit-result{margin:20px 22px 24px}
-.sit-empty{font-size:13px;color:var(--muted)}
-.sit-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
-.sit-title{font-size:13px;color:var(--muted)}
-.sit-title strong{color:var(--ink)}
-.sit-clear{background:none;border:0;color:var(--muted);font:600 12px var(--sans);text-decoration:underline;cursor:pointer}
-.sit-list{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
-.sit-list a{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto auto;column-gap:10px;row-gap:2px;height:100%;padding:12px 14px;border:1px solid var(--line);border-top:3px solid var(--scarlet);border-radius:4px;background:var(--bg2);text-decoration:none;color:var(--body)}
-.sit-list a:hover{border-color:var(--scarlet)}
-.sit-num{grid-row:1/3;font:12px var(--mono);color:var(--scarlet);padding-top:2px}
-.sit-name{font-weight:700;color:var(--ink);font-size:14px}
-.sit-why{grid-column:2/4;font-size:12.5px;color:var(--muted);line-height:1.4}
-.sit-state{grid-column:3;grid-row:1;font-size:11px;font-weight:700;color:var(--scarlet);white-space:nowrap}
-.sit-list li.is-read a{border-top-color:var(--line);opacity:.75}
-.sit-tip{margin-top:12px;font-size:13px;color:var(--body);padding:10px 14px;border-left:3px solid var(--scarlet);background:var(--card)}
-@media(max-width:800px){.sit-controls{grid-template-columns:1fr;margin-inline:16px}.sit-result{margin-inline:16px}}
+.sit-result{margin-top:16px}
+.sit-result:empty{display:none}
+.sit-empty{font-size:12px;color:var(--muted)}
+.sit-actions{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.sit-done{border:0;background:var(--scarlet);color:#fff;border-radius:6px;font:600 13px var(--sans);padding:10px 16px;cursor:pointer}
+.sit-done:hover{background:#941019}
+.sit-clear,.sit-change{background:none;border:0;padding:0;color:var(--muted);font:600 12px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.sit-clear:hover,.sit-change:hover{color:var(--scarlet)}
+.route-card.is-chosen .sit-result{margin-top:4px}
+.sit-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.sit-title{font-size:13px;color:var(--muted);line-height:1.4}
+.sit-title strong{color:var(--ink);font-size:14px}
+.sit-bar{margin:10px 0 14px}
+.sit-next{display:grid;gap:2px;padding:14px 16px;border-radius:6px;background:var(--scarlet);color:#fff;text-decoration:none}
+.sit-next:hover{background:#941019}
+.sit-next-kicker{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.8}
+.sit-next strong{font-size:16px}
+.sit-next-why{font-size:12.5px;opacity:.85}
+.sit-finished{font-size:13px;color:var(--body);padding:12px 14px;border-radius:6px;background:var(--bg2)}
+/* Two columns that read down, then across, so the list stays in path order. */
+.sit-list{list-style:none;columns:2;column-gap:16px;margin-top:12px}
+.sit-list li{break-inside:avoid}
+.sit-list a{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:6px;padding:7px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--ink);text-decoration:none}
+.sit-list a:hover .sit-name{color:var(--scarlet);text-decoration:underline}
+.sit-num{font:10px var(--mono);color:var(--subtle)}
+.sit-state{font-size:12px;font-weight:700;color:var(--scarlet)}
+.sit-list li.is-read .sit-name{color:var(--muted)}
+.sit-tip{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted)}
+@media(max-width:420px){.sit-list{columns:1}}
+html[data-theme="dark"] :is(.sit-next,.sit-done){background:#b5121b;color:#fff}
+html[data-theme="dark"] :is(.sit-next,.sit-done):hover{background:#941019}
 /* Templates: an odd one out at the end spans the row instead of sitting alone (ultrawide has its own layout). */
 @media screen and (max-width:2299px){#templates>.g2>.tmpl:last-child:nth-child(odd){grid-column:1/-1}}
 @media print{.chapter-rail,.mark-read,.sit-controls,.sit-clear{display:none!important}.guide-layout{display:block}}
+
+/* Top bar on wide screens: the guide's name on the left, tools on the right. */
+@media screen and (min-width:1400px){
+  .nav .nav-home{display:flex;align-items:center;gap:10px;margin:0;font:600 13px var(--sans);letter-spacing:0;color:var(--ink);text-decoration:none;justify-self:start}
+  .nav .nav-home img{width:30px;height:30px;object-fit:contain}
+  .nav .nav-home span{padding:0;color:var(--muted)}
+  .nav .nav-home strong{color:var(--ink);font-weight:700}
+  .nav .nav-home:hover strong{color:var(--scarlet)}
+  .nav .nav-search{justify-self:auto}
+}
+
+/* Landing area: less empty space, so the start of the guide shows on a laptop screen. */
+@media screen{
+  .hero .topbar{margin-bottom:28px;padding-bottom:16px}
+  .hero-inner{padding-bottom:40px}
+  .hero-body{align-items:start}
+  .hero-copy{padding-top:18px}
+  .hero .eyebrow{margin-bottom:16px}
+  .hero-links .hero-secondary-action{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:600 13px var(--sans);text-decoration:none}
+  .hero-links .hero-secondary-action:hover{border-color:var(--scarlet);color:var(--scarlet)}
+  .route-card{padding:24px 26px}
+  .route-card h2{margin:8px 0 12px}
+}
+@media (max-width:700px){
+  .hero-copy{padding-top:0}
+  .route-card{padding:18px}
+  .hero-links .hero-secondary-action{width:100%;justify-content:space-between}
+}
+
+/* Corners: one size for buttons, fields and cards; full pills only for options you choose between. */
+:is(.toolbar-action,.nav-search,.theme-toggle,.mobile-menu-toggle,.rail-toggle,.rail-install,.prep-generate,.dialog-action,.mark-read,
+    .nav-menu a,.mobile-reading-switch button,.search-panel-heading button,.osu-resource-links a,.track-actions a,.tq-download-links a,
+    .ai-preview>summary,.featured-project,.btn-s,.btn-o){border-radius:6px}
+:is(main,dialog,#search-bar) :is(input:not([type="checkbox"]):not([type="radio"]):not(.cg-input),select,textarea){border-radius:6px}

@@ -13,7 +13,7 @@ test('loads current edition without browser errors', async ({ page }) => {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await expect(page.locator('.topbar-meta .title')).toContainText('2026–27');
-  await expect(page.locator('[data-stat="sections"]')).toHaveText('21');
+  await expect(page.locator('main > section[id]')).toHaveCount(21);
   await expect(page.locator('link[rel="manifest"]')).toHaveAttribute('href', 'manifest.webmanifest');
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', 'assets/asme-career-logo.png');
   await expect(page.locator('.logo-wrap img')).toHaveJSProperty('naturalWidth', 1254);
@@ -236,11 +236,11 @@ test('tablet menu exposes events without clipping and closes after navigation', 
   await expect(page.locator('#careerfair h2')).toBeInViewport();
 });
 
-test('introduction offers one primary action and a starting-point link', async ({ page }) => {
-  await expect(page.locator('.hero-links .btn-s')).toHaveCount(1);
-  await expect(page.locator('.hero-panel')).toHaveCount(0);
-  await page.getByRole('link', { name: 'Help me choose a starting point →' }).click();
-  await expect(page).toHaveURL(/#paths$/);
+test('introduction offers the situation picker and one prep-plan link', async ({ page }) => {
+  await expect(page.locator('.hero #your-path')).toBeVisible();
+  await expect(page.locator('.hero-links a')).toHaveCount(1);
+  await page.getByRole('link', { name: /Build a prep plan/ }).click();
+  await expect(page).toHaveURL(/#prep-planner$/);
 });
 
 test('builds and restores a personalized prep plan', async ({ page }) => {
