@@ -1111,7 +1111,7 @@ html[data-theme="dark"] .mark-read[aria-pressed="true"]{background:color-mix(in 
 .sit-state{font-size:12px;font-weight:700;color:var(--scarlet)}
 .sit-list li.is-read .sit-name{color:var(--muted)}
 .sit-tip{margin-top:12px;font-size:12.5px;line-height:1.5;color:var(--muted)}
-@media(max-width:420px){.sit-list{columns:1}}
+@media(max-width:340px){.sit-list{columns:1}}
 html[data-theme="dark"] :is(.sit-next,.sit-done){background:#b5121b;color:#fff}
 html[data-theme="dark"] :is(.sit-next,.sit-done):hover{background:#941019}
 /* Templates: an odd one out at the end spans the row instead of sitting alone (ultrawide has its own layout). */
@@ -1151,3 +1151,66 @@ html[data-theme="dark"] :is(.sit-next,.sit-done):hover{background:#941019}
     .nav-menu a,.mobile-reading-switch button,.search-panel-heading button,.osu-resource-links a,.track-actions a,.tq-download-links a,
     .ai-preview>summary,.featured-project,.btn-s,.btn-o){border-radius:6px}
 :is(main,dialog,#search-bar) :is(input:not([type="checkbox"]):not([type="radio"]):not(.cg-input),select,textarea){border-radius:6px}
+
+/* End of a chapter: the next chapter on the student's path. */
+.path-next{flex-basis:100%;margin-top:14px;display:flex;justify-content:flex-end}
+.path-next>a,.path-next:not(:has(a)){flex:0 1 420px}
+.path-next a,.path-next:not(:has(a)){display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px;padding:14px 16px;border-radius:6px;background:var(--scarlet);color:#fff;text-decoration:none}
+.path-next:not(:has(a)){background:var(--bg2);color:var(--ink)}
+.chapter-next .path-next a{color:#fff;text-align:left;font-size:inherit}
+.chapter-next .path-next a:hover{background:#941019;text-decoration:none}
+.path-next strong{text-align:right}
+.path-next-kicker{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+.path-next strong{font-size:14px}
+html[data-theme="dark"] .path-next a{background:#b5121b}
+@media print{.path-next{display:none}}
+
+/* Phones */
+@media (max-width:700px){
+  .chapter-next .path-next{margin-top:12px}
+  .chapter-next .path-next a{min-height:0;border:0;padding:14px 16px;font-size:inherit}
+  /* Landing: get "What brings you here?" onto the first screen, with the prep plan after it. */
+  .hero .topbar{margin-bottom:18px;padding-bottom:12px}
+  .hero .logo-wrap img{width:48px;height:48px}
+  .hero .eyebrow{margin-bottom:10px;font-size:10px}
+  .hero h1{font-size:34px;margin-bottom:12px}
+  .hero h1 em{margin-top:2px}
+  .hero-desc{font-size:14px;line-height:1.6;margin-bottom:18px}
+  .hero-body{display:flex;flex-direction:column;gap:16px}
+  .hero-copy{display:contents}
+  .hero .route-card{order:1}
+  .hero-links{order:2;margin:0}
+  .hero-inner{padding-bottom:28px}
+  .route-card h2{font-size:26px;margin:4px 0 8px}
+  .route-lead{margin:0 0 14px}
+  .sit-options span{padding:8px 13px}
+
+  /* Tables stack into one card per row, each cell labelled with its column. */
+  .tbl-wrap,.rubric-wrap{overflow:visible}
+  :is(.tbl,.rubric,.tq-table){min-width:0;width:100%}
+  :is(.tbl,.rubric,.tq-table) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  :is(.tbl,.rubric,.tq-table),:is(.tbl,.rubric,.tq-table) :is(tbody,tr,td,tbody th){display:block}
+  :is(.tbl,.rubric,.tq-table) tr{padding:12px 14px;border-bottom:1px solid var(--line)}
+  :is(.tbl,.rubric,.tq-table) tr:last-child{border-bottom:0}
+  :is(.tbl,.rubric,.tq-table) :is(td,th){padding:0;border:0;background:none;white-space:normal}
+  :is(.tbl,.rubric,.tq-table) td+td{margin-top:8px}
+  .tbl td:first-child,.tq-table tbody th{font-weight:700;color:var(--ink);font-size:14.5px;margin-bottom:6px}
+  .tbl td:first-child,:is(.tbl,.rubric) tr:hover td,html[data-theme="dark"] :is(.tbl,.rubric) tr:hover td{background:none}
+  :is(.tbl,.rubric,.tq-table) td[data-label]::before{content:attr(data-label);display:block;font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+  .tbl td:first-child[data-label]::before{content:none}
+  .tq-table-wrap{overflow:visible;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+  .tq-table{border:0}
+
+  /* Bigger tap targets. */
+  .mark-read{min-height:40px;padding:8px 14px}
+  .sec-toc a{padding:8px 12px}
+  .tq-back{padding:10px 0}
+  .bullet-preset-btn{min-height:38px}
+  #resume a[href="#resume-examples"],#resume a[href$="Resume_Template.docx"],.search-diagnosis a,.example-grid a,#brand a[href^="#"]:not(.btn-s):not(.btn-o){display:inline-block;padding:8px 0}
+
+  /* Chat and back-to-top step aside while scrolling down, and come back when scrolling up. */
+  .cg-launcher,#btt.show{transition:transform .25s ease,opacity .25s ease}
+  html.reading-down .cg-root:not(:has(.cg-panel:not([hidden]))) .cg-launcher,html.reading-down #btt{transform:translateY(120px);opacity:0;pointer-events:none}
+}
+@media (prefers-reduced-motion:reduce){.cg-launcher,#btt.show{transition:none}}
+@media (max-width:700px){main{padding-bottom:84px}}

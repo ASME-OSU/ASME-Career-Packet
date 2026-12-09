@@ -12,6 +12,8 @@ An interactive professional-development guide for Ohio State engineering student
 - Side chapter list on screens 1400px and wider: highlights the current chapter, lists its sub-sections, and can be hidden to a slim bar
 - Reading progress: chapters are checked off after about 15 seconds in a chapter once its end is on screen, or with **Mark as read** in each chapter footer; shown in the side list and the chapter menus; **Reset** next to the count (or **Reset chapters read** in the phone menu) clears it
 - **What brings you here?** (top of the page): pick a year and a goal to get an ordered list of chapters to read, a **Continue** link to the next unread one, and red dots on those chapters in every menu
+- **Next on your path**: at the end of each chapter on a student's path, a link to the next unread chapter on that path
+- **Phones**: comparison tables stack into one card per row, and the chat and back-to-top buttons step aside while scrolling down
 - Keyboard-friendly search with highlighted results and recent searches
 - Personalized, date-based preparation plans for fairs, interviews, searches, and offer decisions
 - Elevator-pitch builder with local persistence

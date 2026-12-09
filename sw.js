@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v59-front-door';
+const CACHE_NAME = 'asme-career-packet-v60-phone';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,9 +11,9 @@ const APP_SHELL = [
   './assets/gearly/sprites/gearly-neutral-head.webp',
   './assets/gearly/sprites/gearly-thinking-chin.webp',
   './assets/base.css?v=1',
-  './assets/field-guide.css?v=56',
-  './assets/app.js?v=2',
-  './assets/guide-nav.js?v=3',
+  './assets/field-guide.css?v=57',
+  './assets/app.js?v=3',
+  './assets/guide-nav.js?v=4',
   './manifest.webmanifest',
   './assets/asme-career-logo.png',
   './assets/templates/ASME_Resume_Template.docx',

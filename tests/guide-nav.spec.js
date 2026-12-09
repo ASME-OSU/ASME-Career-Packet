@@ -106,3 +106,43 @@ test('the situation picker can be changed and cleared', async ({ page }) => {
   expect(await page.evaluate(() => localStorage.getItem('asme-career-packet-situation-v1'))).toBeNull();
   await expect(picker.locator('input:checked')).toHaveCount(0);
 });
+
+test('chapters on the student path point to the next unread chapter on that path', async ({ page }) => {
+  const picker = page.locator('#your-path');
+  await picker.getByText('Junior', { exact: true }).click();
+  await picker.getByText('First internship or co-op', { exact: true }).click();
+  const footer = page.locator('#opps > .chapter-next');
+  await expect(footer.locator('.path-next a')).toHaveAttribute('href', '#resume-junior');
+  await expect(footer.locator('.path-next')).toContainText('Resume');
+  await page.locator('#resume > .chapter-next .mark-read').evaluate(button => button.click());
+  await expect(footer.locator('.path-next a')).toHaveAttribute('href', '#linkedin');
+  await expect(page.locator('#dress > .chapter-next .path-next')).toHaveCount(0);
+});
+
+test('phones stack comparison tables into labelled cards', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#opps');
+  const table = page.locator('#opps .tbl');
+  const box = await table.boundingBox();
+  expect(box.width).toBeLessThanOrEqual(390);
+  const cell = table.locator('tbody tr').first().locator('td').nth(1);
+  await expect(cell).toHaveAttribute('data-label', 'Internship');
+  const label = await cell.evaluate(td => getComputedStyle(td, '::before').content);
+  expect(label).toBe('"Internship"');
+  const width = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(width).toBeLessThanOrEqual(390);
+});
+
+test('on phones the chat button steps aside while scrolling down and returns on the way up', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Wheel scrolling is not available in the touch emulation.');
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#resume');
+  await page.mouse.move(200, 400);
+  await page.mouse.wheel(0, 500);
+  await expect(page.locator('html')).toHaveClass(/reading-down/);
+  await expect(page.locator('.cg-launcher')).toHaveCSS('opacity', '0');
+  await page.mouse.wheel(0, -300);
+  await expect(page.locator('html')).not.toHaveClass(/reading-down/);
+  await page.evaluate(() => window.scrollTo(0, 4000));
+  await expect(page.locator('html')).not.toHaveClass(/reading-down/);
+});
