@@ -349,7 +349,29 @@
       button.setAttribute('aria-pressed', String(read));
       button.textContent = read ? '✓ Read' : 'Mark as read';
       button.title = read ? 'Click to mark this chapter as not read' : 'Mark this chapter as read';
+      renderPathNext(chapter, footer);
     });
+  }
+  // At the end of a chapter on the student's path, point to the next unread chapter on that path.
+  function renderPathNext(chapter, footer) {
+    footer.querySelector('.path-next')?.remove();
+    const path = pathFor(readSituation());
+    const here = path.findIndex(item => item.id === chapter.id);
+    if (here < 0) return;
+    const after = [...path.slice(here + 1), ...path.slice(0, here)];
+    const next = after.find(item => !isRead(item.id));
+    const box = el('p', 'path-next');
+    if (next) {
+      const link = el('a');
+      link.href = `#${next.href}`;
+      link.append(el('span', 'path-next-kicker', 'Next on your path'), el('strong', '', `${number(next.id)} ${shortName(next.id)} →`));
+      box.append(link);
+    } else if (isRead(chapter.id)) {
+      box.append(el('span', 'path-next-kicker', 'Your path'), el('strong', '', 'Every chapter on your path is read.'));
+    } else {
+      box.append(el('span', 'path-next-kicker', 'Your path'), el('strong', '', 'This is the last unread chapter on your path.'));
+    }
+    footer.append(box);
   }
 
   // ── Choose your situation (the "What brings you here?" box at the top) ──

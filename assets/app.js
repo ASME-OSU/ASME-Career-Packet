@@ -127,6 +127,14 @@
     }, { rootMargin: '-50% 0px -40% 0px' }).observe(sec);
   });
 
+  // Label each table cell with its column heading, so tables can stack into cards on phones.
+  document.querySelectorAll('.tbl, .rubric, .tq-table').forEach(table => {
+    const heads = [...table.querySelectorAll('thead th')].map(th => th.textContent.replace(/^[❌✓]\s*/, '').trim());
+    table.querySelectorAll('tbody tr').forEach(row => {
+      [...row.children].forEach((cell, index) => { if (heads[index] && cell.tagName === 'TD') cell.dataset.label = heads[index]; });
+    });
+  });
+
   const chapters = [...document.querySelectorAll('main > section[id]')];
   chapters.forEach((chapter, index) => {
     const footer = document.createElement('nav');
@@ -194,6 +202,31 @@
       if (wasOpen) mobileMenuButton.focus();
     }
   });
+
+  // On phones, the chat and back-to-top buttons step aside while reading down the page.
+  {
+    const phone = matchMedia('(max-width: 700px)');
+    let lastY = scrollY;
+    let ticking = false;
+    let handScroll = 0;
+    const markHand = () => { handScroll = performance.now(); };
+    addEventListener('touchmove', markHand, { passive: true });
+    addEventListener('wheel', markHand, { passive: true });
+    addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const y = scrollY;
+        const step = y - lastY;
+        // Only a finger or wheel scroll counts; a jump from a link or Back to top leaves the buttons put.
+        const byHand = performance.now() - handScroll < 400;
+        const down = phone.matches && byHand && step > 4 && y > 400;
+        if (Math.abs(step) > 4) document.documentElement.classList.toggle('reading-down', down);
+        lastY = y;
+        ticking = false;
+      });
+    }, { passive: true });
+  }
 
   // Scroll reveal
   const ro = new IntersectionObserver(entries => {
