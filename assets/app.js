@@ -141,11 +141,18 @@
     footer.className = 'chapter-next';
     footer.setAttribute('aria-label', `${chapter.querySelector('h2').textContent} navigation`);
     const count = document.createElement('span');
-    count.textContent = `CHAPTER ${String(index + 1).padStart(2, '0')} / ${chapters.length}`;
+    count.className = 'chapter-count';
+    count.textContent = `Chapter ${index + 1} of ${chapters.length}`;
     const next = chapters[index + 1];
     const link = document.createElement('a');
     link.href = next ? `#${next.id}` : '#top';
-    link.textContent = next ? `Up next: ${next.querySelector('h2').textContent} →` : 'Back to the field guide ↑';
+    const kicker = document.createElement('span');
+    kicker.className = 'cn-kicker';
+    kicker.textContent = next ? 'Up next' : 'Done';
+    const title = document.createElement('span');
+    title.className = 'cn-title';
+    title.textContent = next ? `${next.querySelector('h2').textContent} →` : 'Back to the top ↑';
+    link.append(kicker, title);
     link.className = 'chapter-next-link';
     link.setAttribute('aria-label', next ? `Next chapter: ${next.querySelector('h2').textContent}` : 'Back to guide introduction');
     const actions = document.createElement('div');
@@ -226,6 +233,54 @@
         ticking = false;
       });
     }, { passive: true });
+  }
+
+  // Phones: a drawing scaled to the screen can shrink its labels below reading size.
+  // Those drawings get an Enlarge button that opens them full screen at a readable size.
+  {
+    const phone = matchMedia('(max-width: 700px)');
+    const READABLE = 11;
+    let viewer = null;
+    function openViewer(figure, width) {
+      if (!viewer) {
+        viewer = document.createElement('dialog');
+        viewer.className = 'drawing-viewer';
+        viewer.innerHTML = '<div class="drawing-viewer-bar"><span>Scroll to see all of it, or turn your phone sideways.</span><button type="button" class="dialog-action">Close</button></div><div class="drawing-viewer-body"></div>';
+        viewer.querySelector('button').addEventListener('click', () => viewer.close());
+        viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+        document.body.append(viewer);
+      }
+      const svg = figure.querySelector('svg').cloneNode(true);
+      const title = svg.querySelector('title');
+      if (title) { svg.setAttribute('aria-label', title.textContent); svg.removeAttribute('aria-labelledby'); title.removeAttribute('id'); }
+      svg.style.width = `${Math.round(width)}px`;
+      svg.style.maxWidth = 'none';
+      viewer.querySelector('.drawing-viewer-body').replaceChildren(svg);
+      viewer.showModal();
+    }
+    function checkDrawing(figure) {
+      figure.querySelector(':scope > .drawing-enlarge')?.remove();
+      if (!phone.matches || figure.classList.contains('tq-wide')) return;
+      const svg = figure.querySelector('svg');
+      const box = svg?.viewBox?.baseVal;
+      const shown = svg?.getBoundingClientRect().width;
+      if (!box?.width || !shown) return;
+      const sizes = [...svg.querySelectorAll('text')].map(text => parseFloat(getComputedStyle(text).fontSize)).filter(Boolean);
+      if (!sizes.length) return;
+      const smallest = Math.min(...sizes);
+      if (smallest * shown / box.width >= 9) return;
+      const width = Math.max(box.width, box.width * READABLE / smallest);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'drawing-enlarge';
+      button.textContent = 'Enlarge drawing';
+      button.addEventListener('click', () => openViewer(figure, width));
+      figure.append(button);
+    }
+    const checkAll = root => root.querySelectorAll('.tq-figure, .beam-teaching').forEach(checkDrawing);
+    checkAll(document);
+    phone.addEventListener('change', () => checkAll(document));
+    document.addEventListener('toggle', event => { if (event.target.matches?.('details')) checkAll(event.target); }, true);
   }
 
   // Scroll reveal
