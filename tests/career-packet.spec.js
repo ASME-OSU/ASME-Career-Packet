@@ -492,3 +492,29 @@ test('networking and internship timelines read across on wide screens and down o
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   }
 });
+
+test('on phones, drawings with small labels open full screen at a readable size', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/#technical');
+  const figure = page.locator('#technical .tq-figure:has(.drawing-enlarge)').first();
+  await expect(figure).toBeVisible();
+  await figure.locator('.drawing-enlarge').click();
+  const viewer = page.locator('dialog.drawing-viewer');
+  await expect(viewer).toBeVisible();
+  const label = await viewer.locator('svg text').evaluateAll(texts => Math.min(...texts.map(t => t.getBoundingClientRect().height).filter(Boolean)));
+  expect(label).toBeGreaterThanOrEqual(11);
+  await viewer.getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(viewer).toBeHidden();
+});
+
+test('on laptops the landing area fills the first screen', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'Laptop layout only.');
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const fill = await page.evaluate(() => {
+    const hero = document.querySelector('.hero');
+    return hero.offsetTop + hero.offsetHeight - innerHeight;
+  });
+  expect(fill).toBeGreaterThanOrEqual(-1);
+  await expect(page.locator('#start > .chapter-next .chapter-count')).toHaveText('Chapter 1 of 21');
+});

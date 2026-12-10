@@ -235,6 +235,54 @@
     }, { passive: true });
   }
 
+  // Phones: a drawing scaled to the screen can shrink its labels below reading size.
+  // Those drawings get an Enlarge button that opens them full screen at a readable size.
+  {
+    const phone = matchMedia('(max-width: 700px)');
+    const READABLE = 11;
+    let viewer = null;
+    function openViewer(figure, width) {
+      if (!viewer) {
+        viewer = document.createElement('dialog');
+        viewer.className = 'drawing-viewer';
+        viewer.innerHTML = '<div class="drawing-viewer-bar"><span>Scroll to see all of it, or turn your phone sideways.</span><button type="button" class="dialog-action">Close</button></div><div class="drawing-viewer-body"></div>';
+        viewer.querySelector('button').addEventListener('click', () => viewer.close());
+        viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
+        document.body.append(viewer);
+      }
+      const svg = figure.querySelector('svg').cloneNode(true);
+      const title = svg.querySelector('title');
+      if (title) { svg.setAttribute('aria-label', title.textContent); svg.removeAttribute('aria-labelledby'); title.removeAttribute('id'); }
+      svg.style.width = `${Math.round(width)}px`;
+      svg.style.maxWidth = 'none';
+      viewer.querySelector('.drawing-viewer-body').replaceChildren(svg);
+      viewer.showModal();
+    }
+    function checkDrawing(figure) {
+      figure.querySelector(':scope > .drawing-enlarge')?.remove();
+      if (!phone.matches || figure.classList.contains('tq-wide')) return;
+      const svg = figure.querySelector('svg');
+      const box = svg?.viewBox?.baseVal;
+      const shown = svg?.getBoundingClientRect().width;
+      if (!box?.width || !shown) return;
+      const sizes = [...svg.querySelectorAll('text')].map(text => parseFloat(getComputedStyle(text).fontSize)).filter(Boolean);
+      if (!sizes.length) return;
+      const smallest = Math.min(...sizes);
+      if (smallest * shown / box.width >= 9) return;
+      const width = Math.max(box.width, box.width * READABLE / smallest);
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'drawing-enlarge';
+      button.textContent = 'Enlarge drawing';
+      button.addEventListener('click', () => openViewer(figure, width));
+      figure.append(button);
+    }
+    const checkAll = root => root.querySelectorAll('.tq-figure, .beam-teaching').forEach(checkDrawing);
+    checkAll(document);
+    phone.addEventListener('change', () => checkAll(document));
+    document.addEventListener('toggle', event => { if (event.target.matches?.('details')) checkAll(event.target); }, true);
+  }
+
   // Scroll reveal
   const ro = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vis'); ro.unobserve(e.target); } });

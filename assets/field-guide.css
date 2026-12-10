@@ -1250,7 +1250,27 @@ html[data-theme="dark"] .summer-bar .sb-key{background:#b5121b;border-color:#b51
 @media (max-width:899px){.summer-bar{display:none}}
 @media print{.gtl{grid-template-columns:repeat(3,1fr)!important}.summer-bar{display:none}}
 @media (max-width:700px){
-  .sh button.section-share.copy-action{min-height:34px;padding:6px 10px;font-size:11.5px;gap:6px}
-  .sh button.section-share.copy-action svg{width:14px;height:14px}
+  /* All copy buttons share one compact size on phones. */
+  button.copy-action,#ai-copy-btn.copy-action,.sh button.section-share.copy-action{min-height:38px;padding:6px 10px;font-size:11.5px;gap:6px}
+  button.copy-action svg{width:14px;height:14px}
 }
 #paths li>a[href="#start"]{color:var(--scarlet);font-weight:600;text-underline-offset:3px}
+/* Phones: Enlarge button for drawings with small labels, and the full-screen viewer. */
+.drawing-enlarge{display:flex;align-items:center;justify-content:center;gap:6px;margin:8px auto 0;min-height:36px;padding:6px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:600 12px var(--sans);cursor:pointer}
+.drawing-enlarge::before{content:"";width:12px;height:12px;border:2px solid currentColor;border-radius:2px;clip-path:polygon(0 0,40% 0,40% 15%,15% 15%,15% 40%,0 40%,0 60%,15% 60%,15% 85%,40% 85%,40% 100%,0 100%,0 0,100% 0,100% 40%,85% 40%,85% 15%,60% 15%,60% 0,100% 0,100% 100%,60% 100%,60% 85%,85% 85%,85% 60%,100% 60%,100% 100%)}
+.drawing-viewer{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--card);color:var(--ink)}
+.drawing-viewer[open]{display:flex;flex-direction:column}
+.drawing-viewer::backdrop{background:rgba(0,0,0,.6)}
+.drawing-viewer-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+.drawing-viewer-body{flex:1;overflow:auto;padding:20px;display:flex;align-items:center}
+.drawing-viewer-body svg{display:block;flex:none;height:auto;margin:auto;color:var(--ink);font-family:var(--sans)}
+.drawing-viewer-body svg text{font-family:var(--sans)}
+@media print{.drawing-enlarge{display:none}}
+
+/* Laptops and wider: the landing area fills the first screen, so the chapter list starts below it
+   instead of peeking in at the bottom edge. */
+@media screen and (min-width:901px) and (min-height:560px){
+  .hero{min-height:calc(100vh - var(--nav-h,62px));display:flex;flex-direction:column}
+  .hero-inner{flex:1;display:flex;flex-direction:column;width:100%}
+  .hero-body{flex:1;align-content:center;align-items:center}
+}
