@@ -477,3 +477,18 @@ test('dark icon plates distinguish pale and dark illustration details', async ({
   });
   ratios.forEach(ratio => expect(ratio).toBeGreaterThanOrEqual(3));
 });
+
+test('networking and internship timelines read across on wide screens and down on phones', async ({ page }) => {
+  for (const [id, steps] of [['follow-up-timeline', 5], ['summer-at-a-glance', 6]]) {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(`/#${id}`);
+    const items = page.locator(`#${id} .gtl > li`);
+    await expect(items).toHaveCount(steps);
+    const first = await items.first().boundingBox(), last = await items.last().boundingBox();
+    expect(Math.abs(first.y - last.y)).toBeLessThan(2);
+    await page.setViewportSize({ width: 360, height: 800 });
+    const a = await items.first().boundingBox(), z = await items.last().boundingBox();
+    expect(z.y).toBeGreaterThan(a.y + 100);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+  }
+});
