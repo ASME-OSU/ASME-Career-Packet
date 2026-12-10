@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v61-timelines';
+const CACHE_NAME = 'asme-career-packet-v62-chapter-ends';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,8 +11,8 @@ const APP_SHELL = [
   './assets/gearly/sprites/gearly-neutral-head.webp',
   './assets/gearly/sprites/gearly-thinking-chin.webp',
   './assets/base.css?v=1',
-  './assets/field-guide.css?v=58',
-  './assets/app.js?v=3',
+  './assets/field-guide.css?v=59',
+  './assets/app.js?v=4',
   './assets/guide-nav.js?v=4',
   './manifest.webmanifest',
   './assets/asme-career-logo.png',
