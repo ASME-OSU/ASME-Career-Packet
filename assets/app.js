@@ -215,7 +215,7 @@
     const phone = matchMedia('(max-width: 700px)');
     let lastY = scrollY;
     let ticking = false;
-    let handScroll = 0;
+    let handScroll = -Infinity;
     const markHand = () => { handScroll = performance.now(); };
     addEventListener('touchmove', markHand, { passive: true });
     addEventListener('wheel', markHand, { passive: true });

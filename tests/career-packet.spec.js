@@ -309,8 +309,17 @@ test('supports keyboard search and remembers searches', async ({ page }) => {
 
 test('one top toolbar opens search without losing the reading position', async ({ page }) => {
   await expect(page.locator('button[onclick="toggleSearch()"]')).toHaveCount(1);
-  await expect(page.getByRole('button', { name: 'Data & Backup', exact: true })).toHaveCount(1);
-  await expect(page.getByRole('button', { name: 'Print / PDF', exact: true })).toHaveCount(1);
+  if (page.viewportSize().width <= 600) {
+    // Phones keep Chapters, Search and dark mode in the bar; Backup and Print live in the Chapters menu.
+    await expect(page.getByRole('button', { name: 'Data & Backup', exact: true })).toBeHidden();
+    await page.getByRole('button', { name: /Chapters/ }).click();
+    await expect(page.getByRole('button', { name: 'Backup & restore', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Print / PDF', exact: true })).toBeVisible();
+    await page.getByRole('button', { name: /Chapters/ }).click();
+  } else {
+    await expect(page.getByRole('button', { name: 'Data & Backup', exact: true })).toHaveCount(1);
+    await expect(page.getByRole('button', { name: 'Print / PDF', exact: true })).toHaveCount(1);
+  }
   await page.goto('/#interviews');
   await page.locator('#interviews').evaluate(element => element.scrollIntoView({ behavior: 'instant' }));
   const readingPosition = await page.evaluate(() => scrollY);
@@ -328,14 +337,19 @@ test('one top toolbar opens search without losing the reading position', async (
 test('exports a complete backup and supports focused print mode', async ({ page }) => {
   await page.locator('#p-name').fill('Taylor');
   const mobile = page.viewportSize().width <= 700;
+  const phone = page.viewportSize().width <= 600;
   const downloadPromise = page.waitForEvent('download');
-  await page.getByRole('button', { name: 'Data & Backup' }).click();
+  if (phone) {
+    await page.getByRole('button', { name: /Chapters/ }).click();
+    await page.getByRole('button', { name: 'Backup & restore' }).click();
+  } else await page.getByRole('button', { name: 'Data & Backup' }).click();
   await page.getByRole('button', { name: 'Export All Data' }).click();
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/^ASME_Career_Packet_Backup_/);
 
   await page.evaluate(() => { window.print = () => {}; });
   await page.locator('#data-dialog .dialog-close').click();
+  if (phone) await page.getByRole('button', { name: /Chapters/ }).click();
   await page.getByRole('button', { name: 'Print / PDF' }).click();
   await page.getByRole('button', { name: /Current section/ }).click();
   await expect(page.locator('body')).toHaveClass(/print-current/);
@@ -484,11 +498,16 @@ test('networking and internship timelines read across on wide screens and down o
     await page.goto(`/#${id}`);
     const items = page.locator(`#${id} .gtl > li`);
     await expect(items).toHaveCount(steps);
-    const first = await items.first().boundingBox(), last = await items.last().boundingBox();
-    expect(Math.abs(first.y - last.y)).toBeLessThan(2);
+    // Positions are polled so a resize or reveal animation can settle first.
+    await expect.poll(async () => {
+      const first = await items.first().boundingBox(), last = await items.last().boundingBox();
+      return Math.abs(first.y - last.y);
+    }).toBeLessThan(2);
     await page.setViewportSize({ width: 360, height: 800 });
-    const a = await items.first().boundingBox(), z = await items.last().boundingBox();
-    expect(z.y).toBeGreaterThan(a.y + 100);
+    await expect.poll(async () => {
+      const a = await items.first().boundingBox(), z = await items.last().boundingBox();
+      return z.y - a.y;
+    }).toBeGreaterThan(100);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   }
 });
