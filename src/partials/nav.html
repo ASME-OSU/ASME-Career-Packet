@@ -66,6 +66,11 @@
         <button type="button" data-reading-mode="all" aria-pressed="false" onclick="setMobileReadingMode('all')">Full guide</button>
       </div>
       <button type="button" id="install-app" style="display:none">Install app</button>
+      <div class="menu-tools">
+        <p>Your saved work</p>
+        <button type="button" onclick="closeMobileMenu();openDataDialog()">Backup &amp; restore</button>
+        <button type="button" onclick="closeMobileMenu();openPrintDialog()">Print / PDF</button>
+      </div>
     </div>
     </div>
     <button class="nav-search" id="search-toggle" type="button" onclick="toggleSearch()" aria-label="Search the guide" aria-expanded="false" aria-controls="search-bar">Search <span aria-hidden="true">/</span></button>

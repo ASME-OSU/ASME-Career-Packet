@@ -263,9 +263,12 @@ test('back to top stays above Gearly and works independently of chat', async ({ 
   const mascot = page.getByRole('button', { name: LAUNCH });
   for (const width of [320, 480, 844]) {
     await page.setViewportSize({ width, height: 844 });
-    const a = await arrow.boundingBox(), b = await mascot.boundingBox();
-    expect(a.y + a.height).toBeLessThan(b.y - 10);
-    expect(Math.abs(a.x + a.width / 2 - b.x - b.width / 2)).toBeLessThan(1);
+    // Wait for the resize to settle before comparing positions.
+    await expect.poll(async () => {
+      const a = await arrow.boundingBox(), b = await mascot.boundingBox();
+      return a.y + a.height < b.y - 10 && Math.abs(a.x + a.width / 2 - b.x - b.width / 2) < 1;
+    }).toBe(true);
+    const b = await mascot.boundingBox();
     await mascot.hover();
     const tip = await mascot.locator('.cg-launcher-label').boundingBox();
     expect(tip.x + tip.width).toBeLessThan(b.x);
