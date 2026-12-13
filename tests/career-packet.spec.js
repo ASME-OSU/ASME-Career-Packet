@@ -600,8 +600,9 @@ test('resume examples show GPA guidance, year-to-year changes and certifications
   await expect(page.locator('#resume-examples .header-rule')).toContainText('LinkedIn URL');
 });
 
-test('experience chapter explains the club trifecta', async ({ page }) => {
-  await expect(page.locator('#club-trifecta .screen-type')).toHaveCount(3);
+test('opportunities chapter explains the club trifecta', async ({ page }) => {
+  await expect(page.locator('#opps #club-trifecta .screen-type')).toHaveCount(3);
+  await expect(page.locator('#nointernship .trifecta-pointer a')).toHaveAttribute('href', '#club-trifecta');
   await expect(page.locator('#club-trifecta')).toContainText('SHPE');
 });
 

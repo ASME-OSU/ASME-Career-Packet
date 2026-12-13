@@ -1396,3 +1396,5 @@ html[data-theme="dark"] .say-skip .say{background:#1f3327}
 :is(main,dialog) input[type="date"]::-webkit-calendar-picker-indicator{margin-right:2px}
 
 .header-rule a{color:var(--scarlet);text-decoration:underline;text-underline-offset:2px}
+.trifecta-pointer{margin-top:13px}
+.trifecta-pointer a{color:var(--scarlet);text-decoration:underline;text-underline-offset:2px}
