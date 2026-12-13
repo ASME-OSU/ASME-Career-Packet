@@ -999,10 +999,10 @@ html[data-theme="dark"] .rc-offer{background:#3a2224}
       #internship>.chap:has(+#first-week),#first-week,
       #offer>.offer-scorecard,#full-time-offers,
       #after-a-no,#after-a-no+.g3){grid-column:auto}
-  /* Templates: three across, then two across for the last four so no template sits alone. */
+  /* Templates: three across, then two across for the last two so no template sits alone (14 templates). */
   #templates>.g2{grid-template-columns:repeat(6,minmax(0,1fr))}
   #templates>.g2>.tmpl{grid-column:span 2}
-  #templates>.g2>.tmpl:nth-last-child(-n+4){grid-column:span 3}
+  #templates>.g2>.tmpl:nth-last-child(-n+2){grid-column:span 3}
   /* Practice problems: logic puzzles three across, exam problems two across. */
   #interview-problems{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 28px;align-items:stretch}
   #interview-problems>*{grid-column:1/-1;margin-block:0}
@@ -1336,3 +1336,5 @@ html[data-theme="dark"] .cl-group-complete .cl-group-count{color:#86efac}
 .sit-plan strong{font-size:15px;color:var(--scarlet)}
 .sit-plan:hover,.sit-plan:focus-visible{background:var(--scarlet-dim)}
 .tmpl-gap{display:none}
+#offer-next-steps .screen-grid{margin-top:6px}
+.offer-renegotiate{margin-top:16px}

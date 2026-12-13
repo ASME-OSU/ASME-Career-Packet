@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v64-audit-fixes';
+const CACHE_NAME = 'asme-career-packet-v65-offer-guidance';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const APP_SHELL = [
   './assets/gearly/sprites/gearly-neutral-head.webp',
   './assets/gearly/sprites/gearly-thinking-chin.webp',
   './assets/base.css?v=1',
-  './assets/field-guide.css?v=61',
+  './assets/field-guide.css?v=62',
   './assets/app.js?v=6',
   './assets/guide-nav.js?v=5',
   './manifest.webmanifest',
