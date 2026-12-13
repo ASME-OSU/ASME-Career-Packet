@@ -575,9 +575,11 @@ test('on laptops the landing area fills the first screen', async ({ page, isMobi
 });
 
 test('offer chapter covers negotiating, declining and reneging', async ({ page }) => {
-  await expect(page.locator('#negotiate-offer')).toContainText('Another offer in hand');
+  await expect(page.locator('#negotiate-offer')).toContainText('Have another offer in hand');
+  await expect(page.locator('#negotiate-offer .offer-criteria > div')).toHaveCount(4);
   await expect(page.locator('#decline-offer a[href="#offer-decline"]')).toBeAttached();
-  await expect(page.locator('#renege-offer')).toContainText('pay it back');
+  await expect(page.locator('#renege-offer .renege-costs > div')).toHaveCount(4);
+  await expect(page.locator('#renege-offer')).toContainText('Meet with ECS first');
   await expect(page.locator('#renege-offer a[href="#withdraw-acceptance"]')).toBeAttached();
   await expect(page.locator('#withdraw-acceptance .tmpl-body')).toContainText('withdraw my acceptance');
 });
