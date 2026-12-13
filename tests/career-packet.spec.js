@@ -591,6 +591,7 @@ test('resume examples show GPA guidance, year-to-year changes and certifications
   await expect(page.locator('#resume-senior')).toContainText('FE exam (Mechanical) scheduled');
   await expect(page.locator('#resume-senior')).toContainText('Student Design Team | Mechanical Lead');
   await expect(page.locator('#resume-junior')).toContainText('MATLAB Onramp');
+  await expect(page.locator('#resume-senior')).toContainText('Lean Six Sigma Green Belt');
 });
 
 test('experience chapter explains the club trifecta', async ({ page }) => {
