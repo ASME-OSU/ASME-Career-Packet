@@ -594,6 +594,10 @@ test('resume examples show GPA guidance, year-to-year changes and certifications
   await expect(page.locator('#resume-senior')).toContainText('Student Design Team | Mechanical Lead');
   await expect(page.locator('#resume-junior')).toContainText('MATLAB Onramp');
   await expect(page.locator('#resume-senior')).toContainText('Lean Six Sigma Green Belt');
+  for (const year of ['freshman', 'sophomore', 'junior', 'senior']) {
+    await expect(page.locator(`#resume-${year} .sample-contact`)).toContainText('linkedin.com/in/');
+  }
+  await expect(page.locator('#resume-examples .header-rule')).toContainText('LinkedIn URL');
 });
 
 test('experience chapter explains the club trifecta', async ({ page }) => {

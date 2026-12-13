@@ -1364,7 +1364,7 @@ html[data-theme="dark"] .say-skip .say{background:#1f3327}
 .renege-gut-check strong{color:var(--ink)}
 
 /* Resume by year: GPA rule and what-changed notes */
-.gpa-rule{margin-top:10px;padding:10px 14px;background:var(--bg2);border-radius:6px;font-size:13.5px;line-height:1.6}
+.gpa-rule,.header-rule{margin-top:10px;padding:10px 14px;background:var(--bg2);border-radius:6px;font-size:13.5px;line-height:1.6}
 .sample-changed{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;line-height:1.6}
 .sample-changed a{color:var(--scarlet);font-weight:600}
 .trifecta-grid{margin-top:6px}
@@ -1394,3 +1394,5 @@ html[data-theme="dark"] .say-skip .say{background:#1f3327}
 :is(main,dialog) select::-ms-expand{display:none}
 :is(main,dialog) input[type="date"]{padding-right:14px!important}
 :is(main,dialog) input[type="date"]::-webkit-calendar-picker-indicator{margin-right:2px}
+
+.header-rule a{color:var(--scarlet);text-decoration:underline;text-underline-offset:2px}
