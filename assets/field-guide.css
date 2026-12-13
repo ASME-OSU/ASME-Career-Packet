@@ -999,10 +999,10 @@ html[data-theme="dark"] .rc-offer{background:#3a2224}
       #internship>.chap:has(+#first-week),#first-week,
       #offer>.offer-scorecard,#full-time-offers,
       #after-a-no,#after-a-no+.g3){grid-column:auto}
-  /* Templates: three across, then two across for the last four so no template sits alone. */
+  /* Templates: three across, then two across for the last two so no template sits alone (14 templates). */
   #templates>.g2{grid-template-columns:repeat(6,minmax(0,1fr))}
   #templates>.g2>.tmpl{grid-column:span 2}
-  #templates>.g2>.tmpl:nth-last-child(-n+4){grid-column:span 3}
+  #templates>.g2>.tmpl:nth-last-child(-n+2){grid-column:span 3}
   /* Practice problems: logic puzzles three across, exam problems two across. */
   #interview-problems{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px 28px;align-items:stretch}
   #interview-problems>*{grid-column:1/-1;margin-block:0}
@@ -1289,3 +1289,52 @@ html[data-theme="dark"] .summer-bar .sb-key{background:#b5121b;border-color:#b51
   .menu-tools button{min-height:44px;padding:9px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:600 13px var(--sans);cursor:pointer}
 }
 @media(max-width:350px){.nav .theme-label{display:none}}
+
+/* Templates read like an email, not code */
+.tmpl-body{font-family:var(--sans);font-size:14.5px;line-height:1.65;color:var(--ink);padding:18px 20px 20px}
+.tmpl-subject{display:block;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--line);font-weight:700;color:var(--navy)}
+.tmpl-fill{padding:0 3px;border-radius:3px;background:var(--scarlet-dim);color:#8a0000;font-weight:500}
+html[data-theme="dark"] .tmpl-subject{color:var(--ink)}
+html[data-theme="dark"] .tmpl-fill{background:rgba(255,120,120,.16);color:#ffb4b4}
+@media print{.tmpl-fill{background:none;color:inherit;padding:0}}
+#downloads{margin-bottom:20px}
+
+/* Shortcut targets land below the sticky top bar */
+main section [id]{scroll-margin-top:84px}
+
+/* Event plan: after-event tasks and the no-resume route */
+.prep-after-hd{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font:700 11.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prep-after-hd+.prep-task{border-top:0}
+.prep-note{margin-top:10px;padding:10px 12px;border-left:3px solid var(--scarlet);background:var(--bg2);font-size:13px;line-height:1.55}
+.prep-note a{color:var(--scarlet);font-weight:600}
+
+/* Each checklist keeps its own count */
+.cl-group-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;font:600 12.5px var(--sans);color:var(--muted)}
+.cl-group-reset{min-height:32px;padding:5px 14px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--muted);font:600 12px var(--sans);cursor:pointer}
+.cl-group-reset:hover,.cl-group-reset:focus-visible{border-color:var(--scarlet);color:var(--scarlet)}
+.cl-group-complete .cl-group-count{color:#166534}
+html[data-theme="dark"] .cl-group-complete .cl-group-count{color:#86efac}
+@media print{.cl-group-reset{display:none}}
+
+.fair-sample-q{margin-top:12px;padding:10px 12px;background:var(--bg2);border-radius:6px;font-size:13px;line-height:1.55}
+
+/* Power day and case interviews */
+.power-day-grid{gap:24px;margin-top:6px}
+.power-day-steps{counter-reset:pd;list-style:none;padding:0;margin:0}
+.power-day-steps li{counter-increment:pd;position:relative;padding:0 0 14px 40px;font-size:13.5px;line-height:1.6}
+.power-day-steps li:before{content:counter(pd);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--scarlet);color:#fff;font:700 12.5px/26px var(--sans);text-align:center}
+.power-day-steps li:not(:last-child):after{content:'';position:absolute;left:12px;top:30px;bottom:2px;width:2px;background:var(--line)}
+.power-day-note{font-size:13px;line-height:1.6;color:var(--muted);margin-top:2px}
+.power-day-prep{padding-left:18px;margin:0}
+.power-day-prep li{font-size:13.5px;line-height:1.6;margin-bottom:8px}
+.case-example{margin-top:16px}
+#case-interviews .screen-grid{margin-top:6px}
+
+/* Picker: goal first, year optional, dated plan link */
+.sit-optional{margin-left:6px;padding:1px 6px;border:1px solid var(--line);border-radius:999px;font-size:9.5px;letter-spacing:.06em;color:var(--muted)}
+.sit-plan{display:grid;gap:2px;margin-bottom:8px;padding:12px 16px;border:1.5px solid var(--scarlet);border-radius:6px;color:var(--ink);text-decoration:none}
+.sit-plan strong{font-size:15px;color:var(--scarlet)}
+.sit-plan:hover,.sit-plan:focus-visible{background:var(--scarlet-dim)}
+.tmpl-gap{display:none}
+#offer-next-steps .screen-grid{margin-top:6px}
+.offer-renegotiate{margin-top:16px}

@@ -326,6 +326,14 @@
     const total   = document.querySelectorAll('.cli input').length;
     const checked = document.querySelectorAll('.cli input:checked').length;
     document.getElementById('cl-count').textContent = checked + ' / ' + total;
+    document.querySelectorAll('.cl-group').forEach(group => {
+      const count = group.querySelector('.cl-group-count');
+      if (!count) return;
+      const groupTotal = group.querySelectorAll('.cli input').length;
+      const groupChecked = group.querySelectorAll('.cli input:checked').length;
+      count.textContent = `${groupChecked} of ${groupTotal} done`;
+      group.classList.toggle('cl-group-complete', groupTotal > 0 && groupChecked === groupTotal);
+    });
     if (typeof refreshGuideNav === 'function') refreshGuideNav();
   }
   function saveChecklistState() {
@@ -625,6 +633,15 @@
     renderStories();
   }
 
+  function resetChecklistGroup(button) {
+    const group = button.closest('.cl-group');
+    if (!group) return;
+    const title = group.querySelector('.cl-title p')?.textContent.trim() || 'this checklist';
+    if (!confirm(`Reset the “${title}” checklist?`)) return;
+    group.querySelectorAll('.cli input[type=checkbox]').forEach(cb => { cb.checked = false; toggleDone(cb); });
+    saveChecklistState();
+    updateCount();
+  }
   function resetChecklists() {
     if (!confirm('Reset all checklist items?')) return;
     document.querySelectorAll('.cli input[type=checkbox]').forEach(cb => { cb.checked=false; cb.closest('.cli').classList.remove('done'); });
@@ -920,7 +937,8 @@ Start now with a brief introduction and only your first setup or interview quest
     today.setHours(12, 0, 0, 0);
     const days = Math.round((target - today) / 86400000);
     if (days <= 0) return { label: 'Focus on the essentials today', key: 'today' };
-    if (days <= 2) return { label: 'Your next 48 hours', key: 'soon' };
+    if (days === 1) return { label: 'It’s tomorrow: a 30-minute plan for tonight', key: 'tomorrow' };
+    if (days === 2) return { label: 'Two days out: what to do before the event', key: 'soon' };
     if (days <= 7) return { label: 'This week', key: 'week' };
     return { label: 'Build the foundation now', key: 'early' };
   }
@@ -929,6 +947,7 @@ Start now with a brief introduction and only your first setup or interview quest
     const taskSets = {
       careerfair: {
         today: ['Choose 5 priority employers and one specific question for each.', 'Practice your elevator pitch out loud twice.', 'Prepare a digital resume and enough printed copies for your target employers.', 'Plan short notes and recruiter follow-ups for tomorrow morning.'],
+        tomorrow: ['0–5 min: Confirm the time, place, and registration. Save a readable PDF of your resume on your phone.', '5–15 min: Pick three employers. For each, find one role that fits you and write one question about it.', '15–25 min: Improve one bullet that fits those roles, save the new PDF, and say your introduction out loud twice.', '25–30 min: Map your first three booths and open a phone note for names and follow-ups.'],
         soon: ['Update your three strongest resume bullets.', 'Choose 8–12 target employers and write one specific question for each.', 'Practice your elevator pitch with a peer.', 'Prepare printed and digital copies of your resume.', 'Lay out your outfit and confirm event logistics.'],
         week: defaultTasks,
         early: [...defaultTasks, 'Schedule a resume review or mock recruiter conversation.']
@@ -952,7 +971,14 @@ Start now with a brief introduction and only your first setup or interview quest
         early: [...defaultTasks, 'List your decision criteria before an offer arrives so you can compare consistently.']
       }
     };
-    return { label: timing.label, tasks: taskSets[type]?.[timing.key] || defaultTasks };
+    const afterSets = {
+      careerfair: ['Within 24 hours: send a short thank-you to each recruiter you met, naming something they said.', 'Apply to the roles they pointed you to, and add each one to your application tracker.'],
+      interview: ['Same day or next morning: send a thank-you email to each interviewer.']
+    };
+    const set = taskSets[type] || {};
+    const tasks = set[timing.key] || (timing.key === 'tomorrow' ? set.soon : null) || defaultTasks;
+    const after = ['today', 'tomorrow', 'soon'].includes(timing.key) ? (afterSets[type] || []) : [];
+    return { label: timing.label, tasks, after, key: timing.key };
   }
   function generatePrepPlan(savedState) {
     const typeInput = document.getElementById('prep-type');
@@ -978,18 +1004,38 @@ Start now with a brief introduction and only your first setup or interview quest
     timing.className = 'prep-timing';
     timing.textContent = timedPlan.label;
     const tasks = document.createElement('div');
-    timedPlan.tasks.forEach((task, index) => {
+    let taskIndex = 0;
+    const addTask = (list, task) => {
       const label = document.createElement('label');
       label.className = 'prep-task';
       const input = document.createElement('input');
       input.type = 'checkbox';
-      input.checked = Boolean(savedState?.checked?.[index]);
+      input.checked = Boolean(savedState?.checked?.[taskIndex]);
+      taskIndex += 1;
       input.addEventListener('change', () => storageSet(STORAGE_KEYS.prep, prepState()));
       const text = document.createElement('span');
       text.textContent = task;
       label.append(input, text);
-      tasks.append(label);
-    });
+      list.append(label);
+    };
+    timedPlan.tasks.forEach(task => addTask(tasks, task));
+    if (timedPlan.after.length) {
+      const afterHead = document.createElement('p');
+      afterHead.className = 'prep-after-hd';
+      afterHead.textContent = 'After the event';
+      tasks.append(afterHead);
+      timedPlan.after.forEach(task => addTask(tasks, task));
+    }
+    if (typeInput.value === 'careerfair' && ['today', 'tomorrow'].includes(timedPlan.key)) {
+      const note = document.createElement('p');
+      note.className = 'prep-note';
+      const resumeLink = document.createElement('a');
+      resumeLink.href = 'assets/templates/ASME_Resume_Template.docx';
+      resumeLink.setAttribute('download', '');
+      resumeLink.textContent = 'Word resume template';
+      note.append('No resume yet? Start from the ', resumeLink, ' and fill in education, one project, and your skills. Or go anyway: ask each recruiter about their roles, get their name, and follow up once your resume is ready.');
+      tasks.append(note);
+    }
     const links = document.createElement('div');
     links.className = 'prep-links';
     plan.links.forEach(id => {
@@ -997,7 +1043,9 @@ Start now with a brief introduction and only your first setup or interview quest
       if (!section) return;
       const link = document.createElement('a');
       link.href = `#${id}`;
-      link.textContent = section.querySelector('h2')?.textContent.trim() || id;
+      const heading = section.querySelector('h2')?.textContent.trim();
+      const checklistTitle = section.querySelector('.cl-title p')?.textContent.trim();
+      link.textContent = heading || (checklistTitle ? `${checklistTitle} checklist` : id);
       links.append(link);
     });
     output.append(header, timing, tasks, links);

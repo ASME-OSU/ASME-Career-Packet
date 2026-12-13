@@ -28,15 +28,8 @@
       <aside class="route-card sit-picker" id="your-path" aria-labelledby="route-card-title">
         <span class="route-kicker">START HERE</span>
         <h2 id="route-card-title">What brings you here?</h2>
-        <p class="route-lead">Pick your year and goal to get the chapters to read, in order. The guide keeps your place. Saved only in this browser.</p>
+        <p class="route-lead">Pick what you’re working toward to get the chapters to read, in order. Add your year to sharpen the list. Saved only in this browser.</p>
         <div class="sit-controls">
-          <fieldset class="sit-set"><legend>Your year</legend><div class="sit-options" data-sit="year">
-            <label><input type="radio" name="sit-year" value="freshman"><span>Freshman</span></label>
-            <label><input type="radio" name="sit-year" value="sophomore"><span>Sophomore</span></label>
-            <label><input type="radio" name="sit-year" value="junior"><span>Junior</span></label>
-            <label><input type="radio" name="sit-year" value="senior"><span>Senior</span></label>
-            <label><input type="radio" name="sit-year" value="grad"><span>Grad student</span></label>
-          </div></fieldset>
           <fieldset class="sit-set"><legend>What you’re working toward</legend><div class="sit-options" data-sit="goal">
             <label><input type="radio" name="sit-goal" value="internship"><span>First internship or co-op</span></label>
             <label><input type="radio" name="sit-goal" value="fulltime"><span>Full-time job</span></label>
@@ -45,6 +38,13 @@
             <label><input type="radio" name="sit-goal" value="interview"><span>Interview coming up</span></label>
             <label><input type="radio" name="sit-goal" value="offer"><span>Deciding on an offer</span></label>
             <label><input type="radio" name="sit-goal" value="explore"><span>Still exploring</span></label>
+          </div></fieldset>
+          <fieldset class="sit-set"><legend>Your year <span class="sit-optional">optional</span></legend><div class="sit-options" data-sit="year">
+            <label><input type="radio" name="sit-year" value="freshman"><span>Freshman</span></label>
+            <label><input type="radio" name="sit-year" value="sophomore"><span>Sophomore</span></label>
+            <label><input type="radio" name="sit-year" value="junior"><span>Junior</span></label>
+            <label><input type="radio" name="sit-year" value="senior"><span>Senior</span></label>
+            <label><input type="radio" name="sit-year" value="grad"><span>Grad student</span></label>
           </div></fieldset>
         </div>
         <div class="sit-result" id="sit-result" aria-live="polite"></div>

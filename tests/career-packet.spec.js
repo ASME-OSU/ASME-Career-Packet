@@ -255,14 +255,50 @@ test('builds and restores a personalized prep plan', async ({ page }) => {
   await expect(page.locator('#prep-output input[type="checkbox"]').first()).toBeChecked();
 });
 
+// The planner counts days in local time, so build the date the same way.
+function localDate(daysAhead) {
+  const date = new Date();
+  date.setDate(date.getDate() + daysAhead);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+}
+
 test('adjusts prep tasks for a near-term deadline', async ({ page }) => {
   await page.locator('#prep-type').selectOption('careerfair');
-  const tomorrow = new Date();
-  tomorrow.setDate(tomorrow.getDate() + 1);
-  await page.locator('#prep-date').fill(tomorrow.toISOString().slice(0, 10));
+  await page.locator('#prep-date').fill(localDate(1));
   await page.getByRole('button', { name: 'Build My Plan' }).click();
-  await expect(page.locator('#prep-output')).toContainText('Your next 48 hours');
+  await expect(page.locator('#prep-output')).toContainText('It’s tomorrow: a 30-minute plan for tonight');
+  await expect(page.locator('#prep-output')).toContainText('Pick three employers');
+  await expect(page.locator('#prep-output')).not.toContainText('8–12');
+  await expect(page.locator('#prep-output .prep-after-hd')).toHaveText('After the event');
+  await expect(page.locator('#prep-output .prep-note a')).toHaveAttribute('href', 'assets/templates/ASME_Resume_Template.docx');
+  await expect(page.locator('#prep-output .prep-links a[href="#checklist-fair"]')).toHaveText('Career Fair Day-Of checklist');
+});
+
+test('two days out keeps the longer fair list', async ({ page }) => {
+  await page.locator('#prep-type').selectOption('careerfair');
+  await page.locator('#prep-date').fill(localDate(2));
+  await page.getByRole('button', { name: 'Build My Plan' }).click();
+  await expect(page.locator('#prep-output')).toContainText('Two days out');
   await expect(page.locator('#prep-output')).toContainText('Lay out your outfit');
+});
+
+test('path shortcuts open the exact tool', async ({ page }) => {
+  await expect(page.locator('#paths a', { hasText: 'Build STAR stories' })).toHaveAttribute('href', '#star-story-builder');
+  await expect(page.locator('#paths a', { hasText: 'Improve bullets' })).toHaveAttribute('href', '#bullets');
+  await expect(page.locator('#paths a', { hasText: 'Open thank-you template' })).toHaveAttribute('href', '#post-interview-thank-you');
+  await expect(page.locator('#post-interview-thank-you')).toContainText('Post-Interview Thank You');
+});
+
+test('each checklist keeps its own count and reset', async ({ page }) => {
+  const fair = page.locator('#checklist-fair');
+  await fair.locator('.cli input').first().check();
+  await expect(fair.locator('.cl-group-count')).toHaveText('1 of 9 done');
+  await expect(page.locator('#checklist-resume .cl-group-count')).toHaveText('0 of 9 done');
+  await expect(page.locator('#cl-count')).toHaveText('1 / 27');
+  page.once('dialog', dialog => dialog.accept());
+  await fair.locator('.cl-group-reset').click();
+  await expect(fair.locator('.cl-group-count')).toHaveText('0 of 9 done');
+  await expect(page.locator('#cl-count')).toHaveText('0 / 27');
 });
 
 test('reads and edits a saved STAR story', async ({ page }) => {
@@ -536,4 +572,12 @@ test('on laptops the landing area fills the first screen', async ({ page, isMobi
   });
   expect(fill).toBeGreaterThanOrEqual(-1);
   await expect(page.locator('#start > .chapter-next .chapter-count')).toHaveText('Chapter 1 of 21');
+});
+
+test('offer chapter covers negotiating, declining and reneging', async ({ page }) => {
+  await expect(page.locator('#negotiate-offer')).toContainText('Another offer in hand');
+  await expect(page.locator('#decline-offer a[href="#offer-decline"]')).toBeAttached();
+  await expect(page.locator('#renege-offer')).toContainText('pay it back');
+  await expect(page.locator('#renege-offer a[href="#withdraw-acceptance"]')).toBeAttached();
+  await expect(page.locator('#withdraw-acceptance .tmpl-body')).toContainText('withdraw my acceptance');
 });
