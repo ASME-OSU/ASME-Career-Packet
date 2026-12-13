@@ -584,3 +584,23 @@ test('offer chapter covers negotiating, declining and reneging', async ({ page }
   await expect(page.locator('#renege-offer a[href="#withdraw-acceptance"]')).toBeAttached();
   await expect(page.locator('#withdraw-acceptance .tmpl-body')).toContainText('withdraw my acceptance');
 });
+
+test('resume examples show GPA guidance, year-to-year changes and certifications', async ({ page }) => {
+  await expect(page.locator('#resume-examples .gpa-rule')).toContainText('3.3 or higher');
+  await expect(page.locator('#resume-examples .sample-changed')).toHaveCount(5);
+  await expect(page.locator('#resume-senior')).toContainText('FE exam (Mechanical) scheduled');
+  await expect(page.locator('#resume-senior')).toContainText('Student Design Team | Mechanical Lead');
+  await expect(page.locator('#resume-junior')).toContainText('MATLAB Onramp');
+});
+
+test('experience chapter explains the club trifecta', async ({ page }) => {
+  await expect(page.locator('#club-trifecta .screen-type')).toHaveCount(3);
+  await expect(page.locator('#club-trifecta')).toContainText('SHPE');
+});
+
+test('offer chapter explains full-time pay and benefits', async ({ page }) => {
+  await expect(page.locator('#pay-explained .screen-type')).toHaveCount(6);
+  await expect(page.locator('#pay-explained')).toContainText('It is not company stock');
+  await expect(page.locator('#pay-explained .pay-table')).toContainText('$281,890');
+});
+

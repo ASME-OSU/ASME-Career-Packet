@@ -27,14 +27,14 @@ An interactive professional-development guide for Ohio State engineering student
 - Shareable links for every section
 - Downloadable resume, project-portfolio, and application-tracker templates
 - Resume template with section rules and education → skills → experience → projects → organizations order
-- Expandable freshman, sophomore, junior, and senior resume examples
+- Expandable freshman, sophomore, junior, and senior resume examples, with GPA guidance (list it at 3.3 or higher) and a note on what changed from the year before
 - Complete JSON backup and restore for all saved tools
 - Compact Gearly chat with packet-grounded answers, local chapter citations, follow-up questions, and offline support
 - Installable offline web app support
 
 ## Content additions
 
-Application strategy, student support and scam awareness, a worked beam interview example, responsible AI practice, portfolio permissions, full-time offer questions, recruiting calendars for internships, full-time jobs and grad school, references, phone/video screens and online assessments, referrals, a Handshake setup checklist, a first-week internship checklist, what a power day (final round) looks like, case interviews for consulting roles, an all-downloads list in Templates, and negotiation/acceptance/decline, referral, follow-up and reference-request templates complement the original 21 chapters.
+Application strategy, student support and scam awareness, a worked beam interview example, responsible AI practice, portfolio permissions, full-time offer questions, recruiting calendars for internships, full-time jobs and grad school, references, phone/video screens and online assessments, referrals, a Handshake setup checklist, a first-week internship checklist, what a power day (final round) looks like, case interviews for consulting roles, an all-downloads list in Templates, a club "trifecta" (project team, major organization, identity group), a full-time pay and benefits explainer (base, sign-on, 401(k) match, vesting, employee stock, title), and negotiation/acceptance/decline, referral, follow-up and reference-request templates complement the original 21 chapters.
 
 The Technical Prep chapter also includes practice problems drawn from recent engineering interviews: nine logic questions (pancake scheduling, burnt-out bulb, pipe leak search, nut-and-bolt price, nine dots, two burning ropes, water jugs, ice cube in a glass, round manhole covers) and six technical-exam problems (production-line bottleneck, forming-strain ranking, rent-vs-buy break-even, stress–strain material selection, GD&T pass/fail from a CMM report, beam support reactions), listed in a problem index at the top of the set, each with a hint, a revealable answer, and diagrams. The downloadable Mechanical Engineering Technical Interview Field Guide and Fundamentals Workbook (`assets/guides/`) accompany them.
 
