@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v73-trifecta-higher';
+const CACHE_NAME = 'asme-career-packet-v74-analytics';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,7 +13,8 @@ const APP_SHELL = [
   './assets/base.css?v=1',
   './assets/field-guide.css?v=70',
   './assets/app.js?v=6',
-  './assets/guide-nav.js?v=5',
+  './assets/guide-nav.js?v=6',
+  './assets/analytics.js?v=1',
   './manifest.webmanifest',
   './assets/asme-career-logo.png',
   './assets/templates/ASME_Resume_Template.docx',

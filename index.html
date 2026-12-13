@@ -240,7 +240,7 @@
     <div class="prep-controls">
       <div class="prep-field"><label for="prep-type">What are you preparing for?</label><select id="prep-type"><option value="careerfair">Career fair</option><option value="interview">Interview</option><option value="search">Internship or job search</option><option value="offer">Offer decision</option></select></div>
       <div class="prep-field"><label for="prep-date">Target date</label><input type="date" id="prep-date"></div>
-      <button type="button" class="prep-generate" onclick="generatePrepPlan()">Build My Plan</button>
+      <button type="button" class="prep-generate" onclick="generatePrepPlan()" data-track="create_prep_plan">Build My Plan</button>
     </div>
     <div class="prep-output" id="prep-output" aria-live="polite"></div>
   </div>
@@ -425,10 +425,10 @@
           <!-- Presets -->
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
             <span style="font-size:11px;font-weight:700;color:var(--muted);align-self:center;text-transform:uppercase;letter-spacing:.05em">Presets:</span>
-            <button type="button" class="story-tab bullet-preset-btn" data-preset="cad" onclick="applyBulletPreset('cad')">CAD / Design</button>
-            <button type="button" class="story-tab bullet-preset-btn" data-preset="testing" onclick="applyBulletPreset('testing')">Testing / Data</button>
-            <button type="button" class="story-tab bullet-preset-btn" data-preset="fab" onclick="applyBulletPreset('fab')">Machining</button>
-            <button type="button" class="story-tab bullet-preset-btn" data-preset="lead" onclick="applyBulletPreset('lead')">Leadership</button>
+            <button type="button" class="story-tab bullet-preset-btn" data-preset="cad" onclick="applyBulletPreset('cad')" data-track="use_bullet_preset" data-track-label="cad">CAD / Design</button>
+            <button type="button" class="story-tab bullet-preset-btn" data-preset="testing" onclick="applyBulletPreset('testing')" data-track="use_bullet_preset" data-track-label="testing">Testing / Data</button>
+            <button type="button" class="story-tab bullet-preset-btn" data-preset="fab" onclick="applyBulletPreset('fab')" data-track="use_bullet_preset" data-track-label="fab">Machining</button>
+            <button type="button" class="story-tab bullet-preset-btn" data-preset="lead" onclick="applyBulletPreset('lead')" data-track="use_bullet_preset" data-track-label="lead">Leadership</button>
           </div>
 
           <!-- Input Fields -->
@@ -462,7 +462,7 @@
               <span id="bq-tool" class="quality-indicator-tool" style="opacity:0.35;transition:opacity .2s">● Method</span>
               <span id="bq-proof" class="quality-indicator-proof" style="opacity:0.35;transition:opacity .2s">● Proof</span>
             </div>
-            <button type="button" id="copy-bullet-btn" class="btn-primary" onclick="copyBuiltBullet()" style="padding:5px 12px;font-size:11.5px">Copy Bullet</button>
+            <button type="button" id="copy-bullet-btn" class="btn-primary" onclick="copyBuiltBullet()" data-track="copy_resume_bullet" style="padding:5px 12px;font-size:11.5px">Copy Bullet</button>
           </div>
         </div>
 
@@ -683,7 +683,7 @@
       </div>
       <div class="pout" id="pitch-out" aria-live="polite">Fill in the fields above to generate your pitch.</div>
       <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap">
-        <button type="button" class="pbtn copy-action" onclick="copyPitch()">Copy Pitch Text</button>
+        <button type="button" class="pbtn copy-action" onclick="copyPitch()" data-track="copy_pitch">Copy Pitch Text</button>
         <div style="font-size:11.5px;color:rgba(255,255,255,.65)"><strong>Target duration:</strong> 30–45 seconds at conversational pace</div>
       </div>
       <div style="margin-top:16px;padding:12px 14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:var(--r-sm);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;font-size:11.5px">
@@ -1190,10 +1190,10 @@
         </div>
       </div>
       <div class="story-actions">
-        <button type="button" class="btn-primary" id="story-save" onclick="saveStory()">+ Add Story</button>
+        <button type="button" class="btn-primary" id="story-save" onclick="saveStory()" data-track="save_star_story">+ Add Story</button>
         <button type="button" class="btn-secondary" id="story-cancel-edit" style="display:none" onclick="cancelStoryEdit()">Cancel edit</button>
-        <button type="button" class="btn-secondary" onclick="downloadStoriesText()">Download Text</button>
-        <button type="button" class="btn-secondary" onclick="exportStoriesBackup()">Export Backup</button>
+        <button type="button" class="btn-secondary" onclick="downloadStoriesText()" data-track="download_star_stories">Download Text</button>
+        <button type="button" class="btn-secondary" onclick="exportStoriesBackup()" data-track="export_star_stories">Export Backup</button>
         <button type="button" class="btn-secondary" onclick="document.getElementById('story-import').click()">Import Backup</button>
         <label class="sr-only" for="story-import">Choose a STAR story backup file</label>
         <input class="sr-only" type="file" id="story-import" tabindex="-1" accept="application/json,.json" onchange="importStoriesBackup(this.files[0]);this.value=''">
@@ -1239,7 +1239,7 @@
         </div>
       </div>
       <details class="ai-preview"><summary>Preview your interviewer prompt</summary><div class="ai-prompt-out" id="ai-out"></div></details><p class="ai-ready" id="ai-ready" role="status">Your interviewer prompt is ready.</p>
-      <button type="button" class="ai-copy copy-action" id="ai-copy-btn" onclick="copyAiPrompt()">Copy interviewer prompt</button>
+      <button type="button" class="ai-copy copy-action" id="ai-copy-btn" onclick="copyAiPrompt()" data-track="copy_ai_prompt">Copy interviewer prompt</button>
     </div>
   </div>
 
@@ -2185,7 +2185,7 @@
       <div class="offer-calc-hd"><h3>Compare Up to Four Offers</h3><p>See estimated pre-tax compensation after rent alongside a weighted fit score. Taxes, travel, meals, and other expenses are not included.</p></div>
       <div class="offer-toolbar">
         <p>Fit score weights: engineering work 30%, mentorship 20%, return-offer potential 20%, location 15%, industry interest 15%.</p>
-        <button type="button" class="btn-primary" id="add-offer" onclick="addOffer()">+ Add Offer</button>
+        <button type="button" class="btn-primary" id="add-offer" onclick="addOffer()" data-track="add_offer">+ Add Offer</button>
       </div>
       <div class="offer-list" id="offer-list"></div>
       <div class="offer-ranking" id="offer-ranking" aria-live="polite"></div>
@@ -2424,11 +2424,11 @@
   </div>
   <div class="g2">
     <div class="tmpl rv">
-      <div class="tmpl-hd"><h3>Career Fair Intro</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Career Fair Intro</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body">Hi, my name is <span class="tmpl-fill">[Name]</span>. I'm a <span class="tmpl-fill">[year]</span> mechanical engineering student at Ohio State interested in <span class="tmpl-fill">[design / manufacturing / energy / controls]</span>. I recently worked on <span class="tmpl-fill">[project or experience]</span>, where I <span class="tmpl-fill">[specific action]</span>. I applied online for your <span class="tmpl-fill">[role]</span> position — I'd love to hear what you look for in strong candidates.</pre>
     </div>
     <div class="tmpl rv">
-      <div class="tmpl-hd"><h3>Career Fair Follow-Up</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Career Fair Follow-Up</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body"><span class="tmpl-subject">Subject: Great meeting you at <span class="tmpl-fill">[Event Name]</span></span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
@@ -2441,7 +2441,7 @@ Best,
 <span class="tmpl-fill">[Name]</span></pre>
     </div>
     <div class="tmpl rv">
-      <div class="tmpl-hd"><h3>Alumni / Coffee Chat Outreach</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Alumni / Coffee Chat Outreach</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body">Hi <span class="tmpl-fill">[Name]</span>,
 
 My name is <span class="tmpl-fill">[Name]</span>, and I'm a mechanical engineering student at Ohio State. I came across your profile while researching <span class="tmpl-fill">[company / industry / field]</span>, and I'm really interested in learning more about your path.
@@ -2452,7 +2452,7 @@ Thank you,
 <span class="tmpl-fill">[Name]</span></pre>
     </div>
     <div class="tmpl rv" id="follow-up-after-applying" data-toc="Follow-ups">
-      <div class="tmpl-hd"><h3>Follow-Up After Applying Online</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Follow-Up After Applying Online</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body"><span class="tmpl-subject">Subject: Applied for <span class="tmpl-fill">[Role]</span> (<span class="tmpl-fill">[Job ID]</span>) — Ohio State ME student</span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
@@ -2466,7 +2466,7 @@ Thank you,
 <span class="tmpl-fill">[LinkedIn URL]</span></pre>
     </div>
     <div class="tmpl rv" id="referral-request">
-      <div class="tmpl-hd"><h3>Referral Request</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Referral Request</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body"><span class="tmpl-subject">Subject: Referral for <span class="tmpl-fill">[Role]</span> at <span class="tmpl-fill">[Company]</span>?</span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
@@ -2481,7 +2481,7 @@ Thank you,
 <span class="tmpl-fill">[Name]</span></pre>
     </div>
     <div class="tmpl rv" id="ask-for-reference">
-      <div class="tmpl-hd"><h3>Asking Someone to Be a Reference</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Asking Someone to Be a Reference</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body"><span class="tmpl-subject">Subject: Would you be a reference for me?</span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
@@ -2494,7 +2494,7 @@ Thank you,
 <span class="tmpl-fill">[Name]</span></pre>
     </div>
     <div class="tmpl rv" id="post-interview-thank-you">
-      <div class="tmpl-hd"><h3>Post-Interview Thank You</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Post-Interview Thank You</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body"><span class="tmpl-subject">Subject: Thank you — <span class="tmpl-fill">[Role]</span> Interview</span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
@@ -2508,7 +2508,7 @@ Best,
     </div>
     <div class="tmpl rv">
           <div class="tmpl rv" id="reply-to-rejection">
-      <div class="tmpl-hd"><h3>Reply to a Rejection</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Reply to a Rejection</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body"><span class="tmpl-subject">Subject: Re: <span class="tmpl-fill">[Role]</span> Application</span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
@@ -2520,7 +2520,7 @@ If you have a moment, is there one skill or experience that would make me a stro
 Thank you again,
 <span class="tmpl-fill">[Name]</span></pre>
     </div>
-    <div class="tmpl-hd"><h3>Interview Status Check (2 Weeks Out)</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+    <div class="tmpl-hd"><h3>Interview Status Check (2 Weeks Out)</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body"><span class="tmpl-subject">Subject: Following Up — <span class="tmpl-fill">[Role]</span> at <span class="tmpl-fill">[Company]</span></span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
@@ -2533,7 +2533,7 @@ Best,
 <span class="tmpl-fill">[Name]</span></pre>
     </div>
     <div class="tmpl rv">
-      <div class="tmpl-hd"><h3>Offer Extension Request</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Offer Extension Request</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body"><span class="tmpl-subject">Subject: <span class="tmpl-fill">[Role]</span> Offer — Request for Additional Time</span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
@@ -2548,7 +2548,7 @@ Best,
 <span class="tmpl-fill">[Name]</span></pre>
     </div>
     <div class="tmpl rv" id="weekly-update">
-      <div class="tmpl-hd"><h3>Weekly Internship Update to Manager</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div>
+      <div class="tmpl-hd"><h3>Weekly Internship Update to Manager</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div>
       <pre class="tmpl-body"><span class="tmpl-subject">Subject: Weekly Update — <span class="tmpl-fill">[Your Name]</span>, Week <span class="tmpl-fill">[#]</span></span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Manager Name]</span>,
@@ -2573,7 +2573,7 @@ Let me know if you'd like to discuss anything. Happy to adjust priorities based 
 Best,
 <span class="tmpl-fill">[Name]</span></pre>
     </div>
-<div class="tmpl rv" id="offer-negotiation" data-toc="Offer emails"><div class="tmpl-hd"><h3>Offer Negotiation</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div><pre class="tmpl-body"><span class="tmpl-subject">Subject: <span class="tmpl-fill">[Role]</span> offer — compensation discussion</span><span class="tmpl-gap">
+<div class="tmpl rv" id="offer-negotiation" data-toc="Offer emails"><div class="tmpl-hd"><h3>Offer Negotiation</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div><pre class="tmpl-body"><span class="tmpl-subject">Subject: <span class="tmpl-fill">[Role]</span> offer — compensation discussion</span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
 
@@ -2585,7 +2585,7 @@ I would appreciate the chance to discuss what is possible. Thank you for conside
 
 Best,
 <span class="tmpl-fill">[Name]</span></pre></div>
-<div class="tmpl rv" id="offer-acceptance"><div class="tmpl-hd"><h3>Offer Acceptance</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div><pre class="tmpl-body"><span class="tmpl-subject">Subject: Acceptance — <span class="tmpl-fill">[Role]</span></span><span class="tmpl-gap">
+<div class="tmpl rv" id="offer-acceptance"><div class="tmpl-hd"><h3>Offer Acceptance</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div><pre class="tmpl-body"><span class="tmpl-subject">Subject: Acceptance — <span class="tmpl-fill">[Role]</span></span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
 
@@ -2595,7 +2595,7 @@ Please let me know the next steps and any onboarding documents I should complete
 
 Best,
 <span class="tmpl-fill">[Name]</span></pre></div>
-<div class="tmpl rv" id="offer-decline"><div class="tmpl-hd"><h3>Offer Decline</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div><pre class="tmpl-body"><span class="tmpl-subject">Subject: <span class="tmpl-fill">[Role]</span> offer — decision</span><span class="tmpl-gap">
+<div class="tmpl rv" id="offer-decline"><div class="tmpl-hd"><h3>Offer Decline</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div><pre class="tmpl-body"><span class="tmpl-subject">Subject: <span class="tmpl-fill">[Role]</span> offer — decision</span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
 
@@ -2605,7 +2605,7 @@ I appreciated learning about <span class="tmpl-fill">[specific team or work]</sp
 
 Best,
 <span class="tmpl-fill">[Name]</span></pre></div>
-<div class="tmpl rv" id="withdraw-acceptance"><div class="tmpl-hd"><h3>Withdrawing an Accepted Offer</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)">Copy</button></div><pre class="tmpl-body"><span class="tmpl-subject">Subject: <span class="tmpl-fill">[Role]</span> offer — withdrawing my acceptance</span><span class="tmpl-gap">
+<div class="tmpl rv" id="withdraw-acceptance"><div class="tmpl-hd"><h3>Withdrawing an Accepted Offer</h3><button class="copy-btn copy-action" onclick="copyTmpl(this)" data-track="copy_template">Copy</button></div><pre class="tmpl-body"><span class="tmpl-subject">Subject: <span class="tmpl-fill">[Role]</span> offer — withdrawing my acceptance</span><span class="tmpl-gap">
 
 </span>Hi <span class="tmpl-fill">[Name]</span>,
 
@@ -2710,11 +2710,11 @@ Sincerely,
   </div>
   <div class="dialog-body">
     <div class="dialog-actions">
-      <button type="button" class="dialog-action" onclick="printPacket('full')"><strong>Full guide</strong><span>All 21 sections</span></button>
-      <button type="button" class="dialog-action" onclick="printPacket('current')"><strong>Current section</strong><span id="print-current-label">The section currently in view</span></button>
-      <button type="button" class="dialog-action" onclick="printPacket('checklists')"><strong>Checklists only</strong><span>Resume, career fair, and interview prep</span></button>
-      <button type="button" class="dialog-action" onclick="printPacket('templates')"><strong>Templates only</strong><span>Outreach and follow-up messages</span></button>
-      <button type="button" class="dialog-action" onclick="printPacket('stories')"><strong>STAR stories only</strong><span>Your locally saved story bank</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('full')" data-track="print_packet" data-track-label="full"><strong>Full guide</strong><span>All 21 sections</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('current')" data-track="print_packet" data-track-label="current"><strong>Current section</strong><span id="print-current-label">The section currently in view</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('checklists')" data-track="print_packet" data-track-label="checklists"><strong>Checklists only</strong><span>Resume, career fair, and interview prep</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('templates')" data-track="print_packet" data-track-label="templates"><strong>Templates only</strong><span>Outreach and follow-up messages</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('stories')" data-track="print_packet" data-track-label="stories"><strong>STAR stories only</strong><span>Your locally saved story bank</span></button>
     </div>
   </div>
 </dialog>
@@ -2727,7 +2727,7 @@ Sincerely,
   <div class="dialog-body">
     <p class="tip"><strong>One backup includes:</strong> your prep plan, STAR stories, pitch-builder entries, checklists, offer comparisons, recent searches, reading progress, and your chosen situation.</p>
     <div class="data-actions">
-      <button type="button" class="btn-primary" onclick="exportAllData()">Export All Data</button>
+      <button type="button" class="btn-primary" onclick="exportAllData()" data-track="export_all_data">Export All Data</button>
       <button type="button" class="btn-secondary" onclick="document.getElementById('all-data-import').click()">Import Backup</button>
       <button type="button" class="btn-secondary" onclick="clearAllSavedData()">Clear Saved Data</button>
       <label class="sr-only" for="all-data-import">Choose a Career Packet backup file</label>
@@ -2744,6 +2744,7 @@ Sincerely,
 <a id="btt" href="#top" aria-label="Back to top">↑</a>
 
 <script src="assets/app.js?v=6"></script>
-<script src="assets/guide-nav.js?v=5"></script>
+<script src="assets/guide-nav.js?v=6"></script>
+<script src="assets/analytics.js?v=1"></script>
 </body>
 </html>
