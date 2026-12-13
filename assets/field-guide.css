@@ -439,9 +439,9 @@ html[data-theme="dark"] .guide-icon,.practice-loop .guide-icon{
 .journey-stage li strong{display:block;color:var(--ink)}
 .fair-support{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .fair-support>.tip{grid-column:1/-1}
-.offer-scorecard{margin:26px 0;padding:26px;border:1px solid var(--line);background:var(--card);border-radius:8px}
-.offer-scorecard h3{font:600 27px/1.25 var(--sans);color:var(--ink);margin:10px 0}
-.offer-scorecard figcaption p,.scorecard-note{font-size:13px;line-height:1.65;color:var(--body)}
+.offer-scorecard,.offer-negotiate{margin:26px 0;padding:26px;border:1px solid var(--line);background:var(--card);border-radius:8px}
+.offer-scorecard h3,.offer-negotiate h3{font:600 27px/1.25 var(--sans);color:var(--ink);margin:10px 0}
+.offer-scorecard figcaption p,.offer-negotiate figcaption p,.scorecard-note{font-size:13px;line-height:1.65;color:var(--body)}
 .offer-criteria{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:26px}
 .offer-criteria>div{border-top:2px solid var(--scarlet);padding-top:18px}
 .offer-criteria h4{font:600 17px/1.4 var(--sans);color:var(--ink);margin:8px 0}
@@ -457,7 +457,7 @@ html[data-theme="dark"] .guide-icon,.practice-loop .guide-icon{
  .fair-journey,.fair-support,.resume-progression.chap,.offer-criteria{grid-template-columns:1fr}
  .resume-progression .crow{border-right:0;border-bottom:1px solid var(--line)!important;padding:20px}
  .resume-progression .crow:last-child{border-bottom:0!important}
- .journey-stage,.offer-scorecard{padding:20px}
+ .journey-stage,.offer-scorecard,.offer-negotiate{padding:20px}
  .progression-top,.journey-top{margin-bottom:12px}
  .progression-number{font-size:30px}
  .offer-criteria{gap:18px}
@@ -1336,5 +1336,25 @@ html[data-theme="dark"] .cl-group-complete .cl-group-count{color:#86efac}
 .sit-plan strong{font-size:15px;color:var(--scarlet)}
 .sit-plan:hover,.sit-plan:focus-visible{background:var(--scarlet-dim)}
 .tmpl-gap{display:none}
-#offer-next-steps .screen-grid{margin-top:6px}
-.offer-renegotiate{margin-top:16px}
+/* Offer chapter: negotiating, declining, reneging */
+.negotiable{gap:12px;margin-top:22px}
+.negotiable p{padding:12px 14px;background:var(--bg2);border-radius:6px;font-size:13px;line-height:1.55;color:var(--body)}
+.decline-grid{gap:28px;align-items:start;margin-top:8px}
+.say-skip{display:grid;gap:10px}
+.say-skip>div{padding:14px 16px;border-radius:6px;font-size:13.5px;line-height:1.6}
+.say-skip .say{background:#ecf6ef;border-left:3px solid #2f7a4b}
+.say-skip .skip{background:var(--scarlet-dim);border-left:3px solid var(--scarlet)}
+.say-skip p{margin-top:4px;color:var(--ink)}
+.say-skip-link{font-size:13px;font-weight:600;color:var(--scarlet)}
+html[data-theme="dark"] .say-skip .say{background:#1f3327;border-left-color:#6fcf97}
+.renege-kicker{margin-top:6px}
+.renege .renege-costs{margin:10px 0 26px}
+.renege .renege-costs .guide-icon{width:36px;height:36px}
+.renege .renege-costs h4{font-size:15.5px}
+.renege-steps{gap:28px;align-items:start}
+.renege-steps .power-day-steps a{color:var(--scarlet);font-weight:600}
+.renege-prevent{margin-top:18px}
+.renege-sources{margin-top:12px;font-size:12px;color:var(--muted)}
+.renege-sources a{color:var(--muted)}
+@media(max-width:767px){.decline-grid,.renege-steps,.negotiable{grid-template-columns:1fr}}
+.offer-negotiate .scorecard-note a{color:var(--scarlet);font-weight:600}
