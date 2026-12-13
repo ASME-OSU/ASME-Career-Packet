@@ -46,6 +46,8 @@ Gearly searches only the packet’s static teaching content. It does not read sa
 
 Gearly uses local passage retrieval, not a generative model: it quotes matching guidance and links to its source. It cannot review an uploaded resume, edit personal answers, or provide live job listings. When updating the packet, rerun the grounding tests so answers and anchors remain accurate. See [the implementation plan](docs/gearly-career-plan.md) and [QA report](docs/gearly-career-qa.md). The [stress review](docs/gearly-career-stress-qa.md) records routing fixes, long-session checks, and the broader question matrix.
 
+Google Analytics receives named events from `assets/analytics.js`: chapters viewed (5 seconds near the top of the screen) and read, the goal and year picked in **What brings you here?**, downloads, copied templates and other tool buttons, practice-problem hints and answers, shared section links, and a count of Gearly questions. Nothing a student types is sent except the words of a search when they open a result. To label a new button or link, add `data-track="event_name"` and optionally `data-track-label="detail"`.
+
 Clearing browser storage removes saved tool data. Use **Data & Backup → Export All Data** to move or preserve everything in one JSON file. The separate STAR-story text and JSON exports remain available for interview preparation.
 
 ## Editing the guide

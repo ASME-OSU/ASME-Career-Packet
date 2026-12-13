@@ -115,11 +115,13 @@
   let progress = loadProgress();
   const saveProgress = () => storageSet(STORAGE_KEYS.progress, progress);
   const isRead = id => Boolean(progress.read[id]);
-  function setRead(id, read) {
+  function setRead(id, read, how = 'button') {
     if (read) progress.read[id] = new Date().toISOString().slice(0, 10);
     else delete progress.read[id];
     saveProgress();
     render();
+    // assets/analytics.js listens for this to count chapters read.
+    if (read) document.dispatchEvent(new CustomEvent('career:chapter-read', { detail: { id, how } }));
   }
   const checklistCount = () => {
     const boxes = document.querySelectorAll('.cli input[type="checkbox"]');
@@ -138,7 +140,7 @@
       if (isRead(chapter.id) || (progress.time[chapter.id] || 0) < READ_AFTER_SECONDS || chapter.offsetParent === null) return;
       const end = chapter.querySelector(':scope > .chapter-next');
       const box = (end || chapter).getBoundingClientRect();
-      if (box.top < innerHeight && box.bottom > 0) { setRead(chapter.id, true); dirty = false; }
+      if (box.top < innerHeight && box.bottom > 0) { setRead(chapter.id, true, 'auto'); dirty = false; }
     });
   }, 1000);
   setInterval(() => { if (dirty) { saveProgress(); dirty = false; } }, 10000);

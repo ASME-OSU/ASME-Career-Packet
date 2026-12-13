@@ -47,10 +47,10 @@
           <!-- Presets -->
           <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">
             <span style="font-size:11px;font-weight:700;color:var(--muted);align-self:center;text-transform:uppercase;letter-spacing:.05em">Presets:</span>
-            <button type="button" class="story-tab bullet-preset-btn" data-preset="cad" onclick="applyBulletPreset('cad')">CAD / Design</button>
-            <button type="button" class="story-tab bullet-preset-btn" data-preset="testing" onclick="applyBulletPreset('testing')">Testing / Data</button>
-            <button type="button" class="story-tab bullet-preset-btn" data-preset="fab" onclick="applyBulletPreset('fab')">Machining</button>
-            <button type="button" class="story-tab bullet-preset-btn" data-preset="lead" onclick="applyBulletPreset('lead')">Leadership</button>
+            <button type="button" class="story-tab bullet-preset-btn" data-preset="cad" onclick="applyBulletPreset('cad')" data-track="use_bullet_preset" data-track-label="cad">CAD / Design</button>
+            <button type="button" class="story-tab bullet-preset-btn" data-preset="testing" onclick="applyBulletPreset('testing')" data-track="use_bullet_preset" data-track-label="testing">Testing / Data</button>
+            <button type="button" class="story-tab bullet-preset-btn" data-preset="fab" onclick="applyBulletPreset('fab')" data-track="use_bullet_preset" data-track-label="fab">Machining</button>
+            <button type="button" class="story-tab bullet-preset-btn" data-preset="lead" onclick="applyBulletPreset('lead')" data-track="use_bullet_preset" data-track-label="lead">Leadership</button>
           </div>
 
           <!-- Input Fields -->
@@ -84,7 +84,7 @@
               <span id="bq-tool" class="quality-indicator-tool" style="opacity:0.35;transition:opacity .2s">● Method</span>
               <span id="bq-proof" class="quality-indicator-proof" style="opacity:0.35;transition:opacity .2s">● Proof</span>
             </div>
-            <button type="button" id="copy-bullet-btn" class="btn-primary" onclick="copyBuiltBullet()" style="padding:5px 12px;font-size:11.5px">Copy Bullet</button>
+            <button type="button" id="copy-bullet-btn" class="btn-primary" onclick="copyBuiltBullet()" data-track="copy_resume_bullet" style="padding:5px 12px;font-size:11.5px">Copy Bullet</button>
           </div>
         </div>
 

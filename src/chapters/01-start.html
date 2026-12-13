@@ -32,7 +32,7 @@
     <div class="prep-controls">
       <div class="prep-field"><label for="prep-type">What are you preparing for?</label><select id="prep-type"><option value="careerfair">Career fair</option><option value="interview">Interview</option><option value="search">Internship or job search</option><option value="offer">Offer decision</option></select></div>
       <div class="prep-field"><label for="prep-date">Target date</label><input type="date" id="prep-date"></div>
-      <button type="button" class="prep-generate" onclick="generatePrepPlan()">Build My Plan</button>
+      <button type="button" class="prep-generate" onclick="generatePrepPlan()" data-track="create_prep_plan">Build My Plan</button>
     </div>
     <div class="prep-output" id="prep-output" aria-live="polite"></div>
   </div>

@@ -295,10 +295,10 @@
         </div>
       </div>
       <div class="story-actions">
-        <button type="button" class="btn-primary" id="story-save" onclick="saveStory()">+ Add Story</button>
+        <button type="button" class="btn-primary" id="story-save" onclick="saveStory()" data-track="save_star_story">+ Add Story</button>
         <button type="button" class="btn-secondary" id="story-cancel-edit" style="display:none" onclick="cancelStoryEdit()">Cancel edit</button>
-        <button type="button" class="btn-secondary" onclick="downloadStoriesText()">Download Text</button>
-        <button type="button" class="btn-secondary" onclick="exportStoriesBackup()">Export Backup</button>
+        <button type="button" class="btn-secondary" onclick="downloadStoriesText()" data-track="download_star_stories">Download Text</button>
+        <button type="button" class="btn-secondary" onclick="exportStoriesBackup()" data-track="export_star_stories">Export Backup</button>
         <button type="button" class="btn-secondary" onclick="document.getElementById('story-import').click()">Import Backup</button>
         <label class="sr-only" for="story-import">Choose a STAR story backup file</label>
         <input class="sr-only" type="file" id="story-import" tabindex="-1" accept="application/json,.json" onchange="importStoriesBackup(this.files[0]);this.value=''">
@@ -344,7 +344,7 @@
         </div>
       </div>
       <details class="ai-preview"><summary>Preview your interviewer prompt</summary><div class="ai-prompt-out" id="ai-out"></div></details><p class="ai-ready" id="ai-ready" role="status">Your interviewer prompt is ready.</p>
-      <button type="button" class="ai-copy copy-action" id="ai-copy-btn" onclick="copyAiPrompt()">Copy interviewer prompt</button>
+      <button type="button" class="ai-copy copy-action" id="ai-copy-btn" onclick="copyAiPrompt()" data-track="copy_ai_prompt">Copy interviewer prompt</button>
     </div>
   </div>
 

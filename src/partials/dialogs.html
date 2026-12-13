@@ -10,11 +10,11 @@
   </div>
   <div class="dialog-body">
     <div class="dialog-actions">
-      <button type="button" class="dialog-action" onclick="printPacket('full')"><strong>Full guide</strong><span>All 21 sections</span></button>
-      <button type="button" class="dialog-action" onclick="printPacket('current')"><strong>Current section</strong><span id="print-current-label">The section currently in view</span></button>
-      <button type="button" class="dialog-action" onclick="printPacket('checklists')"><strong>Checklists only</strong><span>Resume, career fair, and interview prep</span></button>
-      <button type="button" class="dialog-action" onclick="printPacket('templates')"><strong>Templates only</strong><span>Outreach and follow-up messages</span></button>
-      <button type="button" class="dialog-action" onclick="printPacket('stories')"><strong>STAR stories only</strong><span>Your locally saved story bank</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('full')" data-track="print_packet" data-track-label="full"><strong>Full guide</strong><span>All 21 sections</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('current')" data-track="print_packet" data-track-label="current"><strong>Current section</strong><span id="print-current-label">The section currently in view</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('checklists')" data-track="print_packet" data-track-label="checklists"><strong>Checklists only</strong><span>Resume, career fair, and interview prep</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('templates')" data-track="print_packet" data-track-label="templates"><strong>Templates only</strong><span>Outreach and follow-up messages</span></button>
+      <button type="button" class="dialog-action" onclick="printPacket('stories')" data-track="print_packet" data-track-label="stories"><strong>STAR stories only</strong><span>Your locally saved story bank</span></button>
     </div>
   </div>
 </dialog>
@@ -27,7 +27,7 @@
   <div class="dialog-body">
     <p class="tip"><strong>One backup includes:</strong> your prep plan, STAR stories, pitch-builder entries, checklists, offer comparisons, recent searches, reading progress, and your chosen situation.</p>
     <div class="data-actions">
-      <button type="button" class="btn-primary" onclick="exportAllData()">Export All Data</button>
+      <button type="button" class="btn-primary" onclick="exportAllData()" data-track="export_all_data">Export All Data</button>
       <button type="button" class="btn-secondary" onclick="document.getElementById('all-data-import').click()">Import Backup</button>
       <button type="button" class="btn-secondary" onclick="clearAllSavedData()">Clear Saved Data</button>
       <label class="sr-only" for="all-data-import">Choose a Career Packet backup file</label>
