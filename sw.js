@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v69-new-icons';
+const CACHE_NAME = 'asme-career-packet-v70-renege-reasons';
 const APP_SHELL = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const APP_SHELL = [
   './assets/gearly/sprites/gearly-neutral-head.webp',
   './assets/gearly/sprites/gearly-thinking-chin.webp',
   './assets/base.css?v=1',
-  './assets/field-guide.css?v=66',
+  './assets/field-guide.css?v=67',
   './assets/app.js?v=6',
   './assets/guide-nav.js?v=5',
   './manifest.webmanifest',

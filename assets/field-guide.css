@@ -1377,3 +1377,14 @@ html[data-theme="dark"] .say-skip .say{background:#1f3327}
 .pay-sources{margin-top:12px;font-size:12px;color:var(--muted)}
 .pay-sources a{color:var(--muted)}
 .pay-example .tbl-wrap{margin:12px 0}
+
+/* Reneging: reasons and payoff */
+.renege-why{gap:28px;align-items:start;margin:4px 0 26px}
+.renege-reasons{padding-left:18px;margin:0}
+.renege-reasons li{font-size:13.5px;line-height:1.6;margin-bottom:8px}
+.renege-payoff{padding:18px 20px;background:var(--bg2);border-radius:6px}
+.renege-payoff p:not(.screen-meta){font-size:13.5px;line-height:1.6;color:var(--body)}
+.renege-payoff p+p{margin-top:10px}
+.renege-payoff strong{color:var(--ink)}
+.renege-framing{margin:0 0 16px;font-size:14px;line-height:1.6;color:var(--ink);font-weight:500}
+@media(max-width:767px){.renege-why{grid-template-columns:1fr}}

@@ -581,6 +581,8 @@ test('offer chapter covers negotiating, declining and reneging', async ({ page }
   await expect(page.locator('#renege-offer .renege-costs > div')).toHaveCount(4);
   await expect(page.locator('#renege-offer')).toContainText('Meet with ECS first');
   await expect(page.locator('#renege-offer .renege-gut-check')).toContainText('next 10 years');
+  await expect(page.locator('#renege-offer .renege-reasons li')).toHaveCount(7);
+  await expect(page.locator('#renege-offer .renege-payoff')).toContainText('Your first job shapes your next one');
   await expect(page.locator('#renege-offer a[href="#withdraw-acceptance"]')).toBeAttached();
   await expect(page.locator('#withdraw-acceptance .tmpl-body')).toContainText('withdraw my acceptance');
 });
