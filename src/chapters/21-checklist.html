@@ -6,7 +6,7 @@
   </div>
   <div class="g3 rv" id="all-checklists" data-toc="The checklists">
 
-    <div>
+    <div class="cl-group" id="checklist-resume">
       <div style="margin-bottom:10px" class="cl-title"><svg class="guide-icon cl-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icon-document"/></svg>
         <p style="font-size:12px;font-weight:700;color:var(--scarlet);letter-spacing:.08em;text-transform:uppercase">Before Submitting Your Resume</p>
         <p style="font-size:12.5px;color:var(--muted);margin-top:2px">Run through this before you hit send on any application.</p>
@@ -22,15 +22,16 @@
         <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>At least one other person has reviewed it and given feedback.</span></label>
         <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>LinkedIn profile matches, is up to date with project evidence, and uses your custom URL.</span></label>
       </div>
+      <div class="cl-group-foot"><span class="cl-group-count" aria-live="polite">0 of 9 done</span><button type="button" class="cl-group-reset" onclick="resetChecklistGroup(this)" aria-label="Reset the before submitting your resume checklist">Reset</button></div>
     </div>
 
-    <div>
+    <div class="cl-group" id="checklist-fair">
       <div style="margin-bottom:10px" class="cl-title"><svg class="guide-icon cl-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icon-people"/></svg>
         <p style="font-size:12px;font-weight:700;color:var(--scarlet);letter-spacing:.08em;text-transform:uppercase">Career Fair Day-Of</p>
         <p style="font-size:12.5px;color:var(--muted);margin-top:2px">Prep this the night before.</p>
       </div>
       <div class="clwrap">
-        <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>20–30 printed resumes in a professional folder.</span></label>
+        <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>Printed resumes in a folder: one per target employer plus a few spares. Some booths only take online applications, so have the PDF on your phone too.</span></label>
         <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>Digital resume on phone with clean filename — ready to upload on the spot.</span></label>
         <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>Prioritized target list of 8–12 companies — know your top 5.</span></label>
         <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>One specific, non-Googleable question per target company.</span></label>
@@ -40,9 +41,10 @@
         <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>LinkedIn app ready — connect with recruiters on the spot.</span></label>
         <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>Water and something light to eat before you go.</span></label>
       </div>
+      <div class="cl-group-foot"><span class="cl-group-count" aria-live="polite">0 of 9 done</span><button type="button" class="cl-group-reset" onclick="resetChecklistGroup(this)" aria-label="Reset the career fair day-of checklist">Reset</button></div>
     </div>
 
-    <div>
+    <div class="cl-group" id="checklist-interview">
       <div style="margin-bottom:10px" class="cl-title"><svg class="guide-icon cl-icon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><use href="#icon-briefcase"/></svg>
         <p style="font-size:12px;font-weight:700;color:var(--scarlet);letter-spacing:.08em;text-transform:uppercase">Before Your Interview</p>
         <p style="font-size:12.5px;color:var(--muted);margin-top:2px">Use this the evening before.</p>
@@ -58,6 +60,7 @@
         <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>Thank-you email drafted and ready to send within 24 hours of the interview.</span></label>
         <label class="cli"><input type="checkbox" onchange="toggleDone(this);updateCount()"><span>Water nearby — taking a sip before answering buys you thinking time.</span></label>
       </div>
+      <div class="cl-group-foot"><span class="cl-group-count" aria-live="polite">0 of 9 done</span><button type="button" class="cl-group-reset" onclick="resetChecklistGroup(this)" aria-label="Reset the before your interview checklist">Reset</button></div>
     </div>
 
   </div>

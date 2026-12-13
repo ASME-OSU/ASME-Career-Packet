@@ -11,18 +11,18 @@ An interactive professional-development guide for Ohio State engineering student
 - Grouped, searchable navigation across 21 career-preparation sections
 - Side chapter list on screens 1400px and wider: highlights the current chapter, lists its sub-sections, and can be hidden to a slim bar
 - Reading progress: chapters are checked off after about 15 seconds in a chapter once its end is on screen, or with **Mark as read** in each chapter footer; shown in the side list and the chapter menus; **Reset** next to the count (or **Reset chapters read** in the phone menu) clears it
-- **What brings you here?** (top of the page): pick a year and a goal to get an ordered list of chapters to read, a **Continue** link to the next unread one, and red dots on those chapters in every menu
+- **What brings you here?** (top of the page): pick a goal (and, optionally, a year) to get an ordered list of chapters to read, a **Continue** link to the next unread one, and red dots on those chapters in every menu
 - **Next on your path**: at the end of each chapter on a student's path, a link to the next unread chapter on that path
 - **Phones**: comparison tables stack into one card per row, and the chat and back-to-top buttons step aside while scrolling down
 - Keyboard-friendly search with highlighted results and recent searches
-- Personalized, date-based preparation plans for fairs, interviews, searches, and offer decisions
+- Personalized, date-based preparation plans for fairs, interviews, searches, and offer decisions, including a timed 30-minute plan when a fair is tomorrow and separate after-event steps; goals with a date link straight to the planner
 - Elevator-pitch builder with local persistence
 - Locally saved STAR interview-story bank with text and JSON exports
 - Expandable, editable, and copyable STAR stories for rehearsal
 - Configurable AI interviewer prompts: four interview focuses, coaching or realistic feedback, adjustable question counts, and copy fallback
 - Responsive visual guides for application strategy, resume structure, STAR answers, and offer evaluation
 - Comparison of up to four offers by pre-tax value after rent and weighted qualitative fit
-- Locally saved preparation checklists
+- Locally saved preparation checklists, each with its own count and reset
 - Focused print/PDF options for one section, checklists, templates, or STAR stories
 - Shareable links for every section
 - Downloadable resume, project-portfolio, and application-tracker templates
@@ -34,7 +34,7 @@ An interactive professional-development guide for Ohio State engineering student
 
 ## Content additions
 
-Application strategy, student support and scam awareness, a worked beam interview example, responsible AI practice, portfolio permissions, full-time offer questions, recruiting calendars for internships, full-time jobs and grad school, references, phone/video screens and online assessments, referrals, a Handshake setup checklist, a first-week internship checklist, and negotiation/acceptance/decline, referral, follow-up and reference-request templates complement the original 21 chapters.
+Application strategy, student support and scam awareness, a worked beam interview example, responsible AI practice, portfolio permissions, full-time offer questions, recruiting calendars for internships, full-time jobs and grad school, references, phone/video screens and online assessments, referrals, a Handshake setup checklist, a first-week internship checklist, what a power day (final round) looks like, case interviews for consulting roles, an all-downloads list in Templates, and negotiation/acceptance/decline, referral, follow-up and reference-request templates complement the original 21 chapters.
 
 The Technical Prep chapter also includes practice problems drawn from recent engineering interviews: nine logic questions (pancake scheduling, burnt-out bulb, pipe leak search, nut-and-bolt price, nine dots, two burning ropes, water jugs, ice cube in a glass, round manhole covers) and six technical-exam problems (production-line bottleneck, forming-strain ranking, rent-vs-buy break-even, stress–strain material selection, GD&T pass/fail from a CMM report, beam support reactions), listed in a problem index at the top of the set, each with a hint, a revealable answer, and diagrams. The downloadable Mechanical Engineering Technical Interview Field Guide and Fundamentals Workbook (`assets/guides/`) accompany them.
 

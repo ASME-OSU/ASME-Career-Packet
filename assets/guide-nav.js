@@ -75,6 +75,8 @@
       ['networking', 'Learn from people in the field'],
       ['nointernship', 'Other ways to build experience']] }
   };
+  // Goals with a date get a link to the event prep planner, set to the matching plan.
+  const EVENT_PLANS = { fair: 'careerfair', interview: 'interview', offer: 'offer' };
   const YEARS = {
     freshman: { label: 'Freshman', resume: 'resume-freshman', add: ['infosessions', 'nointernship'],
       tip: 'Externships, project teams and part-time work all count. Open the Freshman example in Resume by Year.' },
@@ -394,8 +396,9 @@
     if (lead) lead.hidden = !showControls;
     if (showControls) {
       const nodes = [];
-      if (!situation?.goal) nodes.push(el('p', 'sit-empty', situation?.year ? 'Now choose what you’re working toward.' : 'Your year is optional, but it sharpens the list.'));
+      if (!situation?.goal) nodes.push(el('p', 'sit-empty', situation?.year ? 'Now choose what you’re working toward.' : 'Start with your goal. Your year is optional.'));
       else {
+        if (!situation.year) nodes.push(el('p', 'sit-empty', 'Add your year if you like, or go straight to your path.'));
         const done = el('button', 'sit-done', 'Show my path →');
         done.type = 'button';
         done.addEventListener('click', () => { editing = false; renderPicker(); picker.querySelector('.sit-next, .sit-change')?.focus(); });
@@ -425,6 +428,18 @@
     fill.style.width = `${Math.round(done / path.length * 100)}%`;
     bar.append(fill);
     const nodes = [head, bar];
+    const planType = EVENT_PLANS[situation.goal];
+    if (planType) {
+      const plan = el('a', 'sit-plan');
+      plan.href = '#prep-planner';
+      plan.append(el('span', 'sit-next-kicker', 'First, if you know the date'), el('strong', '', 'Build a dated prep plan →'));
+      plan.addEventListener('click', () => {
+        const type = document.getElementById('prep-type');
+        if (type) type.value = planType;
+        setTimeout(() => document.getElementById('prep-date')?.focus({ preventScroll: true }), 400);
+      });
+      nodes.push(plan);
+    }
     const next = path.find(item => !isRead(item.id));
     if (next) {
       const go = el('a', 'sit-next');

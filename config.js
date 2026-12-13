@@ -19,7 +19,7 @@ window.CAREER_PACKET_CONFIG = Object.freeze({
   prepPlans: Object.freeze({
     careerfair: Object.freeze({
       label: 'Career fair',
-      links: ['resume', 'elevator', 'careerfair', 'templates', 'checklist'],
+      links: ['resume', 'elevator', 'careerfair', 'templates', 'checklist-fair'],
       tasks: [
         'Update your three strongest resume bullets.',
         'Choose 8–12 target employers and write one specific question for each.',
@@ -30,7 +30,7 @@ window.CAREER_PACKET_CONFIG = Object.freeze({
     }),
     interview: Object.freeze({
       label: 'Interview',
-      links: ['interviews', 'technical', 'templates', 'checklist'],
+      links: ['interviews', 'technical', 'templates', 'checklist-interview'],
       tasks: [
         'Prepare seven STAR stories and rehearse them out loud.',
         'Review the role-specific technical fundamentals.',
