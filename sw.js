@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v74-analytics';
+const CACHE_NAME = 'asme-career-packet-v75-fair-prep';
 const APP_SHELL = [
   './',
   './index.html',
@@ -12,7 +12,7 @@ const APP_SHELL = [
   './assets/gearly/sprites/gearly-thinking-chin.webp',
   './assets/base.css?v=1',
   './assets/field-guide.css?v=70',
-  './assets/app.js?v=6',
+  './assets/app.js?v=7',
   './assets/guide-nav.js?v=6',
   './assets/analytics.js?v=1',
   './manifest.webmanifest',

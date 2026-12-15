@@ -944,11 +944,15 @@ Start now with a brief introduction and only your first setup or interview quest
   }
   function timedPrepTasks(type, defaultTasks, dateString) {
     const timing = prepTiming(dateString);
+    // Share the visible Student Paths steps so the two short plans stay in sync.
+    const quickFairTasks = type === 'careerfair'
+      ? Array.from(document.querySelectorAll('#fair-quick-plan li'), item => item.textContent.trim())
+      : [];
     const taskSets = {
       careerfair: {
-        today: ['Choose 5 priority employers and one specific question for each.', 'Practice your elevator pitch out loud twice.', 'Prepare a digital resume and enough printed copies for your target employers.', 'Plan short notes and recruiter follow-ups for tomorrow morning.'],
-        tomorrow: ['0–5 min: Confirm the time, place, and registration. Save a readable PDF of your resume on your phone.', '5–15 min: Pick three employers. For each, find one role that fits you and write one question about it.', '15–25 min: Improve one bullet that fits those roles, save the new PDF, and say your introduction out loud twice.', '25–30 min: Map your first three booths and open a phone note for names and follow-ups.'],
-        soon: ['Update your three strongest resume bullets.', 'Choose 8–12 target employers and write one specific question for each.', 'Practice your elevator pitch with a peer.', 'Prepare printed and digital copies of your resume.', 'Lay out your outfit and confirm event logistics.'],
+        today: quickFairTasks,
+        tomorrow: quickFairTasks,
+        soon: ['Pick three employers. Find one role and write one specific question for each.', 'Improve one relevant resume bullet. With extra time, revise two more.', 'Practice your pitch twice out loud.', 'Prepare printed and digital copies of your resume.', 'Lay out your outfit and confirm event logistics.'],
         week: defaultTasks,
         early: [...defaultTasks, 'Schedule a resume review or mock recruiter conversation.']
       },

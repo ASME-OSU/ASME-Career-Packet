@@ -21,8 +21,8 @@ window.CAREER_PACKET_CONFIG = Object.freeze({
       label: 'Career fair',
       links: ['resume', 'elevator', 'careerfair', 'templates', 'checklist-fair'],
       tasks: [
-        'Update your three strongest resume bullets.',
-        'Choose 8–12 target employers and write one specific question for each.',
+        'Pick three employers first. With a week to prepare, you can expand to 8–12. Find one role and write one specific question for each.',
+        'Improve one resume bullet for those roles. With extra time, revise two more.',
         'Practice your elevator pitch twice out loud.',
         'Prepare printed and digital copies of your resume.',
         'Plan recruiter follow-ups for the next morning.'
