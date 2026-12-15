@@ -9,6 +9,7 @@
   var motion = root.matchMedia('(prefers-reduced-motion: reduce)');
   var records = [], context = {}, pending = 0, generation = 0, lastFocus;
   var waveTimer = 0, stillTimer = 0, waveEpoch = 0, waveObjectURL = null, animationBlob = null;
+  var coach = root.createPacketCoach();
   var defaults = ['How should I organize my resume?', 'How do I prepare for a career fair?', 'What is a STAR answer?', 'What if I do not have an internship?'];
   function el(tag, cls, text) {
     var node = doc.createElement(tag);
@@ -35,18 +36,22 @@
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Gearly career packet guide');
   panel.setAttribute('aria-modal', 'false');
   var header = el('div', 'cg-header'); header.append(picture('gearly-neutral-head.webp', 'cg-header-avatar'));
-  var identity = el('div', 'cg-identity'); identity.append(el('strong', '', 'Gearly'), el('span', '', 'Your career packet guide'));
-  header.append(identity, button('Reset conversation', 'cg-icon', reset, '↺'), button('Close Gearly', 'cg-icon', close, '×'));
+  var identity = el('div', 'cg-identity'); identity.append(el('strong', '', 'Gearly ✦'), el('span', '', 'Your career packet guide'));
+  var practiceButton = button('Practice menu','cg-icon cg-practice',function(){ask(coach.active()?'Stop practice':'Practice menu');},'⌖');
+  header.append(identity, practiceButton, button('Reset conversation', 'cg-icon', reset, '↺'), button('Close Gearly', 'cg-icon', close, '×'));
+  var bar = el('div','cg-context'), chapterName = el('strong','','Career Packet');
+  var topics = button('Browse topics','cg-topics',function(){ ask('Browse topics'); },'Browse topics ↗');
+  bar.append(el('span','','Helping with: '),chapterName,topics);
   var feed = el('div', 'cg-messages'); feed.setAttribute('role', 'log');
   feed.setAttribute('aria-label', 'Conversation with Gearly'); feed.setAttribute('aria-live', 'polite');
   feed.setAttribute('aria-relevant', 'additions'); feed.setAttribute('tabindex', '0');
   var form = el('form', 'cg-form'); var input = el('input', 'cg-input');
   input.type = 'text'; input.maxLength = 1200; input.autocomplete = 'off';
   input.setAttribute('aria-label', 'Ask Gearly about the career packet'); input.placeholder = 'Ask about resumes, interviews…';
-  var send = el('button', 'cg-send', '↑'); send.type = 'submit'; send.setAttribute('aria-label', 'Send question');
+  var send = el('button', 'cg-send', '➤'); send.type = 'submit'; send.setAttribute('aria-label', 'Send question');
   form.append(input, send);
-  var notice = el('p', 'cg-notice', 'Answers use this packet. Chat is saved in this tab’s session. Reset clears it.');
-  panel.append(header, feed, form, notice); host.append(launcher, panel);
+  var notice = el('p', 'cg-notice', 'Chat is saved in this tab. Practice answers stay in memory only.');
+  panel.append(header, bar, feed, form, notice); host.append(launcher, panel);
   function scrollFeed(item) {
     if (item && item.getBoundingClientRect().height > feed.clientHeight) {
       feed.scrollTop += item.getBoundingClientRect().top - feed.getBoundingClientRect().top - 14;
@@ -84,7 +89,7 @@
   function addSuggestions(parent, suggestions) {
     if (!Array.isArray(suggestions)) return;
     var choices = el('div', 'cg-suggestions');
-    suggestions.filter(function (value) { return typeof value === 'string' && value.trim(); }).slice(0, 4).forEach(function (value) {
+    suggestions.filter(function (value) { return typeof value === 'string' && value.trim(); }).slice(0, 5).forEach(function (value) {
       var text = value.slice(0, 180); choices.append(button(text, 'cg-suggestion', function () { ask(text); }));
     });
     if (choices.childElementCount) parent.append(choices);
@@ -99,6 +104,13 @@
       if (source.excerpt) a.append(el('span', '', source.excerpt));
       a.addEventListener('click', function (event) { openSource(event, source); }); item.append(a);
     });
+    if (Object.prototype.hasOwnProperty.call(coach.links, record.link)) {
+      var link = coach.links[record.link];
+      var action = el('a','cg-source',link[0]); action.href = link[1];
+      if (record.link === 'tracker') action.download = '';
+      else { action.target = '_blank'; action.rel = 'noopener noreferrer'; }
+      item.append(action);
+    }
     addSuggestions(item, record.suggestions); feed.append(item);
     while (feed.querySelectorAll('.cg-message').length > 24) feed.querySelector('.cg-message').remove();
     if (save) { records.push(record); records = records.slice(-24); persist(); }
@@ -111,8 +123,31 @@
   function persist() {
     try { root.sessionStorage.setItem(key, JSON.stringify({ version: 1, messages: records, context: boundedContext(context) })); } catch (_) { /* Storage can be unavailable in private sessions. */ }
   }
+  var currentSuggestions;
+  function updateWelcome() {
+    var item = feed.querySelector('.cg-welcome');
+    var visible = Array.from(doc.querySelectorAll('main > section')).find(function(section) {
+      var box = section.getBoundingClientRect();
+      return box.top < root.innerHeight * 0.45 && box.bottom > root.innerHeight * 0.45;
+    });
+    var heading = visible && visible.querySelector('h2');
+    chapterName.textContent = heading ? heading.textContent.trim() : 'Career Packet';
+    currentSuggestions = visible && coach.chapters[visible.id];
+    if (!item) return;
+    var old = item.querySelector('.cg-suggestions');
+    if (old) old.remove();
+    addSuggestions(item, currentSuggestions || defaults.slice(0,2));
+  }
   function welcome() {
-    message({ who: 'bot', text: 'Hi, I’m Gearly! Ask me about this career packet, and I’ll point you to the relevant advice, examples, and tools.', suggestions: defaults }, false);
+    message({who:'bot',text:'Hi, I’m Gearly! What would you like to work on?'},false);
+    var choices = el('div','cg-welcome'); feed.append(choices);
+    var grid = el('div','gear-goals');
+    coach.menu.forEach(function(label,i) {
+      var control = button(label,'gear-goal',function(){ ask(label); });
+      control.prepend(el('span','gear-symbol gear-symbol-'+[0,2,3,1][i]));
+      grid.append(control);
+    });
+    choices.append(grid); updateWelcome();
   }
   function restore() {
     try {
@@ -122,7 +157,7 @@
       if (Array.isArray(saved)) records = saved.slice(-24).filter(function (r) {
         return r && (r.who === 'bot' || r.who === 'user') && typeof r.text === 'string' && r.text.length <= 8000;
       }).map(function (r) {
-        return { who: r.who, text: r.text, sources: r.who === 'bot' ? sourcesFor(r.sources) : [], suggestions: Array.isArray(r.suggestions) ? r.suggestions.filter(function (s) { return typeof s === 'string'; }).slice(0, 4) : [] };
+        return { who: r.who, text: r.text, link: r.link, sources: r.who === 'bot' ? sourcesFor(r.sources) : [], suggestions: Array.isArray(r.suggestions) ? r.suggestions.filter(function (s) { return typeof s === 'string'; }).slice(0, 5) : [] };
       });
     } catch (_) { records = []; }
     if (records.length) records.forEach(function (r) { message(r, false); }); else welcome();
@@ -130,7 +165,14 @@
   function ask(query) {
     query = String(query || '').trim().slice(0, 1200); if (!query) return;
     if (panel.hidden) open(); if (pending) return;
-    input.value = ''; message({ who: 'user', text: query }, true);
+    var practicing = coach.active();
+    var welcomeItem = feed.querySelector('.cg-welcome');
+    if (welcomeItem) {
+      welcomeItem.remove();
+    }
+    var question = {who:'user',text:query};
+    input.value = ''; message(question, false);
+    feed.querySelectorAll('button').forEach(function(b){ b.disabled = true; });
     var turn = ++generation; var activity = el('div', 'cg-activity');
     activity.setAttribute('role', 'status'); activity.append(picture('gearly-thinking-chin.webp', 'cg-thinking'), el('span', '', 'Gearly is checking the packet…'));
     feed.append(activity); feed.setAttribute('aria-busy', 'true'); send.disabled = true; scrollFeed();
@@ -138,12 +180,26 @@
       if (turn !== generation) return;
       pending = 0; activity.remove(); feed.removeAttribute('aria-busy'); send.disabled = false;
       var result;
-      try { result = engine.answer(query, context); } catch (_) { result = { text: 'I couldn’t check that just now. Try a shorter question, or use the packet’s chapter menu.', suggestions: defaults }; }
+      try { result = coach.answer(query) || engine.answer(query, context); } catch (_) { result = { text: 'I couldn’t check that just now. Try a shorter question, or use the packet’s chapter menu.', suggestions: defaults }; }
+      if (!practicing && !coach.active()) records.push(question);
+      if (!practicing && query === 'Browse topics' && currentSuggestions) {
+        result.suggestions = currentSuggestions.concat('Practice menu');
+      }
+      if (practicing) {
+        var previous = Array.from(feed.querySelectorAll('.cg-bot')).pop();
+        if (previous) previous.querySelector('.cg-suggestions')?.remove();
+      }
       context = result.context && typeof result.context === 'object' ? result.context : {};
-      message({ who: 'bot', text: String(result.text || 'I could not find that in this packet. Try asking about resumes, interviews, or career fairs.').slice(0, 8000), sources: sourcesFor(result.sources), suggestions: result.suggestions }, true);
+      feed.querySelectorAll('button').forEach(function(b){ b.disabled = coach.active(); });
+      topics.disabled = coach.active();
+      practiceButton.setAttribute('aria-label',coach.active()?'Stop practice':'Practice menu');
+      notice.textContent = coach.active() ? 'Practice stays in memory. Type stop to exit. Reset clears the chat.' : 'Chat is saved in this tab. Practice answers stay in memory only.';
+      var reply = message({ who: 'bot', link: result.link, text: String(result.text || 'I could not find that in this packet. Try asking about resumes, interviews, or career fairs.').slice(0, 8000), sources: sourcesFor(result.sources), suggestions: result.suggestions }, !practicing && !coach.active());
+      scrollFeed(reply);
     }, motion.matches ? 0 : 320);
   }
   function reset() {
+    coach.reset(); topics.disabled = false; practiceButton.setAttribute('aria-label','Practice menu'); notice.textContent = 'Chat is saved in this tab. Practice answers stay in memory only.';
     generation++; if (pending) root.clearTimeout(pending); pending = 0;
     context = {}; records = []; input.value = ''; feed.replaceChildren(); feed.removeAttribute('aria-busy'); send.disabled = false;
     try { root.sessionStorage.removeItem(key); } catch (_) {}
@@ -195,7 +251,7 @@
   function open() {
     if (!panel.hidden) { input.focus(); return; }
     lastFocus = doc.activeElement; doc.body.classList.add('career-gearly-open'); panel.hidden = false; launcher.hidden = true;
-    launcher.setAttribute('aria-expanded', 'true'); stopWave(); input.focus(); scrollFeed(feed.querySelector('.cg-bot:last-child'));
+    launcher.setAttribute('aria-expanded', 'true'); updateWelcome(); stopWave(); input.focus(); scrollFeed(feed.querySelector('.cg-bot:last-child'));
   }
   function close(returnFocus) {
     if (panel.hidden) return;

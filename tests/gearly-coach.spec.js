@@ -1,0 +1,41 @@
+const {test,expect}=require('@playwright/test');
+test.beforeEach(async ({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/');
+  await page.locator('.cg-launcher').click();
+});
+async function ask(page,text){
+  await page.locator('.cg-input').fill(text);
+  await page.locator('.cg-send').click();
+  await expect(page.locator('.cg-send')).toBeEnabled();
+  return page.locator('.cg-bot').last();
+}
+test('practice uses only supplied details and keeps them out of storage',async ({page})=>{
+  await page.getByRole('button',{name:'Build a bullet',exact:true}).click();
+  await expect(page.locator('.cg-bot').last()).toContainText('1 of 4');
+  for(const text of ['Designed a private widget','using CAD','Skip','tested on a bench'])await ask(page,text);
+  await expect(page.locator('.cg-bot').last()).toContainText('Designed a private widget using CAD — tested on a bench');
+  expect(await page.evaluate(()=>JSON.stringify([sessionStorage,localStorage]))).not.toContain('private widget');
+  for(const mode of ['Behavioral interview','Technical interview','Recruiter practice']){
+    await expect(await ask(page,mode)).toContainText('1 of');
+    await expect(await ask(page,'Stop practice')).toContainText('Practice ended');
+  }
+});
+test('timed options, exact tools and chapter links',async ({page})=>{
+  for(const time of ['5 minutes','10 minutes','30 minutes','1 hour','1 week']){
+    await expect(await ask(page,time)).toContainText('Fair prep · '+time);
+  }
+  for(const [query,target] of [['Join ASME','https://org.osu.edu/asme/join/'],['Open application tracker','assets/templates/ASME_Application_Tracker.xlsx'],['Open pitch builder','#pitch-builder'],['Where is the STAR builder?','#star-story-builder']]){
+    await expect((await ask(page,query)).locator('a').first()).toHaveAttribute('href',target);
+  }
+  await page.locator('.cg-bot').last().locator('a').click();
+  await expect(page.locator('#star-story-builder')).toBeInViewport();
+});
+test('chapter suggestions follow navigation during a conversation',async ({page})=>{
+  await ask(page,'Open STAR builder');
+  await page.locator('.cg-bot').last().locator('a').click();
+  await expect(page.locator('#star-story-builder')).toBeInViewport();
+  await page.locator('.cg-launcher').click();
+  await page.locator('.cg-topics').click();
+  await expect(page.locator('.cg-bot').last()).toContainText('Behavioral interview');
+});

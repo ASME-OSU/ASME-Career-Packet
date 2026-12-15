@@ -1,11 +1,13 @@
-const CACHE_NAME = 'asme-career-packet-v75-fair-prep';
+const CACHE_NAME = 'asme-career-packet-v76-coach';
 const APP_SHELL = [
+  './assets/gearly/coach.js?v=1',
+  './assets/gearly/goals.webp',
   './',
   './index.html',
   './config.js',
   './assets/gearly/career-engine.js?v=6',
-  './assets/gearly/career-gearly.js?v=8',
-  './assets/gearly/career-gearly.css?v=8',
+  './assets/gearly/career-gearly.js?v=9',
+  './assets/gearly/career-gearly.css?v=9',
   './assets/gearly/sprites/gearly-centered-idle.webp',
   './assets/gearly/sprites/gearly-centered-wave.webp',
   './assets/gearly/sprites/gearly-neutral-head.webp',
