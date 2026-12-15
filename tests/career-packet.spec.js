@@ -274,11 +274,28 @@ test('adjusts prep tasks for a near-term deadline', async ({ page }) => {
   await expect(page.locator('#prep-output .prep-links a[href="#checklist-fair"]')).toHaveText('Career Fair Day-Of checklist');
 });
 
-test('two days out keeps the longer fair list', async ({ page }) => {
+test('today and tomorrow use the same 30-minute steps as Student Paths', async ({ page }) => {
+  const steps = await page.locator('#fair-quick-plan li').allTextContents();
+  expect(steps).toHaveLength(4);
+  expect(steps.join(' ')).toContain('Improve one relevant resume bullet');
+  await expect(page.locator('#checklist-fair')).toContainText('With 30 minutes, focus on three employers');
+  for (const days of [0, 1]) {
+    await page.locator('#prep-date').fill(localDate(days));
+    await page.getByRole('button', { name: 'Build My Plan' }).click();
+    const tasks = await page.locator('#prep-output .prep-task span').allTextContents();
+    expect(tasks.slice(0, 4)).toEqual(steps);
+  }
+  await page.locator('#prep-date').fill(localDate(7));
+  await page.getByRole('button', { name: 'Build My Plan' }).click();
+  await expect(page.locator('#prep-output')).toContainText('you can expand to 8–12');
+});
+
+test('two days out prioritizes three employers and logistics', async ({ page }) => {
   await page.locator('#prep-type').selectOption('careerfair');
   await page.locator('#prep-date').fill(localDate(2));
   await page.getByRole('button', { name: 'Build My Plan' }).click();
   await expect(page.locator('#prep-output')).toContainText('Two days out');
+  await expect(page.locator('#prep-output')).toContainText('Pick three employers');
   await expect(page.locator('#prep-output')).toContainText('Lay out your outfit');
 });
 
