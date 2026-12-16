@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v77-buckeye';
+const CACHE_NAME = 'asme-career-packet-v78-wink';
 const APP_SHELL = [
   './assets/gearly/coach.js?v=1',
   './assets/gearly/goals.webp',
@@ -6,12 +6,13 @@ const APP_SHELL = [
   './index.html',
   './config.js',
   './assets/gearly/career-engine.js?v=6',
-  './assets/gearly/career-gearly.js?v=10',
+  './assets/gearly/career-gearly.js?v=11',
   './assets/gearly/career-gearly.css?v=9',
   './assets/gearly/sprites/gearly-centered-idle.webp',
   './assets/gearly/sprites/gearly-centered-wave.webp',
   './assets/gearly/sprites/gearly-celebrating-jump.webp',
   './assets/gearly/sprites/gearly-laughing-head.webp',
+  './assets/gearly/sprites/gearly-winking-head.webp',
   './assets/gearly/sprites/gearly-neutral-head.webp',
   './assets/gearly/sprites/gearly-thinking-chin.webp',
   './assets/base.css?v=1',

@@ -42,6 +42,9 @@ test('chapter suggestions follow navigation during a conversation',async ({page}
 
 test('hidden replies preserve follow-ups and never interrupt an exercise',async ({page})=>{
   await ask(page,'What is the STAR method?');
+  const tool=await ask(page,"What's your favorite tool?");
+  await expect(tool).toContainText('metric Allen key');
+  await expect(tool.locator('img')).toHaveAttribute('src',/winking-head/);
   const cheer=await ask(page,'o–h!');
   await expect(cheer).toContainText('I-O!');
   await expect(cheer.locator('img')).toHaveAttribute('src',/celebrating-jump/);
