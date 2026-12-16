@@ -65,3 +65,13 @@ test('creator clue, kindness and teasing respect career questions and practice',
   await ask(page,'Behavioral interview');
   await expect(await ask(page,'You are awesome')).toContainText('2 of 4');
 });
+
+test('direct insults get specific replies without interrupting practice',async ({page})=>{
+  await expect(await ask(page,'Gearly, you are useless')).toContainText('hoping');
+  await expect(await ask(page,'You suck')).toContainText('keep it respectful');
+  await expect(await ask(page,'Sorry')).toContainText('fresh start');
+  await expect(await ask(page,'You suck')).toContainText('vacuum pump');
+  await expect(await ask(page,'You are wrong')).toContainText('missed the mark');
+  await ask(page,'Behavioral interview');
+  await expect(await ask(page,'You are stupid')).toContainText('2 of 4');
+});

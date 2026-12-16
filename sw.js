@@ -1,4 +1,4 @@
-const CACHE_NAME = 'asme-career-packet-v79-personality';
+const CACHE_NAME = 'asme-career-packet-v80-replies';
 const APP_SHELL = [
   './assets/gearly/coach.js?v=1',
   './assets/gearly/goals.webp',
@@ -6,7 +6,7 @@ const APP_SHELL = [
   './index.html',
   './config.js',
   './assets/gearly/career-engine.js?v=6',
-  './assets/gearly/career-gearly.js?v=12',
+  './assets/gearly/career-gearly.js?v=13',
   './assets/gearly/career-gearly.css?v=9',
   './assets/gearly/sprites/gearly-centered-idle.webp',
   './assets/gearly/sprites/gearly-centered-wave.webp',
