@@ -55,3 +55,13 @@ test('hidden replies preserve follow-ups and never interrupt an exercise',async 
   await ask(page,'Behavioral interview');
   await expect(await ask(page,'O-H!')).toContainText('2 of 4');
 });
+
+test('creator clue, kindness and teasing respect career questions and practice',async ({page})=>{
+  await expect(await ask(page,'Who made you?')).toContainText('Measure. Align. Tighten. Test. Hope. Everything. Works.');
+  for(const [query,pose] of [['I love you Gearly','happy'],['You are useless','surprised'],['My bad','happy']]){
+    await expect((await ask(page,query)).locator('img')).toHaveAttribute('src',new RegExp(pose+'-head'));
+  }
+  await expect((await ask(page,'Open thank you template')).locator('a').first()).toHaveAttribute('href','#post-interview-thank-you');
+  await ask(page,'Behavioral interview');
+  await expect(await ask(page,'You are awesome')).toContainText('2 of 4');
+});

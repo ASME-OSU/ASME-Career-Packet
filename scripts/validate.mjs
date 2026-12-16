@@ -41,7 +41,7 @@ for (const file of ['assets/gearly/coach.js', 'assets/gearly/career-engine.js', 
   try { new Function(fs.readFileSync(new URL(`../${file}`, import.meta.url), 'utf8')); }
   catch (error) { fail(`${file} is missing or has invalid JavaScript: ${error.message}`); }
 }
-for (const file of ['assets/gearly/coach.js?v=1', 'assets/gearly/career-engine.js?v=6', 'assets/gearly/career-gearly.js?v=11', 'assets/gearly/career-gearly.css?v=9']) {
+for (const file of ['assets/gearly/coach.js?v=1', 'assets/gearly/career-engine.js?v=6', 'assets/gearly/career-gearly.js?v=12', 'assets/gearly/career-gearly.css?v=9']) {
   if (!html.includes(file)) fail(`Missing Gearly integration: ${file}`);
   if (!serviceWorker.includes(`'./${file}'`)) fail(`Missing offline Gearly asset: ${file}`);
 }
