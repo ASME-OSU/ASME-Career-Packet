@@ -39,3 +39,16 @@ test('chapter suggestions follow navigation during a conversation',async ({page}
   await page.locator('.cg-topics').click();
   await expect(page.locator('.cg-bot').last()).toContainText('Behavioral interview');
 });
+
+test('hidden replies preserve follow-ups and never interrupt an exercise',async ({page})=>{
+  await ask(page,'What is the STAR method?');
+  const cheer=await ask(page,'o–h!');
+  await expect(cheer).toContainText('I-O!');
+  await expect(cheer.locator('img')).toHaveAttribute('src',/celebrating-jump/);
+  const joke=await ask(page,'Tell me a joke!');
+  await expect(joke.locator('img')).toHaveAttribute('src',/laughing-head/);
+  const example=await ask(page,'Show me an example');
+  await expect(example).toContainText(/situation|task|action|result/i);
+  await ask(page,'Behavioral interview');
+  await expect(await ask(page,'O-H!')).toContainText('2 of 4');
+});

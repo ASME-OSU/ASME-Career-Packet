@@ -96,7 +96,7 @@
   }
   function message(record, save) {
     var item = el('div', 'cg-message cg-' + record.who);
-    if (record.who === 'bot') item.append(picture('gearly-neutral-head.webp', 'cg-message-avatar'));
+    if (record.who === 'bot') item.append(picture(replyPortrait(record.text), 'cg-message-avatar'));
     var text = el('p', 'cg-message-text', record.text); item.append(text);
     sourcesFor(record.sources).forEach(function (source) {
       var a = el('a', 'cg-source'); a.href = '#' + encodeURIComponent(source.id);
@@ -162,6 +162,28 @@
     } catch (_) { records = []; }
     if (records.length) records.forEach(function (r) { message(r, false); }); else welcome();
   }
+  var cheer = 'I-O! Go Bucks! Even my gears are scarlet and gray.';
+  var jokes = [
+    'Why did the gear bring a résumé to the machine shop? It was looking for a position with more engagement.',
+    'My CAD professor asked if I had any constraints. I said, “Just the deadline.”',
+    'Why did the beam take a vacation? Too much stress and very little support.'
+  ];
+  var nextJoke = 0;
+  function hiddenReply(text) {
+    var prompt = text.trim().toLowerCase().replace(/[.!?]+$/, '').replace(/^gearly[, ]+/, '').trim();
+    if (/^o[\s–—-]*h$/.test(prompt)) return cheer;
+    if (/^(?:tell me (?:a joke|an engineering joke|a gear joke)|engineering joke|gear joke)$/.test(prompt)) {
+      var joke = jokes[nextJoke];
+      nextJoke = (nextJoke + 1) % jokes.length;
+      return joke;
+    }
+    return null;
+  }
+  function replyPortrait(text) {
+    if (text === cheer) return 'gearly-celebrating-jump.webp';
+    if (jokes.includes(text)) return 'gearly-laughing-head.webp';
+    return 'gearly-neutral-head.webp';
+  }
   function ask(query) {
     query = String(query || '').trim().slice(0, 1200); if (!query) return;
     if (panel.hidden) open(); if (pending) return;
@@ -179,8 +201,9 @@
     pending = root.setTimeout(function () {
       if (turn !== generation) return;
       pending = 0; activity.remove(); feed.removeAttribute('aria-busy'); send.disabled = false;
+      var surprise = !practicing && hiddenReply(query);
       var result;
-      try { result = coach.answer(query) || engine.answer(query, context); } catch (_) { result = { text: 'I couldn’t check that just now. Try a shorter question, or use the packet’s chapter menu.', suggestions: defaults }; }
+      try { result = surprise ? {text:surprise,context:context} : coach.answer(query) || engine.answer(query, context); } catch (_) { result = { text: 'I couldn’t check that just now. Try a shorter question, or use the packet’s chapter menu.', suggestions: defaults }; }
       if (!practicing && !coach.active()) records.push(question);
       if (!practicing && query === 'Browse topics' && currentSuggestions) {
         result.suggestions = currentSuggestions.concat('Practice menu');
@@ -199,6 +222,7 @@
     }, motion.matches ? 0 : 320);
   }
   function reset() {
+    nextJoke = 0;
     coach.reset(); topics.disabled = false; practiceButton.setAttribute('aria-label','Practice menu'); notice.textContent = 'Chat is saved in this tab. Practice answers stay in memory only.';
     generation++; if (pending) root.clearTimeout(pending); pending = 0;
     context = {}; records = []; input.value = ''; feed.replaceChildren(); feed.removeAttribute('aria-busy'); send.disabled = false;
